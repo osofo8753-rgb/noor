@@ -269,6 +269,25 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* ---------- sheet time inputs ---------- */
 .tin{background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-radius:12px;color:var(--txt);
   padding:6px 9px;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+
+/* ---------- ramadan ---------- */
+.ram{border-radius:26px;padding:13px 15px 14px;margin:6px 0 12px;
+  background:linear-gradient(160deg,rgba(87,214,199,.15),rgba(216,178,106,.10));
+  border:1px solid rgba(216,178,106,.32);box-shadow:0 22px 46px -18px rgba(0,0,0,.8)}
+.ram .rhead2{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#cfe4f5}
+.ram .rhead2 b{color:var(--gold2);font-weight:600}
+.ram .rcd{font-size:clamp(30px,9vw,40px);font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px}
+.ram .rcd small{font-size:.42em;color:var(--muted);margin-inline-start:6px}
+.ram .rrow2{display:flex;gap:9px;margin-top:8px}
+.ram .rrow2>div{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:14px;padding:7px 10px;
+  display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.ram .rrow2 b{color:var(--txt);font-size:13px}
+.ram .rbar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.ram .rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold2))}
+.ram .rbtn{margin-top:11px;width:100%;padding:10px;border-radius:15px;font-size:12px;font-weight:600;color:#1a1409;
+  background:linear-gradient(160deg,var(--gold2),var(--gold))}
+.ram .rnote{font-size:9.5px;color:var(--dim);margin-top:8px;text-align:center;line-height:1.7}
+.wird .plan{font-size:10.5px;color:var(--dim);margin-top:5px}
 </style>
 </head>
 
@@ -325,6 +344,25 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* ---------- sheet time inputs ---------- */
 .tin{background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-radius:12px;color:var(--txt);
   padding:6px 9px;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+
+/* ---------- ramadan ---------- */
+.ram{border-radius:26px;padding:13px 15px 14px;margin:6px 0 12px;
+  background:linear-gradient(160deg,rgba(87,214,199,.15),rgba(216,178,106,.10));
+  border:1px solid rgba(216,178,106,.32);box-shadow:0 22px 46px -18px rgba(0,0,0,.8)}
+.ram .rhead2{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#cfe4f5}
+.ram .rhead2 b{color:var(--gold2);font-weight:600}
+.ram .rcd{font-size:clamp(30px,9vw,40px);font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px}
+.ram .rcd small{font-size:.42em;color:var(--muted);margin-inline-start:6px}
+.ram .rrow2{display:flex;gap:9px;margin-top:8px}
+.ram .rrow2>div{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:14px;padding:7px 10px;
+  display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.ram .rrow2 b{color:var(--txt);font-size:13px}
+.ram .rbar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.ram .rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold2))}
+.ram .rbtn{margin-top:11px;width:100%;padding:10px;border-radius:15px;font-size:12px;font-weight:600;color:#1a1409;
+  background:linear-gradient(160deg,var(--gold2),var(--gold))}
+.ram .rnote{font-size:9.5px;color:var(--dim);margin-top:8px;text-align:center;line-height:1.7}
+.wird .plan{font-size:10.5px;color:var(--dim);margin-top:5px}
 </style>
 <body>
 <div class="sky"><div class="glow"></div><div class="moon"></div><div class="stars" id="stars"></div></div>
@@ -339,6 +377,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
   <div class="views">
     <section class="view on" id="v-times">
+      <div class="ram" id="ramadan" style="display:none">
+        <div class="rhead2"><span id="ramDay">—</span><b id="ramPhase">—</b></div>
+        <div class="rcd" id="ramCd">—</div>
+        <div class="rrow2">
+          <div><span>الإمساك</span><b id="ramSuhoor">—</b></div>
+          <div><span>الفطار</span><b id="ramIftar">—</b></div>
+        </div>
+        <div class="rbar"><i id="ramBar" style="width:0%"></i></div>
+        <button class="rbtn" id="ramKhatma">ابدأ تحدي ختمة ٣٠ يوم</button>
+        <div class="rnote">التواريخ على تقويم أم القرى. بداية رمضان والعيد في مصر بتتعلن بالرؤية وممكن تيجي يوم بعد كده، فخليك متابع الإعلان الرسمي.</div>
+      </div>
+
       <div class="hero"><div class="card">
         <div class="label" id="heroLabel">الصلاة القادمة</div>
         <div class="pname" id="heroName">—</div>
@@ -406,6 +456,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="qhead"><div><h2>القرآن الكريم</h2><p>ياسر الدوسري · النص محفوظ على الجهاز</p></div></div>
       <div class="wird">
         <h4>وردك اليومي</h4>
+        <div class="plan" id="wirdPlan">—</div>
         <p id="wirdPlace">—</p>
         <div class="bar2"><i id="wirdBar" style="width:0%"></i></div>
         <div class="wrow">
@@ -697,6 +748,7 @@ function render(){
     heroBar.style.width='0%';
   }
   buildDeck(now, st);
+  renderRamadan(now, st);
   if(st.iso!==lastIso){ lastIso=st.iso; renderLog(); renderWird(); }
   if((tick++ % 15)===0) checkAlerts(now);
 }
@@ -1167,7 +1219,7 @@ var PKEYS=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'ال
 var plog=store.get('prayerlog',{});
 var pchips=document.getElementById('pchips'), pweek=document.getElementById('pweek'),
     pWeekStat=document.getElementById('pWeekStat'), pMonthStat=document.getElementById('pMonthStat');
-function isoToday(){ return isoIn(city().tz); }
+function isoToday(){ var t=store.get('testday',''); if(t) return t; return isoIn(city().tz); }
 function dayCount(iso){ var d=plog[iso]||{}; return PKEYS.filter(function(p){return !!d[p.k];}).length; }
 function renderLog(){
   var d=isoToday(), day=plog[d]||{};
@@ -1204,6 +1256,11 @@ if(!wird.surah) wird.surah=1;
 if(!wird.ayah) wird.ayah=1;
 if(!wird.portion) wird.portion=10;
 if(!wird.days) wird.days={};
+if(!wird.plan) wird.plan=0;
+var PREFIX=[], TOTAL_AY=0;
+(function(){ var acc=0; for(var i=0;i<SURAHS.length;i++){ PREFIX[i]=acc; acc+=SURAHS[i].ayahs; } TOTAL_AY=acc; })();
+function qpos(){ return PREFIX[wird.surah-1]+wird.ayah; }
+function wirdTarget(){ return wird.plan>=30 ? Math.ceil(TOTAL_AY/wird.plan) : (wird.portion||10); }
 function saveWird(){ store.set('wird',wird); }
 function wirdToday(){ return wird.days[isoToday()]||0; }
 function advanceWird(n){
@@ -1216,26 +1273,38 @@ function advanceWird(n){
   wird.surah=s; wird.ayah=ay;
 }
 var wirdPlace=document.getElementById('wirdPlace'), wirdBar=document.getElementById('wirdBar'),
+    wirdPlan=document.getElementById('wirdPlan'),
     wirdSeg=document.getElementById('wirdSeg'), wirdGo=document.getElementById('wirdGo'),
     wirdDone=document.getElementById('wirdDone');
 function renderWird(){
-  var done=wirdToday(), portion=wird.portion;
-  wirdBar.style.width=Math.min(100,Math.round(done/portion*100))+'%';
-  wirdPlace.textContent='واقف عند سورة '+SURAHS[wird.surah-1].name+' · آية '+ar(wird.ayah)+' — النهاردة '+ar(done)+' من '+ar(portion)+' آية';
-  wirdSeg.innerHTML=[5,10,20,50].map(function(n){
-    return '<button data-p="'+n+'" class="'+(n===portion?'on':'')+'">'+ar(n)+' آية</button>';
+  var done=wirdToday(), target=wirdTarget(), pos=qpos();
+  var pctAll=Math.round(pos/TOTAL_AY*100);
+  wirdBar.style.width=Math.min(100,Math.round(done/target*100))+'%';
+  wirdPlace.textContent='واقف عند سورة '+SURAHS[wird.surah-1].name+' · آية '+ar(wird.ayah)+' — النهاردة '+ar(done)+' من '+ar(target)+' آية';
+  if(wirdPlan){
+    wirdPlan.textContent = wird.plan>=30
+      ? ('خطة الختمة: '+ar(wird.plan)+' يوم · كل يوم '+ar(target)+' آية · خلصت '+ar(pctAll)+'٪ من القرآن')
+      : ('من غير خطة ختمة · خلصت '+ar(pctAll)+'٪ من القرآن');
+  }
+  wirdSeg.innerHTML=[[30,'٣٠ يوم'],[60,'٦٠ يوم'],[10,'١٠ آية']].map(function(o){
+    var on = o[0]>=30 ? (wird.plan===o[0]) : (wird.plan<30 && wird.portion===o[0]);
+    return '<button data-p="'+o[0]+'" class="'+(on?'on':'')+'">'+o[1]+'</button>';
   }).join('');
   Array.prototype.forEach.call(wirdSeg.querySelectorAll('button'),function(el){
-    el.addEventListener('click',function(){ wird.portion=+el.dataset.p; saveWird(); renderWird(); });
+    el.addEventListener('click',function(){
+      var v=+el.dataset.p;
+      if(v>=30){ wird.plan=v; } else { wird.plan=0; wird.portion=v; }
+      saveWird(); renderWird();
+    });
   });
 }
 wirdGo.addEventListener('click',function(){ openSurah(wird.surah, wird.ayah); });
 wirdDone.addEventListener('click',function(){
-  var d=isoToday();
-  wird.days[d]=(wird.days[d]||0)+wird.portion;
-  advanceWird(wird.portion);
+  var d=isoToday(), t=wirdTarget();
+  wird.days[d]=(wird.days[d]||0)+t;
+  advanceWird(t);
   saveWird(); renderWird();
-  toast('تسلم، '+ar(wird.portion)+' آية النهاردة ✓');
+  toast('تسلم، '+ar(t)+' آية النهاردة ✓');
 });
 rBody.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('.ay'):null;
@@ -1286,6 +1355,63 @@ swMasa.addEventListener('click',function(){ settings.masa.on=!settings.masa.on; 
 sabahTime.addEventListener('change',function(){ settings.sabah.at=sabahTime.value||'06:30'; saveSettings(); });
 masaTime.addEventListener('change',function(){ settings.masa.at=masaTime.value||'17:30'; saveSettings(); });
 
+/* ---------- ramadan ---------- */
+var RAMADAN=[
+  {y:1447,s:'2026-02-18',e:'2026-03-19'},
+  {y:1448,s:'2027-02-08',e:'2027-03-08'},
+  {y:1449,s:'2028-01-28',e:'2028-02-25'},
+  {y:1450,s:'2029-01-16',e:'2029-02-13'},
+  {y:1451,s:'2030-01-05',e:'2030-02-03'},
+  {y:1452,s:'2030-12-26',e:'2031-01-23'},
+  {y:1453,s:'2031-12-16',e:'2032-01-13'},
+  {y:1454,s:'2032-12-04',e:'2033-01-02'},
+  {y:1455,s:'2033-11-23',e:'2033-12-22'},
+  {y:1456,s:'2034-11-12',e:'2034-12-11'},
+  {y:1457,s:'2035-11-01',e:'2035-11-30'},
+  {y:1458,s:'2036-10-21',e:'2036-11-18'},
+  {y:1459,s:'2037-10-10',e:'2037-11-08'}
+];
+var ramEl=document.getElementById('ramadan'), ramDay=document.getElementById('ramDay'),
+    ramPhase=document.getElementById('ramPhase'), ramCd=document.getElementById('ramCd'),
+    ramSuhoor=document.getElementById('ramSuhoor'), ramIftar=document.getElementById('ramIftar'),
+    ramBar=document.getElementById('ramBar'), ramKhatma=document.getElementById('ramKhatma');
+function ramadanToday(){
+  var iso=isoToday();
+  for(var i=0;i<RAMADAN.length;i++){
+    var r=RAMADAN[i];
+    if(iso>=r.s && iso<=r.e){
+      return {r:r,
+        day:Math.round((Date.parse(iso)-Date.parse(r.s))/86400000)+1,
+        len:Math.round((Date.parse(r.e)-Date.parse(r.s))/86400000)+1};
+    }
+  }
+  return null;
+}
+function renderRamadan(now, st){
+  if(!ramEl) return;
+  var hit=ramadanToday();
+  if(!hit){ ramEl.style.display='none'; return; }
+  ramEl.style.display='block';
+  var fajr=st.today[0], maghrib=st.today[4], imsak=fajr-10*60000;
+  ramDay.textContent='يوم '+ar(hit.day)+' من رمضان · '+ar(hit.len)+' يوم';
+  ramSuhoor.textContent=clock(imsak);
+  ramIftar.textContent=clock(maghrib);
+  var cd, phase, pct;
+  if(now<imsak){ phase='باقي على الإمساك'; cd=imsak-now; pct=0; }
+  else if(now<maghrib){ phase='باقي على الفطار'; cd=maghrib-now; pct=(now-imsak)/(maghrib-imsak)*100; }
+  else { phase='فطرت، تقبل الله'; cd=0; pct=100; }
+  ramPhase.textContent=phase;
+  ramCd.innerHTML = cd>0 ? (fmtCd(cd)+'<small>ساعة</small>') : 'تقبل الله 🌙';
+  ramBar.style.width=Math.max(0,Math.min(100,pct)).toFixed(1)+'%';
+  if(wird.plan>=30){ ramKhatma.textContent='خطة الختمة شغالة · كمّل وردك'; }
+  else { ramKhatma.textContent='ابدأ تحدي ختمة ٣٠ يوم'; }
+}
+ramKhatma.addEventListener('click',function(){
+  if(wird.plan>=30){ showView('quran'); return; }
+  wird.plan=30; saveWird(); renderWird();
+  toast('خطة الختمة ٣٠ يوم · '+ar(Math.ceil(TOTAL_AY/30))+' آية كل يوم');
+  showView('quran');
+});
 /* ---------- boot ---------- */
 renderTasbih(); render(); renderSurahs(); renderSettings(); renderSalahSection();
 renderLog(); renderWird(); renderReminders(); qRender();
