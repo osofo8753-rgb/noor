@@ -267,7 +267,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .wseg{display:flex;gap:5px;margin-top:8px}
 .wseg button{flex:1;padding:6px 0;border-radius:11px;font-size:10.5px;color:var(--muted);background:var(--panel);border:1px solid var(--stroke)}
 .wseg button.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
-.ay.here{background:rgba(216,178,106,.14);border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,106,.3)}
+.ay{cursor:pointer}
+.ay.here{background:rgba(216,178,106,.12);border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,106,.26)}
+.ay.on{background:rgba(87,214,199,.16);border-radius:8px;box-shadow:0 0 0 1px rgba(87,214,199,.45);transition:background .25s}
+.pbtn.rec{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold))}
 /* ---------- sheet time inputs ---------- */
 .tin{background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-radius:12px;color:var(--txt);
   padding:6px 9px;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
@@ -344,7 +347,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .wseg{display:flex;gap:5px;margin-top:8px}
 .wseg button{flex:1;padding:6px 0;border-radius:11px;font-size:10.5px;color:var(--muted);background:var(--panel);border:1px solid var(--stroke)}
 .wseg button.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
-.ay.here{background:rgba(216,178,106,.14);border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,106,.3)}
+.ay{cursor:pointer}
+.ay.here{background:rgba(216,178,106,.12);border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,106,.26)}
+.ay.on{background:rgba(87,214,199,.16);border-radius:8px;box-shadow:0 0 0 1px rgba(87,214,199,.45);transition:background .25s}
+.pbtn.rec{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold))}
 /* ---------- sheet time inputs ---------- */
 .tin{background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-radius:12px;color:var(--txt);
   padding:6px 9px;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
@@ -495,6 +501,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <div class="rhead">
     <button class="pbtn ghost" id="rClose">✕</button>
     <div class="who"><b id="rTitle">—</b><span id="rMeta"></span></div>
+    <button class="pbtn ghost" id="rRepeat" style="display:none" title="تكرار الآية">↻</button>
     <button class="pbtn" id="rPlay" style="display:none">▶</button>
   </div>
   <div class="rbody" id="rBody"></div>
@@ -527,6 +534,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 <audio id="adhan" preload="auto" src="adhan.mp3"></audio>
 <audio id="qaudio" preload="none"></audio>
+<audio id="ayAudio" preload="none"></audio>
 
 <script>
 (function(){
@@ -863,15 +871,64 @@ var reader = document.getElementById('reader'), rTitle = document.getElementById
     rBody = document.getElementById('rBody'), rPlay = document.getElementById('rPlay'), rMeta = document.getElementById('rMeta');
 var readerSurah = 0;
 function openReader(title, html, surahN){
+  try{ ayStop(); }catch(e){}
   rTitle.textContent = title;
   rBody.innerHTML = html;
   readerSurah = surahN || 0;
   rPlay.style.display = surahN ? 'grid' : 'none';
+  if(rRepeat) rRepeat.style.display = surahN ? 'grid' : 'none';
   reader.classList.add('on');
   rBody.scrollTop = 0;
 }
-document.getElementById('rClose').addEventListener('click', function(){ reader.classList.remove('on'); });
-rPlay.addEventListener('click', function(){ if(readerSurah) playSurah(readerSurah); });
+document.getElementById('rClose').addEventListener('click', function(){ try{ ayStop(); }catch(e){} reader.classList.remove('on'); });
+/* per-ayah playback: one file per ayah, so the highlight and the repeat are exact */
+var ayAudio=document.getElementById('ayAudio'), rRepeat=document.getElementById('rRepeat');
+var ayState={n:0,a:0,playing:false,repeat:false};
+function pad3(n){ return ('00'+n).slice(-3); }
+function ayUrl(n,a){ return 'https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/'+pad3(n)+pad3(a)+'.mp3'; }
+function updPlayBtn(){
+  if(rPlay) rPlay.textContent = ayState.playing ? '❚❚' : '▶';
+  if(rRepeat) rRepeat.classList.toggle('rec', !!ayState.repeat);
+}
+function markAyah(a){
+  Array.prototype.forEach.call(rBody.querySelectorAll('.ay.on'), function(el){ el.classList.remove('on'); });
+  var el = rBody.querySelector('.ay[data-a="'+a+'"]');
+  if(el){ el.classList.add('on'); try{ el.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){ el.scrollIntoView(); } }
+}
+function ayStop(){
+  ayState.playing=false; try{ ayAudio.pause(); }catch(e){}
+  updPlayBtn();
+}
+function ayPlay(n,a){
+  if(!n) return;
+  ayState.n=n; ayState.a=a; ayState.playing=true;
+  ayAudio.src = ayUrl(n,a);
+  var pr = ayAudio.play();
+  if(pr && pr.catch) pr.catch(function(){
+    ayState.playing=false; updPlayBtn();
+    rMeta.textContent='التشغيل آية آية بيحتاج نت';
+  });
+  markAyah(a);
+  rMeta.textContent='آية '+ar(a)+' من '+ar(SURAHS[n-1].ayahs)+(ayState.repeat?' · تكرار':'');
+  updPlayBtn();
+}
+ayAudio.addEventListener('ended', function(){
+  if(!ayState.playing) return;
+  if(ayState.repeat){ try{ ayAudio.currentTime=0; ayAudio.play(); }catch(e){} return; }
+  var total=SURAHS[ayState.n-1].ayahs;
+  if(ayState.a+1>total){ ayState.playing=false; updPlayBtn(); return; }
+  ayPlay(ayState.n, ayState.a+1);
+});
+rPlay.addEventListener('click', function(){
+  if(!readerSurah) return;
+  if(ayState.playing){ ayStop(); return; }
+  var a = (ayState.n===readerSurah && ayState.a) ? ayState.a : 1;
+  ayPlay(readerSurah, a);
+});
+if(rRepeat) rRepeat.addEventListener('click', function(){
+  ayState.repeat=!ayState.repeat; updPlayBtn();
+  if(ayState.playing) rMeta.textContent='آية '+ar(ayState.a)+' من '+ar(SURAHS[ayState.n-1].ayahs)+(ayState.repeat?' · تكرار':'');
+});
 
 function renderSalahSection(){
   var box = document.getElementById('salahList');
@@ -907,6 +964,7 @@ async function loadQuran(){
   return QURAN;
 }
 async function openSurah(n, atAyah){
+  ayState.n=n; ayState.a=atAyah||1; ayState.playing=false;
   var txt = '<div class="ayah">جاري التحميل…</div>';
   openReader(ar(n)+'. '+SURAHS[n-1].name, txt, n);
   var q = await loadQuran();
@@ -1316,8 +1374,9 @@ wirdDone.addEventListener('click',function(){
 rBody.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('.ay'):null;
   if(!el || !readerSurah || !el.dataset.a) return;
-  wird.surah=readerSurah; wird.ayah=+el.dataset.a; saveWird(); renderWird();
-  toast('حفظنا مكانك: '+SURAHS[readerSurah-1].name+' · آية '+ar(wird.ayah));
+  var ay=+el.dataset.a;
+  wird.surah=readerSurah; wird.ayah=ay; saveWird(); renderWird();
+  ayPlay(readerSurah, ay);
 });
 
 /* ---------- morning / evening adhkar reminders ---------- */
