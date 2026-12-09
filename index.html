@@ -245,8 +245,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .pchip i{display:block;font-style:normal;font-size:12px;margin-top:1px;height:14px;opacity:.45}
 .pchip.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
 .pchip.on i{opacity:1}
-.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;direction:rtl}
 .pday{text-align:center;font-size:9px;color:var(--dim)}
+.pday.today{color:var(--gold2)}
+.pday.today .dots i{background:rgba(216,178,106,.28)}
 .pday .dots{display:flex;flex-direction:column;gap:2px;margin-top:4px}
 .pday .dots i{height:4px;border-radius:99px;background:rgba(255,255,255,.09)}
 .pday .dots i.on{background:linear-gradient(90deg,var(--teal),var(--gold2))}
@@ -320,8 +322,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .pchip i{display:block;font-style:normal;font-size:12px;margin-top:1px;height:14px;opacity:.45}
 .pchip.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
 .pchip.on i{opacity:1}
-.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;direction:rtl}
 .pday{text-align:center;font-size:9px;color:var(--dim)}
+.pday.today{color:var(--gold2)}
+.pday.today .dots i{background:rgba(216,178,106,.28)}
 .pday .dots{display:flex;flex-direction:column;gap:2px;margin-top:4px}
 .pday .dots i{height:4px;border-radius:99px;background:rgba(255,255,255,.09)}
 .pday .dots i.on{background:linear-gradient(90deg,var(--teal),var(--gold2))}
@@ -559,6 +563,9 @@ var METHODS = [
   {id:'umm', name:'أم القرى · مكة', fajr:18.5, ishaMin:90},
   {id:'isna', name:'أمريكا الشمالية · ISNA', fajr:15, isha:15}
 ];
+var FAKE=null;
+(function(){ var m=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search); if(m){ var t=new Date(m[1]+'T14:20:00'); if(!isNaN(t.getTime())) FAKE=t.getTime(); } })();
+function NOW(){ return FAKE===null ? Date.now() : (FAKE + (Date.now()%60000)); }
 var AR = '٠١٢٣٤٥٦٧٨٩';
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
 function pad2(n){ return (n<10?'0':'')+n; }
@@ -728,7 +735,7 @@ function buildDeck(now, st){
 }
 var tick=0;
 function render(){
-  var now=Date.now(), c=city(), m=method(), st=info(now);
+  var now=NOW(), c=city(), m=method(), st=info(now);
   cityLabel.textContent=c.name;
   deckCity.textContent=c.name+' · '+m.name;
   heroDate.textContent=fmtFor(c.tz).greg.format(new Date(now))+' · '+fmtFor(c.tz).hij.format(new Date(now))+' هـ';
@@ -1219,7 +1226,7 @@ var PKEYS=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'ال
 var plog=store.get('prayerlog',{});
 var pchips=document.getElementById('pchips'), pweek=document.getElementById('pweek'),
     pWeekStat=document.getElementById('pWeekStat'), pMonthStat=document.getElementById('pMonthStat');
-function isoToday(){ return isoIn(city().tz); }
+function isoToday(){ return isoIn(city().tz, new Date(NOW())); }
 function dayCount(iso){ var d=plog[iso]||{}; return PKEYS.filter(function(p){return !!d[p.k];}).length; }
 function renderLog(){
   var d=isoToday(), day=plog[d]||{};
@@ -1234,10 +1241,10 @@ function renderLog(){
     });
   });
   var html='';
-  for(var i=6;i>=0;i--){
+  for(var i=0;i<7;i++){
     var iso=addDays(d,-i), dd=plog[iso]||{};
-    var wd=new Intl.DateTimeFormat('ar-EG',{timeZone:city().tz,weekday:'short'}).format(new Date(iso+'T12:00:00Z'));
-    html+='<div class="pday">'+wd+'<div class="dots">'+PKEYS.map(function(p){ return '<i class="'+(dd[p.k]?'on':'')+'"></i>'; }).join('')+'</div></div>';
+    var wd=i===0 ? 'اليوم' : new Intl.DateTimeFormat('ar-EG',{timeZone:city().tz,weekday:'short'}).format(new Date(iso+'T12:00:00Z'));
+    html+='<div class="pday'+(i===0?' today':'')+'">'+wd+'<div class="dots">'+PKEYS.map(function(p){ return '<i class="'+(dd[p.k]?'on':'')+'"></i>'; }).join('')+'</div></div>';
   }
   pweek.innerHTML=html;
   var w=0; for(var j=0;j<7;j++) w+=dayCount(addDays(d,-j));
