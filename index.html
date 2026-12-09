@@ -293,6 +293,24 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   background:linear-gradient(160deg,var(--gold2),var(--gold))}
 .ram .rnote{font-size:9.5px;color:var(--dim);margin-top:8px;text-align:center;line-height:1.7}
 .wird .plan{font-size:10.5px;color:var(--dim);margin-top:5px}
+
+/* ---------- sleep timer ---------- */
+.sleep{position:fixed;left:12px;right:12px;bottom:calc(150px + var(--safe-b));z-index:90;display:none;gap:6px;flex-wrap:wrap;justify-content:center;
+  background:rgba(9,15,25,.97);border:1px solid var(--stroke);border-radius:20px;padding:10px;box-shadow:0 22px 50px rgba(0,0,0,.75)}
+.sleep.on{display:flex}
+.sleep .stitle{width:100%;text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.sleep .srow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:2px 0 4px}
+.sleep .sstep{width:52px;height:52px;border-radius:16px;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--stroke);color:var(--txt);display:grid;place-items:center}
+.sleep .sstep:active{background:rgba(216,178,106,.2)}
+.sleep .smin{width:104px;height:52px;text-align:center;font-family:inherit;font-size:26px;font-weight:700;color:var(--gold2);
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);border-radius:16px;font-variant-numeric:tabular-nums}
+.sleep .slabel{font-size:12px;color:var(--muted)}
+.sleep .squick{display:flex;gap:6px;width:100%}
+.sleep .squick button{flex:1;padding:9px 0;border-radius:12px;font-size:12px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+.sleep .sact{display:flex;gap:6px;width:100%;margin-top:2px}
+.sleep .sact button{flex:1;padding:10px 0;border-radius:13px;font-size:12px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+.sleep .sact button.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1409;font-weight:600;border-color:transparent}
+.sleepleft{display:block;font-size:10.5px;color:var(--gold2);font-variant-numeric:tabular-nums;margin-top:1px}
 </style>
 </head>
 
@@ -373,6 +391,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   background:linear-gradient(160deg,var(--gold2),var(--gold))}
 .ram .rnote{font-size:9.5px;color:var(--dim);margin-top:8px;text-align:center;line-height:1.7}
 .wird .plan{font-size:10.5px;color:var(--dim);margin-top:5px}
+
+/* ---------- sleep timer ---------- */
+.sleep{position:fixed;left:12px;right:12px;bottom:calc(150px + var(--safe-b));z-index:90;display:none;gap:6px;flex-wrap:wrap;justify-content:center;
+  background:rgba(9,15,25,.97);border:1px solid var(--stroke);border-radius:20px;padding:10px;box-shadow:0 22px 50px rgba(0,0,0,.75)}
+.sleep.on{display:flex}
+.sleep button{flex:1 1 calc(33% - 6px);padding:9px 6px;border-radius:12px;font-size:11.5px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+.sleep button.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1409;font-weight:600}
+.sleepleft{display:block;font-size:10.5px;color:var(--gold2);font-variant-numeric:tabular-nums;margin-top:1px}
 </style>
 <body>
 <div class="sky"><div class="glow"></div><div class="moon"></div><div class="stars" id="stars"></div></div>
@@ -483,7 +509,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <div class="player" id="player">
     <div class="top">
       <button class="pbtn" id="pPlay">▶</button>
-      <div class="who"><b id="pName">—</b><span id="pState">—</span></div>
+      <div class="who"><b id="pName">—</b><span id="pState">—</span><span class="sleepleft" id="sleepLeft"></span></div>
+      <button class="pbtn ghost" id="pSleep" title="تايمر النوم">⏱</button>
       <button class="pbtn ghost" id="pNext">⏭</button>
       <button class="pbtn ghost" id="pClose">✕</button>
     </div>
@@ -501,6 +528,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <div class="rhead">
     <button class="pbtn ghost" id="rClose">✕</button>
     <div class="who"><b id="rTitle">—</b><span id="rMeta"></span></div>
+    <button class="pbtn ghost" id="rSleep" title="تايمر النوم">⏱</button>
     <button class="pbtn ghost" id="rRepeat" style="display:none" title="تكرار الآية">↻</button>
     <button class="pbtn" id="rPlay" style="display:none">▶</button>
   </div>
@@ -529,6 +557,24 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="line"><div>أذكار المساء<span>تنبيه في الوقت اللي تختاره</span></div><div style="display:flex;gap:7px;align-items:center"><input type="time" id="masaTime" class="tin" value="17:30"><div class="sw on" id="swMasa"></div></div></div>
 
     <button class="qbtn" id="sheetClose" style="margin-top:16px">تمام</button>
+  </div>
+</div>
+
+<div class="sleep" id="sleepPanel">
+  <div class="stitle">تايمر النوم</div>
+  <div class="srow">
+    <button class="sstep" id="sleepMinus">−</button>
+    <input id="sleepMin" class="smin" type="number" min="1" max="500" value="30" inputmode="numeric">
+    <button class="sstep" id="sleepPlus">+</button>
+    <span class="slabel">دقيقة</span>
+  </div>
+  <div class="squick">
+    <button data-min="5">٥</button><button data-min="15">١٥</button><button data-min="30">٣٠</button><button data-min="60">٦٠</button><button data-min="120">١٢٠</button>
+  </div>
+  <div class="sact">
+    <button id="sleepStart" class="gold">ابدأ التايمر</button>
+    <button id="sleepSurah">آخر السورة</button>
+    <button id="sleepOff">إلغاء</button>
   </div>
 </div>
 
@@ -764,6 +810,7 @@ function render(){
   }
   buildDeck(now, st);
   renderRamadan(now, st);
+  sleepTick();
   if(st.iso!==lastIso){ lastIso=st.iso; renderLog(); renderWird(); }
   if((tick++ % 15)===0) checkAlerts(now);
 }
@@ -916,7 +963,7 @@ ayAudio.addEventListener('ended', function(){
   if(!ayState.playing) return;
   if(ayState.repeat){ try{ ayAudio.currentTime=0; ayAudio.play(); }catch(e){} return; }
   var total=SURAHS[ayState.n-1].ayahs;
-  if(ayState.a+1>total){ ayState.playing=false; updPlayBtn(); return; }
+  if(ayState.a+1>total){ ayState.playing=false; updPlayBtn(); if(sleep.mode==='surah') sleepStop(); return; }
   ayPlay(ayState.n, ayState.a+1);
 });
 rPlay.addEventListener('click', function(){
@@ -1133,7 +1180,10 @@ qaudio.addEventListener('timeupdate',function(){
   pDur.textContent=secStr(qaudio.duration);
   if(qaudio.duration) pSeek.value=String(Math.round(qaudio.currentTime/qaudio.duration*1000));
 });
-qaudio.addEventListener('ended',function(){ if(playerState.n<SURAHS.length) playSurah(playerState.n+1); });
+qaudio.addEventListener('ended',function(){
+  if(sleep.mode==='surah'){ sleepStop(); return; }
+  if(playerState.n<SURAHS.length) playSurah(playerState.n+1);
+});
 pPlay.addEventListener('click',function(){ if(qaudio.paused) qaudio.play(); else qaudio.pause(); });
 document.getElementById('pNext').addEventListener('click',function(){ playSurah(Math.min(SURAHS.length,playerState.n+1)); });
 document.getElementById('pClose').addEventListener('click',function(){ qaudio.pause(); playerEl.classList.remove('on'); renderSurahs(); });
@@ -1477,6 +1527,67 @@ ramKhatma.addEventListener('click',function(){
   wird.plan=30; saveWird(); renderWird();
   toast('خطة الختمة ٣٠ يوم · '+ar(Math.ceil(TOTAL_AY/30))+' آية كل يوم');
   showView('quran');
+});
+
+/* ---------- sleep timer ---------- */
+var sleepPanel=document.getElementById('sleepPanel'), sleepLeft=document.getElementById('sleepLeft');
+var sleep={mode:null, endAt:0};
+function sleepChip(){
+  if(!sleepLeft) return;
+  if(!sleep.mode){ sleepLeft.textContent=''; return; }
+  if(sleep.mode==='surah'){ sleepLeft.textContent='آخر السورة'; return; }
+  var left=Math.max(0, sleep.endAt-Date.now());
+  sleepLeft.textContent=ar(pad2(Math.floor(left/60000)))+':'+ar(pad2(Math.floor(left%60000/1000)));
+}
+function sleepStop(){
+  var was=sleep.mode;
+  sleep.mode=null; sleep.endAt=0;
+  try{ qaudio.pause(); }catch(e){}
+  try{ ayStop(); }catch(e){}
+  if(sleepPanel) sleepPanel.classList.remove('on');
+  sleepChip();
+  if(was) toast('التايمر خلص · وقفنا التشغيل');
+}
+function renderSleepPanel(){
+  if(!sleepPanel) return;
+  var left = sleep.mode==='timer' ? Math.max(0,sleep.endAt-Date.now()) : 0;
+  if(sleep.mode==='timer' && sleepMin) sleepMin.value=String(Math.max(1,Math.round(left/60000)));
+}
+function sleepSet(v){
+  if(v==='off'){ sleep.mode=null; sleep.endAt=0; sleepChip(); if(sleepPanel) sleepPanel.classList.remove('on'); return; }
+  if(v==='surah'){ sleep.mode='surah'; sleep.endAt=0; }
+  else { v=clampMin(v); sleep.mode='timer'; sleep.endAt=Date.now()+(+v)*60000; }
+  sleepChip(); renderSleepPanel();
+  if(sleepPanel) sleepPanel.classList.remove('on');
+  toast(v==='surah' ? 'هنقف في آخر السورة' : ('التايمر اتظبط على '+ar(+v)+' دقيقة'));
+}
+function sleepTick(){
+  if(sleep.mode==='timer' && Date.now()>=sleep.endAt) sleepStop();
+  sleepChip();
+}
+var sleepMin=document.getElementById('sleepMin');
+function clampMin(v){ v=Math.round(+v||0); if(!v) v=1; return Math.max(1,Math.min(500,v)); }
+function setMin(v){ if(sleepMin){ sleepMin.value=String(clampMin(v)); } }
+if(sleepPanel){
+  var minus=document.getElementById('sleepMinus'), plus=document.getElementById('sleepPlus');
+  if(minus) minus.addEventListener('click', function(){ setMin((+sleepMin.value||30)-5); });
+  if(plus) plus.addEventListener('click', function(){ setMin((+sleepMin.value||30)+5); });
+  if(sleepMin) sleepMin.addEventListener('change', function(){ setMin(sleepMin.value); });
+  Array.prototype.forEach.call(sleepPanel.querySelectorAll('.squick button'), function(btn){
+    btn.addEventListener('click', function(){ setMin(btn.dataset.min); });
+  });
+  var st=document.getElementById('sleepStart');
+  if(st) st.addEventListener('click', function(){ sleepSet(clampMin(sleepMin.value)); });
+  var ss=document.getElementById('sleepSurah');
+  if(ss) ss.addEventListener('click', function(){ sleepSet('surah'); });
+  var so=document.getElementById('sleepOff');
+  if(so) so.addEventListener('click', function(){ sleepSet('off'); });
+}
+['pSleep','rSleep'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el) el.addEventListener('click', function(){
+    if(sleepPanel){ renderSleepPanel(); sleepPanel.classList.toggle('on'); }
+  });
 });
 /* ---------- boot ---------- */
 renderTasbih(); render(); renderSurahs(); renderSettings(); renderSalahSection();
