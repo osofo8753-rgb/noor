@@ -617,9 +617,6 @@ var METHODS = [
   {id:'umm', name:'أم القرى · مكة', fajr:18.5, ishaMin:90},
   {id:'isna', name:'أمريكا الشمالية · ISNA', fajr:15, isha:15}
 ];
-var FAKE=null;
-(function(){ var m=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search); if(m){ var t=new Date(m[1]+'T14:20:00'); if(!isNaN(t.getTime())) FAKE=t.getTime(); } })();
-function NOW(){ return FAKE===null ? Date.now() : (FAKE + (Date.now()%60000)); }
 var AR = '٠١٢٣٤٥٦٧٨٩';
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
 function pad2(n){ return (n<10?'0':'')+n; }
@@ -789,7 +786,7 @@ function buildDeck(now, st){
 }
 var tick=0;
 function render(){
-  var now=NOW(), c=city(), m=method(), st=info(now);
+  var now=Date.now(), c=city(), m=method(), st=info(now);
   cityLabel.textContent=c.name;
   deckCity.textContent=c.name+' · '+m.name;
   heroDate.textContent=fmtFor(c.tz).greg.format(new Date(now))+' · '+fmtFor(c.tz).hij.format(new Date(now))+' هـ';
@@ -1334,7 +1331,7 @@ var PKEYS=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'ال
 var plog=store.get('prayerlog',{});
 var pchips=document.getElementById('pchips'), pweek=document.getElementById('pweek'),
     pWeekStat=document.getElementById('pWeekStat'), pMonthStat=document.getElementById('pMonthStat');
-function isoToday(){ return isoIn(city().tz, new Date(NOW())); }
+function isoToday(){ return isoIn(city().tz); }
 function dayCount(iso){ var d=plog[iso]||{}; return PKEYS.filter(function(p){return !!d[p.k];}).length; }
 function renderLog(){
   var d=isoToday(), day=plog[d]||{};
