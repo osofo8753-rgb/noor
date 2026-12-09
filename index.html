@@ -107,7 +107,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .orb .halo{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgba(87,214,199,.22),transparent 72%);transform:translateZ(-30px);opacity:.9}
 .orb svg{position:absolute;inset:-7px;transform:translateZ(16px) rotate(-90deg);overflow:visible}
 .orb svg circle{fill:none;stroke-linecap:round}
-.orb .num{position:relative;transform:translateZ(52px);font-family:'Amiri',serif;font-size:clamp(64px,23vw,104px);font-weight:700;line-height:1;
+.orb .num{position:relative;transform:translateZ(52px);font-family:'Cairo',sans-serif;font-size:clamp(76px,27vw,116px);font-weight:700;line-height:1;
   color:#fff;text-shadow:0 0 34px rgba(87,214,199,.45),0 10px 26px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
 .orb .num.pop{animation:pop .32s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:translateZ(52px) scale(1)}45%{transform:translateZ(60px) scale(1.13)}100%{transform:translateZ(52px) scale(1)}}
@@ -219,12 +219,112 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .toast{position:fixed;left:14px;right:14px;bottom:calc(84px + var(--safe-b));z-index:80;background:linear-gradient(160deg,rgba(34,52,78,.98),rgba(11,18,29,.99));border:1px solid rgba(216,178,106,.35);color:#f4e6c6;font-size:13px;padding:13px 16px;border-radius:18px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.7);opacity:0;transform:translateY(14px);pointer-events:none;transition:.35s}
 .toast.on{opacity:1;transform:translateY(0)}
 .foot{text-align:center;font-size:10.5px;color:#4d5b70;margin:22px 0 8px;line-height:1.8}
+
+/* ---------- qibla ---------- */
+.qibla{border-radius:24px;padding:14px 15px;display:flex;align-items:center;gap:15px;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.018));
+  border:1px solid var(--stroke);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.qdial{position:relative;width:112px;height:112px;flex:0 0 auto;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,rgba(87,214,199,.13),rgba(8,14,24,.92) 72%);
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 26px rgba(0,0,0,.65)}
+.qdial svg{position:absolute;inset:0;width:100%;height:100%}
+.qneedle{position:absolute;left:50%;top:50%;width:3px;height:41%;margin-left:-1.5px;margin-top:-41%;
+  background:linear-gradient(180deg,var(--gold2),rgba(216,178,106,.12));border-radius:99px;
+  transform-origin:50% 100%;box-shadow:0 0 14px rgba(216,178,106,.55);transition:transform .18s ease-out}
+.qneedle:after{content:"";position:absolute;top:-6px;left:50%;margin-left:-5px;width:0;height:0;
+  border:5px solid transparent;border-bottom-color:var(--gold2)}
+.qbody{flex:1;min-width:0}
+.qbody .deg{font-size:24px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.2}
+.qbody .hint{font-size:11px;color:var(--muted);line-height:1.65;margin-top:2px}
+.qbtn2{margin-top:9px;font-size:11.5px;padding:7px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+/* ---------- prayer log ---------- */
+.plog{border-radius:24px;padding:13px 14px 12px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--stroke)}
+.pchips{display:flex;gap:6px}
+.pchip{flex:1 1 0;min-width:0;padding:8px 2px;border-radius:14px;font-size:11px;color:var(--muted);
+  background:var(--panel);border:1px solid var(--stroke);text-align:center;transition:.25s}
+.pchip i{display:block;font-style:normal;font-size:12px;margin-top:1px;height:14px;opacity:.45}
+.pchip.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
+.pchip.on i{opacity:1}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.pday{text-align:center;font-size:9px;color:var(--dim)}
+.pday .dots{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.pday .dots i{height:4px;border-radius:99px;background:rgba(255,255,255,.09)}
+.pday .dots i.on{background:linear-gradient(90deg,var(--teal),var(--gold2))}
+.pstat{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--dim);margin-top:11px}
+/* ---------- daily wird ---------- */
+.wird{border-radius:24px;padding:13px 15px 14px;margin-bottom:11px;
+  background:linear-gradient(160deg,rgba(216,178,106,.13),rgba(255,255,255,.02));
+  border:1px solid rgba(216,178,106,.26)}
+.wird h4{margin:0;font-size:13px;color:var(--gold2);font-weight:600}
+.wird p{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+.wird .bar2{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 9px}
+.wird .bar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold2));transition:width .5s}
+.wrow{display:flex;gap:7px}
+.wbtn{flex:1;padding:9px 6px;border-radius:14px;font-size:11.5px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+.wbtn.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1409;border-color:transparent;font-weight:600}
+.wseg{display:flex;gap:5px;margin-top:8px}
+.wseg button{flex:1;padding:6px 0;border-radius:11px;font-size:10.5px;color:var(--muted);background:var(--panel);border:1px solid var(--stroke)}
+.wseg button.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
+.ay.here{background:rgba(216,178,106,.14);border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,106,.3)}
+/* ---------- sheet time inputs ---------- */
+.tin{background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-radius:12px;color:var(--txt);
+  padding:6px 9px;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 
 
 <style>
 .orb .num.zero{font-size:.56em;opacity:.9}
+
+/* ---------- qibla ---------- */
+.qibla{border-radius:24px;padding:14px 15px;display:flex;align-items:center;gap:15px;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.018));
+  border:1px solid var(--stroke);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.qdial{position:relative;width:112px;height:112px;flex:0 0 auto;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,rgba(87,214,199,.13),rgba(8,14,24,.92) 72%);
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 26px rgba(0,0,0,.65)}
+.qdial svg{position:absolute;inset:0;width:100%;height:100%}
+.qneedle{position:absolute;left:50%;top:50%;width:3px;height:41%;margin-left:-1.5px;margin-top:-41%;
+  background:linear-gradient(180deg,var(--gold2),rgba(216,178,106,.12));border-radius:99px;
+  transform-origin:50% 100%;box-shadow:0 0 14px rgba(216,178,106,.55);transition:transform .18s ease-out}
+.qneedle:after{content:"";position:absolute;top:-6px;left:50%;margin-left:-5px;width:0;height:0;
+  border:5px solid transparent;border-bottom-color:var(--gold2)}
+.qbody{flex:1;min-width:0}
+.qbody .deg{font-size:24px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.2}
+.qbody .hint{font-size:11px;color:var(--muted);line-height:1.65;margin-top:2px}
+.qbtn2{margin-top:9px;font-size:11.5px;padding:7px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+/* ---------- prayer log ---------- */
+.plog{border-radius:24px;padding:13px 14px 12px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--stroke)}
+.pchips{display:flex;gap:6px}
+.pchip{flex:1 1 0;min-width:0;padding:8px 2px;border-radius:14px;font-size:11px;color:var(--muted);
+  background:var(--panel);border:1px solid var(--stroke);text-align:center;transition:.25s}
+.pchip i{display:block;font-style:normal;font-size:12px;margin-top:1px;height:14px;opacity:.45}
+.pchip.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
+.pchip.on i{opacity:1}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.pday{text-align:center;font-size:9px;color:var(--dim)}
+.pday .dots{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.pday .dots i{height:4px;border-radius:99px;background:rgba(255,255,255,.09)}
+.pday .dots i.on{background:linear-gradient(90deg,var(--teal),var(--gold2))}
+.pstat{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--dim);margin-top:11px}
+/* ---------- daily wird ---------- */
+.wird{border-radius:24px;padding:13px 15px 14px;margin-bottom:11px;
+  background:linear-gradient(160deg,rgba(216,178,106,.13),rgba(255,255,255,.02));
+  border:1px solid rgba(216,178,106,.26)}
+.wird h4{margin:0;font-size:13px;color:var(--gold2);font-weight:600}
+.wird p{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+.wird .bar2{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 9px}
+.wird .bar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold2));transition:width .5s}
+.wrow{display:flex;gap:7px}
+.wbtn{flex:1;padding:9px 6px;border-radius:14px;font-size:11.5px;background:var(--panel);border:1px solid var(--stroke);color:var(--txt)}
+.wbtn.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1409;border-color:transparent;font-weight:600}
+.wseg{display:flex;gap:5px;margin-top:8px}
+.wseg button{flex:1;padding:6px 0;border-radius:11px;font-size:10.5px;color:var(--muted);background:var(--panel);border:1px solid var(--stroke)}
+.wseg button.on{color:#1a1409;background:linear-gradient(160deg,var(--gold2),var(--gold));border-color:transparent;font-weight:600}
+.ay.here{background:rgba(216,178,106,.14);border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,106,.3)}
+/* ---------- sheet time inputs ---------- */
+.tin{background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-radius:12px;color:var(--txt);
+  padding:6px 9px;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
 </style>
 <body>
 <div class="sky"><div class="glow"></div><div class="moon"></div><div class="stars" id="stars"></div></div>
@@ -249,6 +349,33 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       </div></div>
       <div class="sechead"><h3>مواقيت النهاردة</h3><span id="deckCity">الزقازيق · الهيئة المصرية العامة للمساحة</span></div>
       <div class="deck" id="deck"></div>
+      <div class="sechead"><h3>القبلة</h3><span id="qiblaMeta">—</span></div>
+      <div class="qibla">
+        <div class="qdial">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+            <circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1" stroke-dasharray="2 5"/>
+            <text x="50" y="12" text-anchor="middle" font-size="7.5" fill="#93a3ba">ش</text>
+            <text x="50" y="93" text-anchor="middle" font-size="7.5" fill="#5c6b80">ج</text>
+            <text x="92" y="52.5" text-anchor="middle" font-size="7.5" fill="#5c6b80">ق</text>
+            <text x="8" y="52.5" text-anchor="middle" font-size="7.5" fill="#5c6b80">غ</text>
+          </svg>
+          <div class="qneedle" id="qNeedle" style="transform:rotate(0deg)"></div>
+        </div>
+        <div class="qbody">
+          <div class="deg" id="qDeg">—</div>
+          <div class="hint" id="qHint">القبلة محسوبة من إحداثيات المدينة، من غير نت.</div>
+          <button class="qbtn2" id="qStart">شغّل البوصلة</button>
+        </div>
+      </div>
+
+      <div class="sechead"><h3>سجل صلواتك</h3><span>على جهازك بس</span></div>
+      <div class="plog">
+        <div class="pchips" id="pchips"></div>
+        <div class="pweek" id="pweek"></div>
+        <div class="pstat"><span id="pWeekStat">—</span><span id="pMonthStat">—</span></div>
+      </div>
+
       <div class="sechead"><h3>التشهد وأذكار بعد الصلاة</h3><span>حصن المسلم</span></div>
       <div class="readlist" id="salahList"></div>
       <div class="foot">المواقيت محسوبة جوه التطبيق على الجهاز من غير نت، وبتتغير لوحدها كل يوم.<br>المدينة وطريقة الحساب ظاهرة فوق، وتقدر تغيّرها من الزرار اللي جنب اسم المدينة.</div>
@@ -277,6 +404,16 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
     <section class="view" id="v-quran">
       <div class="qhead"><div><h2>القرآن الكريم</h2><p>ياسر الدوسري · النص محفوظ على الجهاز</p></div></div>
+      <div class="wird">
+        <h4>وردك اليومي</h4>
+        <p id="wirdPlace">—</p>
+        <div class="bar2"><i id="wirdBar" style="width:0%"></i></div>
+        <div class="wrow">
+          <button class="wbtn gold" id="wirdGo">كمّل من هنا</button>
+          <button class="wbtn" id="wirdDone">خلصت وردي</button>
+        </div>
+        <div class="wseg" id="wirdSeg"></div>
+      </div>
       <div class="qstatus" id="qstatus">بتنزّل لوحدها على واي فاي، وبعد كده تشتغل من غير نت.</div>
       <div class="surahs" id="surahs"></div>
     </section>
@@ -326,6 +463,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="line"><div>أذان صوتي عند التنبيه<span>بيشتغل والتطبيق مفتوح</span></div><div class="sw on" id="swAdhan"></div></div>
     <div class="line"><div>إشعارات المتصفح<span id="notifState">لسه مش مسموح</span></div><div class="sw" id="swNotif"></div></div>
     <div class="line"><div>تنزيل القرآن على بيانات الموبايل<span>الافتراضي واي فاي بس</span></div><div class="sw" id="swData"></div></div>
+    <div class="line"><div>أذكار الصباح<span>تنبيه في الوقت اللي تختاره</span></div><div style="display:flex;gap:7px;align-items:center"><input type="time" id="sabahTime" class="tin" value="06:30"><div class="sw on" id="swSabah"></div></div></div>
+    <div class="line"><div>أذكار المساء<span>تنبيه في الوقت اللي تختاره</span></div><div style="display:flex;gap:7px;align-items:center"><input type="time" id="masaTime" class="tin" value="17:30"><div class="sw on" id="swMasa"></div></div></div>
+
     <button class="qbtn" id="sheetClose" style="margin-top:16px">تمام</button>
   </div>
 </div>
@@ -505,7 +645,7 @@ var heroLabel=document.getElementById('heroLabel'), heroName=document.getElement
     heroDate=document.getElementById('heroDate'), heroSun=document.getElementById('heroSun'),
     deck=document.getElementById('deck'), deckCity=document.getElementById('deckCity'),
     cityLabel=document.getElementById('cityLabel');
-var frontIdx=null, lastCur=null;
+var frontIdx=null, lastCur=null, lastIso=null;
 
 function fmtCd(ms){
   var s=Math.max(0,Math.floor(ms/1000));
@@ -557,6 +697,7 @@ function render(){
     heroBar.style.width='0%';
   }
   buildDeck(now, st);
+  if(st.iso!==lastIso){ lastIso=st.iso; renderLog(); renderWird(); }
   if((tick++ % 15)===0) checkAlerts(now);
 }
 setInterval(render,1000);
@@ -706,17 +847,21 @@ async function loadQuran(){
   quranLoading = false;
   return QURAN;
 }
-async function openSurah(n){
+async function openSurah(n, atAyah){
   var txt = '<div class="ayah">جاري التحميل…</div>';
   openReader(ar(n)+'. '+SURAHS[n-1].name, txt, n);
   var q = await loadQuran();
   if(!q || !q[n]){ rBody.innerHTML = '<div class="ayahnote">النص محتاج يتنزّل مرة واحدة وهو متصل بالنت.</div>'; return; }
   var ayahs = q[n].map(function(t, i){
-    return '<span class="ay">'+t+' <span class="aynum">﴿'+ar(i+1)+'﴾</span></span> ';
+    return '<span class="ay" data-a="'+(i+1)+'">'+t+' <span class="aynum">﴿'+ar(i+1)+'﴾</span></span> ';
   }).join('');
   var bism = (n===1 || n===9) ? '' : '<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
   rBody.innerHTML = bism + '<div class="qtext">'+ayahs+'</div>';
   rMeta.textContent = ar(SURAHS[n-1].ayahs)+' آية';
+  if(atAyah){
+    var el = rBody.querySelector('[data-a="'+atAyah+'"]');
+    if(el){ el.classList.add('here'); setTimeout(function(){ try{ el.scrollIntoView({block:'center'}); }catch(e){} },90); }
+  }
 }
 
 /* ---------- quran ---------- */
@@ -892,10 +1037,12 @@ function fireAlert(p){
   }
 }
 var lastPre = store.get('lastPre','');
-function toast(txt){
+function toast(txt, onTap){
   var el=document.getElementById('toast');
   if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); }
   el.textContent=txt; el.classList.add('on');
+  el.onclick = onTap || null;
+  el.style.pointerEvents = onTap ? 'auto' : 'none';
   clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('on'); },6000);
 }
 function preAlert(p, ms){
@@ -906,6 +1053,7 @@ function preAlert(p, ms){
   }
 }
 function checkAlerts(now){
+  checkDhikr(now);
   var st=info(now);
   PRAYERS.forEach(function(p){
     var ms=st.today[p.i];
@@ -953,8 +1101,194 @@ swNotif.addEventListener('click',async function(){
   renderSettings();
 });
 
+/* ---------- qibla ---------- */
+var KAABA={lat:21.4225,lon:39.8262};
+function qiblaBearing(lat,lon){
+  var la1=lat*R, la2=KAABA.lat*R, dLon=(KAABA.lon-lon)*R;
+  var y=Math.sin(dLon)*Math.cos(la2);
+  var x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dLon);
+  return ((Math.atan2(y,x)/R)+360)%360;
+}
+function dirWord(b){ return ['الشمال','شمال شرق','الشرق','جنوب شرق','الجنوب','جنوب غرب','الغرب','شمال غرب'][Math.round(b/45)%8]; }
+var qNeedle=document.getElementById('qNeedle'), qDeg=document.getElementById('qDeg'),
+    qHint=document.getElementById('qHint'), qMeta=document.getElementById('qiblaMeta'),
+    qStart=document.getElementById('qStart');
+var qBearing=qiblaBearing(city().lat,city().lon), qHeading=null, qLive=false;
+function qRender(){
+  qBearing=qiblaBearing(city().lat,city().lon);
+  var deg=Math.round(qBearing);
+  if(qMeta) qMeta.textContent=city().name+' · '+ar(deg)+'°';
+  if(qDeg) qDeg.textContent=ar(deg)+'°';
+  var rot=(qHeading===null)?qBearing:(qBearing-qHeading);
+  if(qNeedle) qNeedle.style.transform='rotate('+rot.toFixed(1)+'deg)';
+  if(qHint && qHeading===null){
+    qHint.textContent='القبلة على '+ar(deg)+'° من الشمال ('+dirWord(qBearing)+'). شغّل البوصلة لو موبايلك بيدعمها.';
+  }
+}
+function qOnOrient(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==='number' && !isNaN(e.webkitCompassHeading)) h=e.webkitCompassHeading;
+  else if(typeof e.alpha==='number' && e.alpha!==null) h=360-e.alpha;
+  if(h===null) return;
+  qHeading=(h+360)%360; qLive=true;
+  if(qStart) qStart.style.display='none';
+  if(qHint) qHint.textContent='البوصلة شغالة · لف الموبايل لحد ما الإبرة تبقى لفوق. لو الإبرة مش ثابتة حرّكه على شكل ٨.';
+  qRender();
+}
+async function qStartCompass(){
+  if(qStart) qStart.style.display='none';
+  if(!('DeviceOrientationEvent' in window)){
+    qHint.textContent='الموبايل مش بيدعم البوصلة. الاتجاه ثابت: القبلة على '+ar(Math.round(qBearing))+'° من الشمال ('+dirWord(qBearing)+').';
+    return;
+  }
+  try{
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      var r=await DeviceOrientationEvent.requestPermission();
+      if(r!=='granted'){
+        qHint.textContent='البوصلة مش مسموحة. القبلة على '+ar(Math.round(qBearing))+'° من الشمال ('+dirWord(qBearing)+').';
+        return;
+      }
+    }
+  }catch(err){
+    qHint.textContent='مش قادرين نفتح البوصلة. القبلة على '+ar(Math.round(qBearing))+'° من الشمال ('+dirWord(qBearing)+').';
+    return;
+  }
+  qHint.textContent='بندوّر على قراءة من البوصلة…';
+  window.addEventListener('deviceorientationabsolute',qOnOrient,true);
+  window.addEventListener('deviceorientation',qOnOrient,true);
+  setTimeout(function(){
+    if(!qLive) qHint.textContent='مفيش قراءة من بوصلة الجهاز. الاتجاه: القبلة على '+ar(Math.round(qBearing))+'° من الشمال ('+dirWord(qBearing)+').';
+  },2600);
+}
+if(qStart) qStart.addEventListener('click',qStartCompass);
+
+/* ---------- prayer log ---------- */
+var PKEYS=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'العصر'},{k:'maghrib',n:'المغرب'},{k:'isha',n:'العشاء'}];
+var plog=store.get('prayerlog',{});
+var pchips=document.getElementById('pchips'), pweek=document.getElementById('pweek'),
+    pWeekStat=document.getElementById('pWeekStat'), pMonthStat=document.getElementById('pMonthStat');
+function isoToday(){ return isoIn(city().tz); }
+function dayCount(iso){ var d=plog[iso]||{}; return PKEYS.filter(function(p){return !!d[p.k];}).length; }
+function renderLog(){
+  var d=isoToday(), day=plog[d]||{};
+  pchips.innerHTML=PKEYS.map(function(p){
+    return '<button class="pchip'+(day[p.k]?' on':'')+'" data-k="'+p.k+'">'+p.n+'<i>'+(day[p.k]?'✓':'·')+'</i></button>';
+  }).join('');
+  Array.prototype.forEach.call(pchips.querySelectorAll('.pchip'),function(el){
+    el.addEventListener('click',function(){
+      var k=el.dataset.k, dd=plog[d]||{};
+      if(dd[k]) delete dd[k]; else dd[k]=1;
+      plog[d]=dd; store.set('prayerlog',plog); renderLog();
+    });
+  });
+  var html='';
+  for(var i=6;i>=0;i--){
+    var iso=addDays(d,-i), dd=plog[iso]||{};
+    var wd=new Intl.DateTimeFormat('ar-EG',{timeZone:city().tz,weekday:'short'}).format(new Date(iso+'T12:00:00Z'));
+    html+='<div class="pday">'+wd+'<div class="dots">'+PKEYS.map(function(p){ return '<i class="'+(dd[p.k]?'on':'')+'"></i>'; }).join('')+'</div></div>';
+  }
+  pweek.innerHTML=html;
+  var w=0; for(var j=0;j<7;j++) w+=dayCount(addDays(d,-j));
+  pWeekStat.textContent='الأسبوع: '+ar(w)+' من '+ar(35);
+  var ym=d.slice(0,7), mcnt=0, mdays=0;
+  Object.keys(plog).forEach(function(k){
+    if(k.slice(0,7)===ym){ mdays++; mcnt+=dayCount(k); }
+  });
+  if(mdays){ pMonthStat.textContent='الشهر: '+ar(Math.round(mcnt/(mdays*5)*100))+'٪ في '+ar(mdays)+' يوم'; }
+  else pMonthStat.textContent='الشهر: لسه مفيش تسجيل';
+}
+
+/* ---------- daily wird ---------- */
+var wird=store.get('wird',{});
+if(!wird.surah) wird.surah=1;
+if(!wird.ayah) wird.ayah=1;
+if(!wird.portion) wird.portion=10;
+if(!wird.days) wird.days={};
+function saveWird(){ store.set('wird',wird); }
+function wirdToday(){ return wird.days[isoToday()]||0; }
+function advanceWird(n){
+  var s=wird.surah, ay=wird.ayah, guard=0;
+  while(n>0 && guard++<400){
+    var total=SURAHS[s-1].ayahs, left=total-ay+1;
+    if(n<left){ ay+=n; n=0; }
+    else { n-=left; s=(s%SURAHS.length)+1; ay=1; }
+  }
+  wird.surah=s; wird.ayah=ay;
+}
+var wirdPlace=document.getElementById('wirdPlace'), wirdBar=document.getElementById('wirdBar'),
+    wirdSeg=document.getElementById('wirdSeg'), wirdGo=document.getElementById('wirdGo'),
+    wirdDone=document.getElementById('wirdDone');
+function renderWird(){
+  var done=wirdToday(), portion=wird.portion;
+  wirdBar.style.width=Math.min(100,Math.round(done/portion*100))+'%';
+  wirdPlace.textContent='واقف عند سورة '+SURAHS[wird.surah-1].name+' · آية '+ar(wird.ayah)+' — النهاردة '+ar(done)+' من '+ar(portion)+' آية';
+  wirdSeg.innerHTML=[5,10,20,50].map(function(n){
+    return '<button data-p="'+n+'" class="'+(n===portion?'on':'')+'">'+ar(n)+' آية</button>';
+  }).join('');
+  Array.prototype.forEach.call(wirdSeg.querySelectorAll('button'),function(el){
+    el.addEventListener('click',function(){ wird.portion=+el.dataset.p; saveWird(); renderWird(); });
+  });
+}
+wirdGo.addEventListener('click',function(){ openSurah(wird.surah, wird.ayah); });
+wirdDone.addEventListener('click',function(){
+  var d=isoToday();
+  wird.days[d]=(wird.days[d]||0)+wird.portion;
+  advanceWird(wird.portion);
+  saveWird(); renderWird();
+  toast('تسلم، '+ar(wird.portion)+' آية النهاردة ✓');
+});
+rBody.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('.ay'):null;
+  if(!el || !readerSurah || !el.dataset.a) return;
+  wird.surah=readerSurah; wird.ayah=+el.dataset.a; saveWird(); renderWird();
+  toast('حفظنا مكانك: '+SURAHS[readerSurah-1].name+' · آية '+ar(wird.ayah));
+});
+
+/* ---------- morning / evening adhkar reminders ---------- */
+if(!settings.sabah) settings.sabah={on:true, at:'06:30'};
+if(!settings.masa) settings.masa={on:true, at:'17:30'};
+var swSabah=document.getElementById('swSabah'), swMasa=document.getElementById('swMasa'),
+    sabahTime=document.getElementById('sabahTime'), masaTime=document.getElementById('masaTime');
+function renderReminders(){
+  swSabah.classList.toggle('on',!!settings.sabah.on);
+  swMasa.classList.toggle('on',!!settings.masa.on);
+  sabahTime.value=settings.sabah.at;
+  masaTime.value=settings.masa.at;
+}
+function dhikrAlert(kind,label){
+  toast('وقت '+label+' · دوس هنا تقراها', function(){
+    showView('tasbih'); tState.group='sabah'; saveT(); renderTasbih();
+    window.scrollTo(0,0);
+  });
+  if(navigator.vibrate) navigator.vibrate([20,60,20]);
+  if('Notification' in window && Notification.permission==='granted'){
+    try{ new Notification('وقت '+label,{body:'افتح التطبيق واقراها من السبحة',icon:'icon-192.png',tag:'noor-'+kind}); }catch(e){}
+  }
+}
+function checkDhikr(now){
+  [['sabah','أذكار الصباح'],['masa','أذكار المساء']].forEach(function(pair){
+    var cfg=settings[pair[0]];
+    if(!cfg || !cfg.on || !cfg.at) return;
+    var hm=String(cfg.at).split(':');
+    var t=new Date(now); t.setHours(+hm[0]||0, +hm[1]||0, 0, 0);
+    var ms=t.getTime();
+    if(now>=ms && now-ms<120000){
+      var key=isoToday()+'|'+pair[0];
+      if(store.get('lastDhikr_'+pair[0],'')!==key){
+        store.set('lastDhikr_'+pair[0],key);
+        dhikrAlert(pair[0],pair[1]);
+      }
+    }
+  });
+}
+swSabah.addEventListener('click',function(){ settings.sabah.on=!settings.sabah.on; saveSettings(); renderReminders(); });
+swMasa.addEventListener('click',function(){ settings.masa.on=!settings.masa.on; saveSettings(); renderReminders(); });
+sabahTime.addEventListener('change',function(){ settings.sabah.at=sabahTime.value||'06:30'; saveSettings(); });
+masaTime.addEventListener('change',function(){ settings.masa.at=masaTime.value||'17:30'; saveSettings(); });
+
 /* ---------- boot ---------- */
 renderTasbih(); render(); renderSurahs(); renderSettings(); renderSalahSection();
+renderLog(); renderWird(); renderReminders(); qRender();
 setTimeout(function(){ loadQuran(); }, 2500);
 var installEvt=null, installBtn=document.getElementById('installBtn');
 function isStandalone(){ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true; }

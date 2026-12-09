@@ -1,5 +1,5 @@
-const SHELL = 'noor-shell-v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png'];
+const SHELL = 'noor-shell-v4';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png', './quran.json'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(function(c){
