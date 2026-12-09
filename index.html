@@ -1219,7 +1219,7 @@ var PKEYS=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'ال
 var plog=store.get('prayerlog',{});
 var pchips=document.getElementById('pchips'), pweek=document.getElementById('pweek'),
     pWeekStat=document.getElementById('pWeekStat'), pMonthStat=document.getElementById('pMonthStat');
-function isoToday(){ var t=store.get('testday',''); if(t) return t; return isoIn(city().tz); }
+function isoToday(){ return isoIn(city().tz); }
 function dayCount(iso){ var d=plog[iso]||{}; return PKEYS.filter(function(p){return !!d[p.k];}).length; }
 function renderLog(){
   var d=isoToday(), day=plog[d]||{};
