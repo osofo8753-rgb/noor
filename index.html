@@ -564,7 +564,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <div class="stitle">تايمر النوم</div>
   <div class="srow">
     <button class="sstep" id="sleepMinus">−</button>
-    <input id="sleepMin" class="smin" type="number" min="1" max="500" value="30" inputmode="numeric">
+    <input id="sleepMin" class="smin" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" value="٣٠" autocomplete="off">
     <button class="sstep" id="sleepPlus">+</button>
     <span class="slabel">دقيقة</span>
   </div>
@@ -1551,7 +1551,7 @@ function sleepStop(){
 function renderSleepPanel(){
   if(!sleepPanel) return;
   var left = sleep.mode==='timer' ? Math.max(0,sleep.endAt-Date.now()) : 0;
-  if(sleep.mode==='timer' && sleepMin) sleepMin.value=String(Math.max(1,Math.round(left/60000)));
+  if(sleep.mode==='timer') setMin(Math.max(1,Math.round(left/60000)));
 }
 function sleepSet(v){
   if(v==='off'){ sleep.mode=null; sleep.endAt=0; sleepChip(); if(sleepPanel) sleepPanel.classList.remove('on'); return; }
@@ -1565,19 +1565,24 @@ function sleepTick(){
   if(sleep.mode==='timer' && Date.now()>=sleep.endAt) sleepStop();
   sleepChip();
 }
-var sleepMin=document.getElementById('sleepMin');
+var sleepMin=document.getElementById('sleepMin'), sleepVal=30;
+function toLatin(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); }
 function clampMin(v){ v=Math.round(+v||0); if(!v) v=1; return Math.max(1,Math.min(500,v)); }
-function setMin(v){ if(sleepMin){ sleepMin.value=String(clampMin(v)); } }
+function setMin(v){ sleepVal=clampMin(v); if(sleepMin) sleepMin.value=ar(sleepVal); }
 if(sleepPanel){
   var minus=document.getElementById('sleepMinus'), plus=document.getElementById('sleepPlus');
-  if(minus) minus.addEventListener('click', function(){ setMin((+sleepMin.value||30)-5); });
-  if(plus) plus.addEventListener('click', function(){ setMin((+sleepMin.value||30)+5); });
-  if(sleepMin) sleepMin.addEventListener('change', function(){ setMin(sleepMin.value); });
+  if(minus) minus.addEventListener('click', function(){ setMin(sleepVal-5); });
+  if(plus) plus.addEventListener('click', function(){ setMin(sleepVal+5); });
+  if(sleepMin){
+    sleepMin.addEventListener('input', function(){ sleepVal=clampMin(toLatin(sleepMin.value).replace(/[^0-9]/g,'')); });
+    sleepMin.addEventListener('change', function(){ setMin(sleepVal); });
+    sleepMin.addEventListener('blur', function(){ setMin(sleepVal); });
+  }
   Array.prototype.forEach.call(sleepPanel.querySelectorAll('.squick button'), function(btn){
     btn.addEventListener('click', function(){ setMin(btn.dataset.min); });
   });
   var st=document.getElementById('sleepStart');
-  if(st) st.addEventListener('click', function(){ sleepSet(clampMin(sleepMin.value)); });
+  if(st) st.addEventListener('click', function(){ sleepSet(sleepVal); });
   var ss=document.getElementById('sleepSurah');
   if(ss) ss.addEventListener('click', function(){ sleepSet('surah'); });
   var so=document.getElementById('sleepOff');
