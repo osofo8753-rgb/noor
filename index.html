@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="e82d046f2a">
+<meta name="noor-build" content="68ceb3307c">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -353,7 +353,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .dcard .dfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px;margin-top:2px}
 .dcard .tgt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
 .dcard .tglabel{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.dcard .tghint{color:var(--dim);margin-right:6px}
+.dcard .tghint{color:var(--dim)}
 .dcard .tsteprow{display:flex;align-items:center;gap:5px}
 .dcard .tval{min-width:36px;text-align:center;font-size:19px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;line-height:1}
 .tstep{width:34px;height:34px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:var(--txt);font-family:inherit;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -961,7 +961,7 @@ var TGDEF = 33, TGMIN = 1, TGMAX = 9999;
 
 function getTg(it){ var v = tState.targets[it.id]; return (typeof v === 'number' && v >= TGMIN) ? v : TGDEF; }
 function ringOff(c, tg){ var p = (tg > 0) ? Math.min(1, c/tg) : 0; return (CRING*(1-p)).toFixed(1); }
-function hintOf(it, tg){ return (it.r && it.r !== tg) ? '<span class="tghint">السنة '+ar(it.r)+'</span>' : ''; }
+function hintOf(it, tg){ return (it.r && it.r !== tg) ? ' <span class="tghint">السنة '+ar(it.r)+'</span>' : ''; }
 
 function renderGroupBar(){}
 
