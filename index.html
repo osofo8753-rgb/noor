@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="sleepend1">
+<meta name="noor-build" content="a580abd694">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2099,6 +2099,7 @@ function pbSeekAyah(n,a){
 }
 function ayPlay(n,a,chain){
   if(!n) return;
+  if(QFULL===null){ qFullLoad().then(function(){ ayPlay(n,a,chain); }); return; }
   if(chain) pb.chain=chain;
   var tok=++pb.tok;
   pb.n=n; pb.a=a; pb.playing=true;
@@ -2186,8 +2187,19 @@ ayAudio.addEventListener('ended', function(){
   if(pb.chain==='surah' && pb.n<SURAHS.length){ playSurah(pb.n+1); return; }
   pb.playing=false; updPlayBtn();
 });
-ayAudio.addEventListener('play',function(){ pb.playing=true; updPlayBtn(); });
-ayAudio.addEventListener('pause',function(){ updPlayBtn(); });
+ayAudio.addEventListener('play',function(){
+  pb.playing=true; updPlayBtn();
+  try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; }catch(e){}
+});
+ayAudio.addEventListener('pause',function(){
+  updPlayBtn();
+  if(!pb.playing || ayAudio.ended) return;
+  setTimeout(function(){
+    if(pb.playing && !ayAudio.ended && ayAudio.paused){
+      try{ var pr=ayAudio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+    }
+  }, 600);
+});
 ayAudio.addEventListener('timeupdate',function(){
   var t=ayAudio.currentTime;
   if(pb.full && pb.offs){
@@ -2954,6 +2966,7 @@ if(sleepPanel){
 /* ---------- boot ---------- */
 renderTasbih(); render(); renderSurahs(); renderSettings(); renderSalahSection();
 durIdxLoad(curRec().id).then(function(){ renderSurahs(); });
+qFullLoad().then(function(){ renderSurahs(); });
 renderLog(); renderWird(); renderReminders(); qRender();
 setTimeout(function(){ loadQuran(); }, 2500);
 var installEvt=null, installBtn=document.getElementById('installBtn');
@@ -3457,6 +3470,17 @@ function auEl(){
   el.preload = 'auto';
   el.setAttribute('playsinline','');
   el.addEventListener('timeupdate', auTick);
+  el.addEventListener('play', function(){
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState = 'playing'; }catch(e){} }
+  });
+  el.addEventListener('pause', function(){
+    if(!au.active || !au.playing || el.ended) return;
+    setTimeout(function(){
+      if(au.active && au.playing && au.el && au.el.paused && !au.el.ended){
+        try{ var pr = au.el.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
+      }
+    }, 600);
+  });
   el.addEventListener('ended', function(){
     if(!au.active) return;
     if(sleep.expired){ sleepStop(); return; }
@@ -4239,6 +4263,18 @@ function quranRangeItems(n, from, to){
 
 /* ---------- generic sequential player (hadith, future queues) ---------- */
 var qp = {el:null, list:[], i:0, playing:false, active:false, label:'', onState:null, toks:0};
+/* buffer the next item while this one plays, so the hand-off needs no network
+   when the screen is off or the radio has gone to sleep */
+var qpPre=null;
+function qpPreload(){
+  try{
+    if(!qp.active) return;
+    var nx = qp.list[qp.i+1];
+    if(!nx || !nx.url) return;
+    if(!qpPre){ qpPre = document.createElement('audio'); qpPre.preload='auto'; qpPre.setAttribute('playsinline',''); qpPre.muted=true; }
+    if(qpPre.getAttribute('data-u') !== nx.url){ qpPre.setAttribute('data-u', nx.url); qpPre.src = nx.url; try{ qpPre.load(); }catch(e){} }
+  }catch(e){}
+}
 function qpEl(){
   if(qp.el) return qp.el;
   var el = document.createElement('audio');
@@ -4252,6 +4288,19 @@ function qpEl(){
   el.addEventListener('error', function(){
     if(!qp.active) return;
     if(qp.i+1 < qp.list.length) qpPlay(qp.i+1); else qpStop();
+  });
+  el.addEventListener('play', function(){
+    qp.playing = true;
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState = 'playing'; }catch(e){} }
+    qpPreload();
+  });
+  el.addEventListener('pause', function(){
+    if(!qp.active || !qp.playing || el.ended) return;
+    setTimeout(function(){
+      if(qp.active && qp.playing && qp.el && qp.el.paused && !qp.el.ended){
+        try{ var pr = qp.el.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
+      }
+    }, 600);
   });
   el.addEventListener('play', function(){ qp.playing = true; qpSay(); });
   el.addEventListener('pause', function(){ qp.playing = false; qpSay(); });
