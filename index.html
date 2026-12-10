@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="41ec2d6104">
+<meta name="noor-build" content="e2cfa2b1e0">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1943,12 +1943,16 @@ function secStr(s){
 function updateMedia(n){
   if(!('mediaSession' in navigator)) return;
   try{
-    navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1].name, artist:curRec().ar, album:'القرآن الكريم'});
+    navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1].name, artist:curRec().ar, album:'القرآن الكريم',
+      artwork:[{src:'icon-512.png', sizes:'512x512', type:'image/png'},{src:'icon-192.png', sizes:'192x192', type:'image/png'}]});
     navigator.mediaSession.setActionHandler('nexttrack',function(){ playSurah(Math.min(SURAHS.length,pb.n+1)); });
     navigator.mediaSession.setActionHandler('previoustrack',function(){ playSurah(Math.max(1,pb.n-1)); });
     navigator.mediaSession.setActionHandler('play',function(){ ayAudio.play().catch(function(){}); });
     navigator.mediaSession.setActionHandler('pause',function(){ ayAudio.pause(); });
     navigator.mediaSession.setActionHandler('stop',function(){ ayStop(); });
+    navigator.mediaSession.setActionHandler('seekbackward',function(d){ try{ ayAudio.currentTime=Math.max(0, ayAudio.currentTime-((d&&d.seekOffset)||10)); }catch(e){} });
+    navigator.mediaSession.setActionHandler('seekforward',function(d){ try{ ayAudio.currentTime=ayAudio.currentTime+((d&&d.seekOffset)||10); }catch(e){} });
+    navigator.mediaSession.setActionHandler('seekto',function(d){ if(d&&d.seekTime!=null){ try{ ayAudio.currentTime=d.seekTime; }catch(e){} } });
   }catch(e){}
 }
 /* --- continuous playback: one file per surah, ayahs are positions inside it --- */
@@ -3507,13 +3511,34 @@ function auMedia(){
   if(!('mediaSession' in navigator)) return;
   try{
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: rTitle.textContent, artist: 'قصص الأنبياء · قراءة صوتية', album: 'نور'
+      title: rTitle.textContent, artist: 'قصص الأنبياء · قراءة صوتية', album: 'نور',
+      artwork: [{src:'icon-512.png', sizes:'512x512', type:'image/png'},
+                {src:'icon-192.png', sizes:'192x192', type:'image/png'}]
     });
     navigator.mediaSession.setActionHandler('play', function(){ auResume(); });
     navigator.mediaSession.setActionHandler('pause', function(){ auPause(); });
     navigator.mediaSession.setActionHandler('stop', function(){ auHalt(); });
+    navigator.mediaSession.setActionHandler('seekbackward', function(d){ auNudge(-((d && d.seekOffset) || 15)); });
+    navigator.mediaSession.setActionHandler('seekforward', function(d){ auNudge((d && d.seekOffset) || 15); });
+    navigator.mediaSession.setActionHandler('seekto', function(d){
+      if(d && d.seekTime != null) auSeekTo(d.seekTime);
+    });
     navigator.mediaSession.playbackState = 'playing';
   }catch(e){}
+}
+/* lock-screen seeking inside the joined chapter file */
+function auSeekTo(sec){
+  var el = au.el; if(!el || !isFinite(el.duration)) return;
+  var segs = AUDIO_MAN[au.id] || [], fx = auFull(au.id);
+  if(!fx || !fx.offs || !fx.offs.length) return;
+  var offs = fx.offs, k = 0;
+  for(var i = 0; i < offs.length; i++){ if(sec >= offs[i] - 0.05) k = i; }
+  au.i = k;
+  try{ el.currentTime = sec; }catch(e){}
+}
+function auNudge(delta){
+  var el = au.el; if(!el) return;
+  auSeekTo(Math.max(0, (el.currentTime || 0) + delta));
 }
 
 /* ===== hadith ===== */
@@ -4032,11 +4057,19 @@ function qpPlay(i){
       if('mediaSession' in navigator){
         try{
           navigator.mediaSession.metadata = new MediaMetadata({
-            title: it.label || qp.label, artist: qp.label, album: 'نور'
+            title: it.label || qp.label, artist: qp.label, album: 'نور',
+            artwork: [{src:'icon-512.png', sizes:'512x512', type:'image/png'},
+                      {src:'icon-192.png', sizes:'192x192', type:'image/png'}]
           });
           navigator.mediaSession.setActionHandler('play', function(){ qpResume(); });
           navigator.mediaSession.setActionHandler('pause', function(){ qpPause(); });
           navigator.mediaSession.setActionHandler('stop', function(){ qpStop(); });
+          navigator.mediaSession.setActionHandler('nexttrack', function(){ if(qp.active) qpPlay(qp.i+1); });
+          navigator.mediaSession.setActionHandler('previoustrack', function(){ if(qp.active) qpPlay(Math.max(0, qp.i-1)); });
+          navigator.mediaSession.setActionHandler('seekbackward', function(d){ qpNudge(-((d && d.seekOffset) || 15)); });
+          navigator.mediaSession.setActionHandler('seekforward', function(d){ qpNudge((d && d.seekOffset) || 15); });
+          navigator.mediaSession.setActionHandler('seekto', function(d){ if(d && d.seekTime != null) qpNudge(0, d.seekTime); });
+          navigator.mediaSession.playbackState = 'playing';
         }catch(e){}
       }
       qpSay();
@@ -4061,6 +4094,10 @@ function qpStart(list, label, onState){
   qpPlay(0);
 }
 function qpPause(){ qp.playing = false; if(qp.el){ try{ qp.el.pause(); }catch(e){} } qpSay(); }
+function qpNudge(delta, absolute){
+  var el = qp.el; if(!el || !isFinite(el.duration)) return;
+  try{ el.currentTime = (absolute != null) ? Math.max(0, Math.min(el.duration - 0.2, absolute)) : Math.max(0, el.currentTime + delta); }catch(e){}
+}
 function qpResume(){ if(!qp.active){ return; } qp.playing = true; if(qp.el){ var p=qp.el.play(); if(p&&p.catch) p.catch(function(){}); } qpSay(); }
 function qpStop(){
   qp.active = false;
