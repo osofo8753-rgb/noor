@@ -1,4 +1,4 @@
-const SHELL = 'noor-shell-2a00643fd0';
+const SHELL = 'noor-shell-ce4509dec5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
@@ -14,7 +14,7 @@ self.addEventListener('install', function(e){
 });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.map(function(k){ return (k===SHELL) ? null : caches.delete(k); }));
+    return Promise.all(keys.map(function(k){ return (k===SHELL || k.indexOf('noor-dl-')===0) ? null : caches.delete(k); }));
   }).then(function(){ return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function(e){

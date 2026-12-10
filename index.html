@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="2a00643fd0">
+<meta name="noor-build" content="ce4509dec5">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -132,6 +132,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .qbtn:disabled{opacity:.45}
 .qprog{font-size:13.5px;color:var(--muted);margin:0 2px 10px;min-height:14px}
 .surahs{display:flex;flex-direction:column;gap:7px}
+.dlchip{display:inline-grid;place-items:center;min-width:54px;height:34px;padding:0 8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--muted);font-size:12px;font-family:inherit;line-height:1;flex:0 0 auto}
+.dlchip.done{background:rgba(87,214,199,.14);border-color:rgba(87,214,199,.3);color:#a9efe7}
+.dlchip.busy{color:var(--gold2);border-color:rgba(216,178,106,.4)}
+.dlchip.arm{color:#f2ddb0;border-color:rgba(216,178,106,.5);background:rgba(216,178,106,.14)}
+.dlnote{font-size:12.5px;color:var(--dim);padding:8px 6px;text-align:center}
+.hplay.dlall{margin-top:8px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:var(--muted)}
 .srow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--stroke);transform:translateZ(6px)}
 .srow .n{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-size:14px;color:var(--gold2);background:rgba(216,178,106,.12);border:1px solid rgba(216,178,106,.22)}
 .srow .nm{flex:1;min-width:0}
@@ -753,6 +759,7 @@ body.hasq .view{padding-bottom:calc(212px + var(--safe-b))}
       <div class="qhead"><div><h2>قصص الأنبياء</h2><p>للحافظ ابن كثير · النص كما هو</p></div></div>
       <div class="srcnote">النص من كتاب «قصص الأنبياء» للحافظ عماد الدين ابن كثير، وهو قسم قصص الأنبياء من كتابه «البداية والنهاية»، بتحقيق مصطفى عبد الواحد، الطبعة الأولى ١٣٨٨هـ. منقول كما هو من غير تلخيص ولا تصرف، وفيه أسانيد الروايات كما ذكرها المؤلف.</div>
       <div class="stories" id="storyList"><div class="sload">بيتحمّل…</div></div>
+      <div class="dlnote" id="dlNote2">—</div>
       <div class="foot">القصص محفوظة على الجهاز وتشتغل من غير نت. مكان وقوفك في كل قصة بيتحفظ لوحده.</div>
     </section>
   </div>
@@ -1426,10 +1433,12 @@ function renderStoryList(){
       '<span class="st-body"><b class="st-t">'+esc(c.t)+'</b>'+(c.s?'<span class="st-s">'+esc(c.s)+'</span>':'')+'</span>'+
       (function(){ var L=storyLen(c.id); return L?'<span class="st-l">'+(L<60?fmtLen(L):fmtHM(L))+'</span>':''; })()+
       (p?'<span class="st-p">متابعة</span>':'')+
+      '<span class="dlchip" data-sdl="'+c.id+'">⤓</span>'+
       '<span class="qadd" data-sqadd="'+c.id+'">＋</span>'+
     '</button>';
   });
   storyList.innerHTML = html;
+  if(typeof dlLoadSizes === 'function'){ dlLoadSizes().then(function(){ return dlRescan(); }); }
   Array.prototype.forEach.call(storyList.querySelectorAll('.story'), function(el){
     el.addEventListener('click', function(ev){
       var ab=ev.target.closest ? ev.target.closest('[data-sqadd]') : null;
@@ -3297,12 +3306,6 @@ function auPlaySeg(i){
   if(fx && fx.offs && fx.offs.length === segs.length){
     au.full = true;
     var same = (el.getAttribute('data-full') === au.id) && el.readyState >= 1;
-    if(!same){
-      el.preload = 'auto';
-      el.src = 'audio_full/' + au.id + '.m4a';
-      el.setAttribute('data-full', au.id);
-      try{ el.load(); }catch(e){}
-    }
     ttsState('الجزء ' + ar(i+1) + ' من ' + ar(segs.length) + ' · بنجهّز…');
     var go = function(){
       if(!au.active) return;
@@ -3312,8 +3315,19 @@ function auPlaySeg(i){
       if(pr && pr.then) pr.then(function(){ au.playing = true; auIcon(true); }).catch(function(){ au.playing = false; auIcon(false); });
       else { au.playing = true; auIcon(true); }
     };
-    if(same) go();
-    else el.addEventListener('loadedmetadata', go, {once:true});
+    if(same){ go(); }
+    else{
+      var tk3 = au.tok = (au.tok || 0) + 1;
+      /* downloaded copy first, network second */
+      dlPlayUrl('audio_full/' + au.id + '.m4a').then(function(u){
+        if(!au.active || tk3 !== au.tok) return;
+        el.preload = 'auto';
+        el.src = u;
+        el.setAttribute('data-full', au.id);
+        try{ el.load(); }catch(e){}
+        el.addEventListener('loadedmetadata', go, {once:true});
+      });
+    }
     return;
   }
   au.full = false;
@@ -3698,10 +3712,14 @@ function hdRender(){
       }
       var blab = 'شغّل الأربعين' + ((nTot > 0 && (full || allDur)) ? ' · ' + qFmt(nTot) : '');
       if(nItems.length) h += '<button class="hplay" data-label="'+blab+'">' + (qp.active ? 'وقّف التشغيل' : blab) + '</button>';
+      h += '<button class="hplay dlall" id="dlAllHadith">نزّل الأربعين كله</button>';
+      h += '<div class="dlnote" id="dlNote">—</div>';
       nw2.hadiths.forEach(function(x, i){
-        h += hdRow(x.n, x.title, hdSnip(x.text.replace(/^«/, '')), 'data-h="'+i+'"', haudDur('nawawi', x.n));
+        var _r = hdRow(x.n, x.title, hdSnip(x.text.replace(/^«/, '')), 'data-h="'+i+'"', haudDur('nawawi', x.n));
+        h += _r.replace('</button>', '<span class="dlchip" data-hdl="'+x.n+'">⤓</span></button>');
       });
       hListEl.innerHTML = h;
+      if(typeof dlLoadSizes === 'function'){ dlLoadSizes().then(function(){ return dlRescan(); }); }
       Array.prototype.forEach.call(hListEl.querySelectorAll('.hrow'), function(el){
         el.addEventListener('click', function(){ hdOpenNawawi(+el.dataset.h); });
       });
@@ -4003,20 +4021,26 @@ function qpPlay(i){
   var it = qp.list[i], el = qpEl(), tk = ++qp.toks;
   function go(u){
     if(tk !== qp.toks || !qp.active) return;
-    el.src = u;
-    var pr = el.play();
-    if(pr && pr.catch) pr.catch(function(){ qp.playing = false; qpSay(); });
-    if('mediaSession' in navigator){
-      try{
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: it.label || qp.label, artist: qp.label, album: 'نور'
-        });
-        navigator.mediaSession.setActionHandler('play', function(){ qpResume(); });
-        navigator.mediaSession.setActionHandler('pause', function(){ qpPause(); });
-        navigator.mediaSession.setActionHandler('stop', function(){ qpStop(); });
-      }catch(e){}
-    }
-    qpSay();
+    var set = function(src){
+      if(tk !== qp.toks || !qp.active) return;
+      el.src = src;
+      var pr = el.play();
+      if(pr && pr.catch) pr.catch(function(){ qp.playing = false; qpSay(); });
+      if('mediaSession' in navigator){
+        try{
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: it.label || qp.label, artist: qp.label, album: 'نور'
+          });
+          navigator.mediaSession.setActionHandler('play', function(){ qpResume(); });
+          navigator.mediaSession.setActionHandler('pause', function(){ qpPause(); });
+          navigator.mediaSession.setActionHandler('stop', function(){ qpStop(); });
+        }catch(e){}
+      }
+      qpSay();
+    };
+    /* a downloaded copy plays from the device, the network is the fallback */
+    if(typeof dlPlayUrl === 'function'){ dlPlayUrl(u).then(set, function(){ set(u); }); }
+    else set(u);
   }
   if(it.get){
     it.get().then(go).catch(function(){ if(tk === qp.toks && qp.active) qpPlay(i+1); });
@@ -4145,6 +4169,179 @@ function qPlay(){
   if(!ready.length){ start(); return; }
   Promise.all(ready).then(start, start);
 }
+
+/* ===== offline downloads ===== */
+/* ---------- offline narration: downloaded audio in its own Cache API store ----------
+   Kept apart from the service-worker shell cache (which a new build replaces), so a
+   downloaded chapter or hadith survives updates. Playback asks this store first and
+   falls back to the network. */
+var DL_CACHE = 'noor-dl-audio-v1';
+var DL_SIZES = null, dlBusy = null, dlPct = 0, dlHave = {}, dlArmed = {}, dlAllBusy = false;
+
+function dlSupported(){
+  try{ return !!(window.caches && window.caches.open && window.Response && window.Blob && window.fetch); }catch(e){ return false; }
+}
+function dlUrl(p){ try{ return new URL(p, location.href).href; }catch(e){ return p; } }
+function dlOpen(){ return caches.open(DL_CACHE); }
+function dlPad(n){ n = +n; return n<10 ? '00'+n : (n<100 ? '0'+n : ''+n); }
+function dlPathFor(kind, key){ return kind === 'chapter' ? ('audio_full/' + key + '.m4a') : ('hadith_audio/nawawi-' + dlPad(key) + '.m4a'); }
+function dlGet(p){
+  if(!dlSupported()) return Promise.resolve(null);
+  return dlOpen().then(function(c){ return c.match(dlUrl(p)); }).catch(function(){ return null; });
+}
+function dlSizeIn(r){
+  if(!r) return 0;
+  var h = r.headers.get('x-dl-size');
+  return h ? (+h || 0) : 0;
+}
+function dlLoadSizes(){
+  if(DL_SIZES) return Promise.resolve(DL_SIZES);
+  return fetch('dl_sizes.json', {cache:'force-cache'}).then(function(r){ return r.ok ? r.json() : {}; })
+    .then(function(j){ DL_SIZES = j || {}; return DL_SIZES; })
+    .catch(function(){ DL_SIZES = {}; return DL_SIZES; });
+}
+function dlKnown(kind, key){
+  if(!DL_SIZES) return null;
+  var m = kind === 'chapter' ? (DL_SIZES.chapters || {}) : (DL_SIZES.hadith || {});
+  var v = m[key]; return (v == null) ? null : v;
+}
+function dlRescan(){
+  if(!dlSupported()){ dlHave = {}; dlPaint(); return Promise.resolve(); }
+  return dlOpen().then(function(c){ return c.keys(); }).then(function(keys){
+    dlHave = {}; keys.forEach(function(k){ dlHave[k.url || String(k)] = 1; }); dlPaint();
+  }).catch(function(){ dlPaint(); });
+}
+function dlTotal(){
+  if(!dlSupported()) return Promise.resolve(0);
+  return dlOpen().then(function(c){
+    return c.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){ return c.match(k).then(dlSizeIn).catch(function(){ return 0; }); }));
+    });
+  }).then(function(a){ return a.reduce(function(x,y){ return x+y; }, 0); }).catch(function(){ return 0; });
+}
+function dlFetchBlob(p, onProg){
+  return fetch(dlUrl(p), {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('http ' + r.status);
+    var total = +(r.headers.get('content-length') || 0);
+    if(!r.body || !r.body.getReader){ return r.blob().then(function(b){ if(onProg) onProg(1); return b; }); }
+    var rd = r.body.getReader(), parts = [], got = 0;
+    function pump(){
+      return rd.read().then(function(s){
+        if(s.done) return new Blob(parts, {type:'audio/mp4'});
+        parts.push(s.value); got += (s.value.length || 0);
+        if(onProg) onProg(total ? Math.min(1, got/total) : 0.5);
+        return pump();
+      });
+    }
+    return pump();
+  });
+}
+function dlRemove(p){
+  if(!dlSupported()) return Promise.resolve();
+  return dlOpen().then(function(c){ return c.delete(dlUrl(p)); }).then(function(){
+    delete dlHave[dlUrl(p)]; dlPaint();
+  }).catch(function(){});
+}
+function dlOne(kind, key, path){
+  if(dlBusy) return Promise.reject(new Error('busy'));
+  if(!dlSupported()) return Promise.reject(new Error('unsupported'));
+  dlBusy = path; dlPct = 0; dlPaint();
+  return dlFetchBlob(path, function(f){ dlPct = f; dlPaint(); }).then(function(blob){
+    if(!blob || !blob.size) throw new Error('empty');
+    return dlOpen().then(function(c){
+      return c.put(dlUrl(path), new Response(blob, {headers:{'content-type':'audio/mp4','x-dl-size':String(blob.size)}}));
+    }).then(function(){
+      dlBusy = null; dlPct = 0; dlHave[dlUrl(path)] = 1; dlPaint(); return blob.size;
+    });
+  }).catch(function(e){
+    dlBusy = null; dlPct = 0;
+    return dlRemove(path).then(function(){ dlPaint(); throw e; });
+  });
+}
+/* playable source: downloaded copy first, network second */
+function dlPlayUrl(path){
+  return dlGet(path).then(function(r){
+    if(!r) return path;
+    return r.blob().then(function(b){ return URL.createObjectURL(b); });
+  }).catch(function(){ return path; });
+}
+function dlChipText(el, path, size){
+  var u = dlUrl(path);
+  if(dlBusy === path){ el.className = 'dlchip busy'; el.textContent = ar(Math.round(dlPct*100)) + '٪'; return; }
+  if(dlHave[u]){ el.className = 'dlchip done' + (dlArmed[u] ? ' arm' : ''); el.textContent = dlArmed[u] ? 'متأكد؟' : '✓'; return; }
+  el.className = 'dlchip'; el.textContent = (size == null) ? '⤓' : ('⤓ ' + fmtSize(size));
+}
+function dlNotes(){ return [document.getElementById('dlNote'), document.getElementById('dlNote2')].filter(Boolean); }
+function dlPaint(){
+  var notes = dlNotes(), note = notes[0] || null;
+  if(!dlSupported()){
+    notes.forEach(function(n){ n.textContent = 'التخزين مش متاح على الجهاز ده، فمش ممكن ننزّل الصوت هنا.'; });
+    return;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sdl]'), function(el){
+    var k = el.getAttribute('data-sdl');
+    dlChipText(el, dlPathFor('chapter', k), dlKnown('chapter', k));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hdl]'), function(el){
+    var k = el.getAttribute('data-hdl');
+    dlChipText(el, dlPathFor('hadith', k), dlKnown('hadith', k));
+  });
+  if(notes.length && !dlAllBusy){
+    dlTotal().then(function(b){
+      var txt = b > 0 ? ('الصوت اللي على الجهاز: ' + fmtSize(b)) : 'لسه مفيش صوت متحمّل على الجهاز.';
+      notes.forEach(function(n){ n.textContent = txt; });
+    });
+  }
+}
+function dlAllHadith(){
+  if(dlAllBusy) return;
+  if(!dlSupported()){ toast('التخزين مش متاح على الجهاز ده'); return; }
+  var note = document.getElementById('dlNote') || document.getElementById('dlNote2');
+  dlAllBusy = true;
+  var n = 0, fail = 0;
+  function step(){
+    if(n >= 42){
+      dlAllBusy = false;
+      toast(fail ? ('خلصنا ' + ar(42-fail) + ' من ' + ar(42) + '، والباقي جرّبه تاني') : 'الأربعين كلها على الجهاز');
+      dlPaint(); return;
+    }
+    n++;
+    var path = dlPathFor('hadith', n);
+    if(note) note.textContent = 'بننزّل الأربعين · ' + ar(n) + ' من ' + ar(42);
+    if(dlHave[dlUrl(path)]){ step(); return; }
+    dlOne('hadith', n, path).then(step).catch(function(){ fail++; step(); });
+  }
+  step();
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  var c = (t && t.closest) ? t.closest('[data-sdl],[data-hdl],#dlAllHadith') : null;
+  if(!c) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if(c.id === 'dlAllHadith'){ dlAllHadith(); return; }
+  var isChap = c.hasAttribute('data-sdl');
+  var key = isChap ? c.getAttribute('data-sdl') : c.getAttribute('data-hdl');
+  if(!dlSupported()){ toast('التخزين مش متاح على الجهاز ده، فمش ممكن ننزّل الصوت'); return; }
+  var path = dlPathFor(isChap ? 'chapter' : 'hadith', key);
+  var u = dlUrl(path);
+  if(dlBusy){ toast('استنى التحميل اللي شغال يخلص'); return; }
+  if(dlHave[u]){
+    if(!dlArmed[u]){
+      dlArmed[u] = 1; dlPaint();
+      setTimeout(function(){ delete dlArmed[u]; dlPaint(); }, 3000);
+      return;
+    }
+    delete dlArmed[u];
+    dlRemove(path).then(function(){ toast('اتمسح من الجهاز'); });
+    return;
+  }
+  dlOne(isChap ? 'chapter' : 'hadith', key, path).then(function(b){
+    toast('اتنزّل · ' + fmtSize(b));
+  }).catch(function(e){
+    toast((e && e.message === 'busy') ? 'استنى التحميل اللي شغال يخلص' : 'التحميل مش راضي يكمل · جرّب تاني');
+  });
+}, true);
+if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', function(){ dlLoadSizes().then(function(){ return dlRescan(); }); }); } else { dlLoadSizes().then(function(){ return dlRescan(); }); }
 
 })();
 
