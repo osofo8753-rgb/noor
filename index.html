@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="614d9403bd">
+<meta name="noor-build" content="8db57d67c4">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -395,6 +395,16 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .st-h:first-child{margin-top:4px}
 .st-txt{font-family:'Amiri',serif;font-size:19px;line-height:2.1;color:#eaf1f9;margin:0 0 12px}
 .st-sep{text-align:center;color:var(--dim);font-size:13px;margin:6px 0 14px;letter-spacing:3px}
+.rmodes{display:flex;gap:7px;padding:10px 14px 10px;flex:0 0 auto}
+.rmode{flex:1;padding:12px 0;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.045);color:var(--muted);font-family:inherit;font-size:14.5px;font-weight:600}
+.rmode.on{background:linear-gradient(160deg,rgba(216,178,106,.2),rgba(216,178,106,.07));border-color:rgba(216,178,106,.45);color:var(--gold2)}
+.tbar{display:flex;align-items:center;gap:11px;padding:0 14px 10px;flex:0 0 auto}
+.tbar .tplay{width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(216,178,106,.42);background:rgba(216,178,106,.16);color:var(--gold2);font-size:15px;display:grid;place-items:center;font-family:inherit}
+.tbar .twho{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tbar .twho b{font-size:14px;font-weight:700;color:var(--txt)}
+.tbar .twho span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchip{height:38px;flex:0 0 auto;padding:0 13px;border-radius:12px;border:1px solid var(--stroke);background:rgba(255,255,255,.05);color:var(--txt);font-family:inherit;font-size:14px;font-weight:700}
+.st-txt.now,.st-h.now{background:rgba(216,178,106,.14);border-radius:8px;box-shadow:0 0 0 6px rgba(216,178,106,.14);color:#fff6e2}
 </style>
 </head>
 
@@ -625,6 +635,15 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <button class="pbtn ghost" id="rSleep" title="تايمر النوم">⏱</button>
     <button class="pbtn ghost" id="rRepeat" style="display:none" title="تكرار الآية">↻</button>
     <button class="pbtn" id="rPlay" style="display:none">▶</button>
+  </div>
+  <div class="rmodes" id="rModes" style="display:none">
+    <button class="rmode on" id="mRead">اقراها بنفسي</button>
+    <button class="rmode" id="mListen">اسمعها بصوت</button>
+  </div>
+  <div class="tbar" id="tBar" style="display:none">
+    <button class="tplay" id="tPlay" aria-label="تشغيل">▶</button>
+    <div class="twho"><b>صوت الجهاز</b><span id="tState">مش قارئ · بيتكلم بصوت الموبايل</span></div>
+    <button class="tchip" id="tSpeed">×١</button>
   </div>
   <div class="rbody" id="rBody"></div>
 </div>
@@ -1143,6 +1162,9 @@ var readerSurah = 0;
 function openReader(title, html, surahN){
   try{ ayStop(); }catch(e){}
   curStory = null;
+  var _rm = document.getElementById('rModes'); if(_rm) _rm.style.display = 'none';
+  var _tb = document.getElementById('tBar'); if(_tb) _tb.style.display = 'none';
+  try{ ttsHalt(); }catch(e){}
   var _sl = document.getElementById('rSleep'); if(_sl) _sl.style.display = '';
   rTitle.textContent = title;
   rBody.innerHTML = html;
@@ -1152,7 +1174,7 @@ function openReader(title, html, surahN){
   reader.classList.add('on');
   rBody.scrollTop = 0;
 }
-document.getElementById('rClose').addEventListener('click', function(){ try{ ayStop(); }catch(e){} reader.classList.remove('on'); });
+document.getElementById('rClose').addEventListener('click', function(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } });
 
 /* ---------- prophets' stories ---------- */
 var storyList = document.getElementById('storyList'), STORIES = null, storyLoading = false, curStory = null;
@@ -1202,8 +1224,190 @@ function openStory(id){
   openReader(c.t, html, 0);
   curStory = id;
   rMeta.textContent = 'ابن كثير · قصص الأنبياء';
-  var sl = document.getElementById('rSleep'); if(sl) sl.style.display = 'none';
+  var rm = document.getElementById('rModes'); if(rm) rm.style.display = 'flex';
+  tts.chapter = id; tts.chunks = [];
+  ttsSetMode('read');
   rBody.scrollTop = storyPos[id] || 0;
+}
+
+/* ---------- stories: listen with the device voice ---------- */
+var rModes = document.getElementById('rModes'), tBar = document.getElementById('tBar'),
+    tPlayBtn = document.getElementById('tPlay'), tSpeedBtn = document.getElementById('tSpeed'),
+    tStateEl = document.getElementById('tState');
+var RATES = [0.85, 1, 1.25, 1.5], RATE_LABEL = ['×٠٫٨٥', '×١', '×١٫٢٥', '×١٫٥'], rateIdx = 1;
+var tts = { mode:'read', chunks:[], i:0, rate:1, playing:false, voice:null, token:0, curEl:null, chapter:null };
+
+function ttsVoice(){
+  if(!window.speechSynthesis) return null;
+  var vs = [];
+  try{ vs = speechSynthesis.getVoices() || []; }catch(e){ return null; }
+  var ar = vs.filter(function(v){ return /^ar/i.test(v.lang); });
+  if(!ar.length) return null;
+  var pref = ar.filter(function(v){ return /ar-(SA|EG)/i.test(v.lang); });
+  var list = pref.length ? pref : ar;
+  for(var i=0;i<list.length;i++){ if(list[i].localService) return list[i]; }
+  return list[0];
+}
+
+function ttsBuild(){
+  tts.chunks = []; tts.i = 0;
+  var els = rBody.querySelectorAll('.st-txt, .st-h');
+  Array.prototype.forEach.call(els, function(el){
+    var txt = (el.textContent || '').replace(/\s+/g,' ').trim();
+    if(!txt) return;
+    var parts = txt.match(/[^.!؟?؛:]+[.!؟?؛:]*/g) || [txt];
+    var buf = '';
+    for(var i=0;i<parts.length;i++){
+      var piece = parts[i];
+      if(buf && (buf.length + piece.length) > 240){ tts.chunks.push({t:buf.trim(), el:el}); buf = piece; }
+      else buf += piece;
+    }
+    if(buf.trim()) tts.chunks.push({t:buf.trim(), el:el});
+  });
+}
+
+function ttsIndexAtScroll(){
+  var rt = rBody.getBoundingClientRect();
+  for(var k=0;k<tts.chunks.length;k++){
+    var b = tts.chunks[k].el.getBoundingClientRect();
+    if(b.bottom > rt.top + 70) return k;
+  }
+  return 0;
+}
+
+function ttsMark(){
+  var ch = tts.chunks[tts.i];
+  if(!ch) return;
+  if(tts.curEl) tts.curEl.classList.remove('now');
+  ch.el.classList.add('now'); tts.curEl = ch.el;
+  var rt = rBody.getBoundingClientRect(), b = ch.el.getBoundingClientRect();
+  if(b.top < rt.top + 90 || b.bottom > rt.bottom - 120){
+    rBody.scrollTop += (b.top - rt.top) - Math.round(rBody.clientHeight * 0.28);
+  }
+}
+
+function ttsState(t){ if(tStateEl) tStateEl.textContent = t; }
+
+function ttsSpeakChunk(){
+  if(!tts.playing) return;
+  if(tts.i >= tts.chunks.length){ ttsFinish(); return; }
+  var ch = tts.chunks[tts.i];
+  var u = new SpeechSynthesisUtterance(ch.t);
+  u.lang = (tts.voice && tts.voice.lang) || 'ar-SA';
+  if(tts.voice) u.voice = tts.voice;
+  u.rate = tts.rate;
+  var tok = tts.token;
+  u.onend = function(){
+    if(tok !== tts.token || !tts.playing) return;
+    tts.i++; ttsSpeakChunk();
+  };
+  u.onerror = function(e){
+    if(tok !== tts.token || !tts.playing) return;
+    if(e && e.error === 'interrupted') return;
+    tts.i++; setTimeout(ttsSpeakChunk, 100);
+  };
+  speechSynthesis.speak(u);
+  ttsMark();
+}
+
+function ttsPlay(){
+  if(!window.speechSynthesis){ ttsState('الجهاز ده مش بيدعم القراءة بصوت'); return; }
+  if(!tts.chunks.length) ttsBuild();
+  if(!tts.chunks.length){ ttsState('مفيش نص يتقري'); return; }
+  if(tts.i >= tts.chunks.length) tts.i = 0;
+  tts.voice = tts.voice || ttsVoice();
+  tts.playing = true;
+  tts.token++;
+  if(tPlayBtn) tPlayBtn.textContent = '❚❚';
+  if(!tts.voice){ ttsState('جهازك مافيهوش صوت عربي متاح'); }
+  else { ttsState('بيقرا · ' + ar(tts.i+1) + ' من ' + ar(tts.chunks.length)); }
+  ttsSpeakChunk();
+  silentOn(); mediaOn();
+}
+
+function ttsPause(){
+  tts.playing = false; tts.token++;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(tPlayBtn) tPlayBtn.textContent = '▶';
+  ttsState('متوقف');
+  silentOff();
+}
+
+function ttsHalt(){
+  tts.playing = false; tts.token++;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(tPlayBtn) tPlayBtn.textContent = '▶';
+  if(tts.curEl){ tts.curEl.classList.remove('now'); tts.curEl = null; }
+  silentOff();
+}
+
+function ttsFinish(){
+  tts.playing = false; tts.token++;
+  tts.i = 0;
+  if(tPlayBtn) tPlayBtn.textContent = '▶';
+  ttsState('خلصت القصة');
+  silentOff();
+}
+
+function ttsSetMode(m){
+  tts.mode = m;
+  var on = (m === 'listen');
+  var mr = document.getElementById('mRead'), ml = document.getElementById('mListen');
+  if(mr) mr.classList.toggle('on', !on);
+  if(ml) ml.classList.toggle('on', on);
+  if(tBar) tBar.style.display = on ? 'flex' : 'none';
+  var sl = document.getElementById('rSleep'); if(sl) sl.style.display = on ? '' : 'none';
+  var ss = document.getElementById('sleepSurah'); if(ss) ss.style.display = on ? 'none' : '';
+  if(on){ ttsBuild(); ttsPlay(); }
+  else { ttsHalt(); }
+}
+
+if(tPlayBtn) tPlayBtn.addEventListener('click', function(){
+  if(tts.playing) ttsPause(); else ttsPlay();
+});
+if(tSpeedBtn) tSpeedBtn.addEventListener('click', function(){
+  rateIdx = (rateIdx + 1) % RATES.length;
+  tts.rate = RATES[rateIdx];
+  tSpeedBtn.textContent = RATE_LABEL[rateIdx];
+  if(tts.playing){ tts.token++; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(ttsSpeakChunk, 60); }
+});
+if(rModes){
+  document.getElementById('mRead').addEventListener('click', function(){ if(tts.mode !== 'read') ttsSetMode('read'); });
+  document.getElementById('mListen').addEventListener('click', function(){ if(tts.mode !== 'listen') ttsSetMode('listen'); });
+}
+
+/* keep the tab's audio session alive while the voice reads (screen off) */
+var silentEl = null;
+function silentOn(){
+  try{
+    if(!silentEl){
+      var sr = 8000, n = sr, buf = new ArrayBuffer(44 + n*2), dv = new DataView(buf);
+      function ws(off, str){ for(var i=0;i<str.length;i++) dv.setUint8(off+i, str.charCodeAt(i)); }
+      ws(0,'RIFF'); dv.setUint32(4, 36 + n*2, true); ws(8,'WAVE'); ws(12,'fmt ');
+      dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+      dv.setUint32(24,sr,true); dv.setUint32(28,sr*2,true); dv.setUint16(32,2,true); dv.setUint16(34,16,true);
+      ws(36,'data'); dv.setUint32(40, n*2, true);
+      silentEl = new Audio(URL.createObjectURL(new Blob([buf], {type:'audio/wav'})));
+      silentEl.loop = true; silentEl.volume = 0.01;
+    }
+    var p = silentEl.play(); if(p && p.catch) p.catch(function(){});
+  }catch(e){}
+}
+function silentOff(){ if(silentEl){ try{ silentEl.pause(); }catch(e){} } }
+
+function mediaOn(){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: rTitle.textContent, artist: 'قصص الأنبياء · صوت الجهاز', album: 'نور'
+    });
+    navigator.mediaSession.setActionHandler('play', function(){ ttsPlay(); });
+    navigator.mediaSession.setActionHandler('pause', function(){ ttsPause(); });
+    navigator.mediaSession.playbackState = 'playing';
+  }catch(e){}
+}
+if(window.speechSynthesis){
+  speechSynthesis.onvoiceschanged = function(){ tts.voice = ttsVoice(); };
 }
 var savePosT = null;
 if(rBody) rBody.addEventListener('scroll', function(){
@@ -2030,6 +2234,7 @@ function sleepStop(){
   var was=sleep.mode;
   sleep.mode=null; sleep.endAt=0;
   try{ ayStop(); }catch(e){}
+  try{ ttsHalt(); }catch(e){}
   if(sleepPanel) sleepPanel.classList.remove('on');
   sleepChip();
   if(was) toast('التايمر خلص · وقفنا التشغيل');
