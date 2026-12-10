@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="25535dc430">
+<meta name="noor-build" content="3e293baebc">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -344,6 +344,8 @@ body.hasq .view{padding-bottom:calc(212px + var(--safe-b))}
 .recBtn span{font-size:12.5px;color:var(--dim)}
 .reclist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-top:8px;padding-left:2px}
 .rrow2{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;background:var(--panel);border:1px solid var(--stroke)}
+.rgroup{display:flex;align-items:center;gap:9px;margin:6px 2px 0;font-size:13px;font-weight:600;color:var(--gold2);opacity:.9}
+.rgroup:after{content:'';flex:1;height:1px;background:var(--stroke)}
 .rrow2.cur{border-color:rgba(216,178,106,.45);background:rgba(216,178,106,.07)}
 .rrow2 .ri{flex:1;min-width:0}
 .rrow2 .ri b{display:block;font-size:15.5px;font-weight:600;color:var(--txt)}
@@ -1869,6 +1871,7 @@ function dlStart(rcId){
   if(!navigator.onLine){ dlNote('محتاج نت أول مرة عشان التنزيل.'); return; }
   if(!downloadAllowed()){ dlNote('التنزيل بيستنى واي فاي · لو عايزه على بيانات الموبايل شغّل الخيار من الإعدادات.'); return; }
   dl.running=true; dl.cancel=false; dl.folder=folder; dl.fails=[];
+  dl.orderAtStart=null; dl.orderAtStart=recOrder().map(function(r){ return r.id; });
   dlNote('بننزّل '+rc.ar+' · بيقف ويكمّل من مكانه لو النت قطع.'+(netType()?'':' (لو إنت على بيانات الموبايل، التنزيل هياخد منها.)'));
   renderRecSheet();
   var cur=0, CONC=4, r=null;
@@ -1914,7 +1917,7 @@ function dlStart(rcId){
   }).then(function(){
     return recSave(folder);
   }).then(function(){
-    dl.running=false; dl.folder='';
+    dl.running=false; dl.folder=''; dl.orderAtStart=null;
     if(dl.cancel){
       dlNote('وقّفنا التنزيل · هيكمّل من مكانه لما تدوس "كمّل".');
     }else if(dl.fails.length){
@@ -1925,7 +1928,7 @@ function dlStart(rcId){
     }
     renderRecSheet(); renderSurahs();
   }).catch(function(){
-    dl.running=false; dl.folder='';
+    dl.running=false; dl.folder=''; dl.orderAtStart=null;
     dlNote('التنزيل وقف · جرّب تاني.');
     renderRecSheet();
   });
@@ -2344,11 +2347,29 @@ function pvToggle(rcId){
   seg(1);
   renderRecSheet();
 }
+/* what he has on the device comes first; the order holds still while a download runs
+   so the row he just tapped does not jump out from under his finger */
+function recOrder(){
+  if(dl.running && dl.orderAtStart && dl.orderAtStart.length){
+    var seq=dl.orderAtStart;
+    return RECITERS.slice().sort(function(a,b){ return seq.indexOf(a.id)-seq.indexOf(b.id); });
+  }
+  var on=[], off=[];
+  RECITERS.forEach(function(rc){ (recDoneCount(rc.folder)>0?on:off).push(rc); });
+  return on.concat(off);
+}
 function renderRecSheet(){
   var box=document.getElementById('recList'); if(!box) return;
   var cur=curRec().id, html='';
-  RECITERS.forEach(function(rc){
+  var list=recOrder(), anyOn=false, anyOff=false;
+  list.forEach(function(rc){ if(recDoneCount(rc.folder)>0) anyOn=true; else anyOff=true; });
+  var heads=(anyOn&&anyOff&&!dl.running), hOn=false, hOff=false;
+  list.forEach(function(rc){
     var st=recState(rc), done=recDoneCount(rc.folder), pct=Math.round(done/AYTOTAL*100);
+    if(heads){
+      if(done>0 && !hOn){ hOn=true; html+='<div class="rgroup">على جهازك</div>'; }
+      if(done===0 && !hOff){ hOff=true; html+='<div class="rgroup">باقي القرّاء</div>'; }
+    }
     var act='';
     if(st.act==='stop') act='<button class="rbtn stop" data-stop="1">وقّف</button>';
     else if(st.act==='del') act='<button class="rbtn del" data-del="'+rc.id+'">مسح</button>';
