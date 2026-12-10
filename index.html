@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="a580abd694">
+<meta name="noor-build" content="4c6422ead6">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2060,7 +2060,7 @@ function updateMedia(n){
   }catch(e){}
 }
 /* --- continuous playback: one file per surah, ayahs are positions inside it --- */
-var QFULL=null, qFullBusy=null;
+var QFULL=null, qFullBusy=null, qFullFail=false, qFullGuard=0;
 function qFullLoad(){
   if(QFULL) return Promise.resolve(QFULL);
   if(qFullBusy) return qFullBusy;
@@ -2110,7 +2110,7 @@ function ayPlay(n,a,chain){
   if(readerSurah===n){
     rMeta.textContent='آية '+ar(a)+' من '+ar(SURAHS[n-1].ayahs)+(pb.repeat?' · تكرار':'');
   }
-  var base=qFullBase();
+  var base=(qFullFail? '' : qFullBase());
   if(base && navigator.onLine!==false){
     var url=base+pad3(n)+'.mp3';
     pb.full=true;
@@ -2137,6 +2137,15 @@ function ayPlay(n,a,chain){
       };
       if(same) go();
       else ayAudio.addEventListener('loadedmetadata', go, {once:true});
+      /* if the one-file stream does not answer quickly, drop to the per-ayah files for
+         this reciter instead of leaving the user with silence */
+      clearTimeout(qFullGuard);
+      qFullGuard=setTimeout(function(){
+        if(tok!==pb.tok || !pb.full || ayAudio.readyState>=1) return;
+        qFullFail=true; pb.full=false; pb.offs=null;
+        try{ ayAudio.pause(); }catch(e){}
+        ayPlay(n,a,chain);
+      }, 7000);
     });
     return;
   }
@@ -2232,6 +2241,7 @@ ayAudio.addEventListener('timeupdate',function(){
 });
 ayAudio.addEventListener('error',function(){
   if(!pb.playing) return;
+  if(pb.full){ qFullFail=true; pb.full=false; pb.offs=null; ayPlay(pb.n, pb.a, pb.chain); return; }
   pb.playing=false; updPlayBtn();
   pState.textContent='الملف مش راضي يشتغل';
 });
