@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="72332b4e39">
+<meta name="noor-build" content="313aee4026">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1089,9 +1089,12 @@ window.addEventListener('pointermove',function(e){
 /* ---------- tabs ---------- */
 var views={times:document.getElementById('v-times'),tasbih:document.getElementById('v-tasbih'),quran:document.getElementById('v-quran'),hadith:document.getElementById('v-hadith'),stories:document.getElementById('v-stories')};
 var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
-function showView(name){
+function showView(name, skipHist){
   Object.keys(views).forEach(function(k){ views[k].classList.toggle('on',k===name); });
   tabs.forEach(function(t){ t.classList.toggle('on',t.dataset.v===name); });
+  if(skipHist) return;
+  if((location.hash||'').replace('#','')===name) return;
+  try{ history.pushState({v:name},'', '#'+name); }catch(e){ location.hash=name; }
 }
 tabs.forEach(function(t){ t.addEventListener('click',function(){ showView(t.dataset.v); if(t.dataset.v==='stories') loadStories(); }); });
 
@@ -1397,10 +1400,15 @@ function openReader(title, html, surahN){
   rPlay.style.display = surahN ? 'grid' : 'none';
   if(rRepeat) rRepeat.style.display = surahN ? 'grid' : 'none';
   var _rg = document.getElementById('rRange'); if(_rg) _rg.style.display = surahN ? 'block' : 'none';
+  if(!reader.classList.contains('on')){ try{ history.pushState({r:1},'', location.hash||'#times'); }catch(e){} }
   reader.classList.add('on');
   rBody.scrollTop = 0;
 }
-document.getElementById('rClose').addEventListener('click', function(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } });
+function closeReaderUI(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } }
+document.getElementById('rClose').addEventListener('click', function(){
+  if(history.state && history.state.r){ try{ history.back(); return; }catch(e){} }
+  closeReaderUI();
+});
 
 /* ---------- prophets' stories ---------- */
 var storyList = document.getElementById('storyList'), STORIES = null, storyLoading = false, curStory = null;
@@ -2380,13 +2388,13 @@ function fireAlert(p){
   }
 }
 var lastPre = store.get('lastPre','');
-function toast(txt, onTap){
+function toast(txt, onTap, ms){
   var el=document.getElementById('toast');
   if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); }
   el.textContent=txt; el.classList.add('on');
   el.onclick = onTap || null;
   el.style.pointerEvents = onTap ? 'auto' : 'none';
-  clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('on'); },6000);
+  clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('on'); }, ms||6000);
 }
 function preAlert(p, ms){
   toast('باقي نص ساعة على صلاة '+p.name);
@@ -2789,25 +2797,42 @@ renderLog(); renderWird(); renderReminders(); qRender();
 setTimeout(function(){ loadQuran(); }, 2500);
 var installEvt=null, installBtn=document.getElementById('installBtn');
 function isStandalone(){ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true; }
+function inAppBrowser(){ return /Android/i.test(navigator.userAgent) && /;\s*wv\)/i.test(navigator.userAgent); }
+function syncInstallBtn(){ if(installBtn) installBtn.style.display = isStandalone() ? 'none' : 'block'; }
 window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault(); installEvt=e;
-  if(!isStandalone()) installBtn.style.display='block';
+  e.preventDefault(); installEvt=e; syncInstallBtn();
 });
 installBtn.addEventListener('click',async function(){
-  if(!installEvt) return;
-  try{ installEvt.prompt(); await installEvt.userChoice; }catch(e){}
-  installBtn.style.display='none'; installEvt=null;
+  if(isStandalone()){ installBtn.style.display='none'; return; }
+  if(installEvt){
+    var ev=installEvt; installEvt=null;
+    try{ ev.prompt(); await ev.userChoice; }catch(e){}
+    syncInstallBtn(); return;
+  }
+  toast(inAppBrowser()
+    ? 'افتح الرابط في Chrome الأول، وبعدها من ⋮ ← «تثبيت التطبيق».'
+    : 'من Chrome: ⋮ فوق يمين ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', null, 14000);
 });
-window.addEventListener('appinstalled',function(){ installBtn.style.display='none'; });
-if(isStandalone()) installBtn.style.display='none';
+window.addEventListener('appinstalled',function(){ installEvt=null; installBtn.style.display='none'; });
+syncInstallBtn();
+if(window.matchMedia){
+  var _dmq=window.matchMedia('(display-mode: standalone)');
+  var _dmqOn=function(){ syncInstallBtn(); };
+  if(_dmq.addEventListener) _dmq.addEventListener('change',_dmqOn); else if(_dmq.addListener) _dmq.addListener(_dmqOn);
+}
 var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 if(isIOS && !isStandalone()){
   var sn=document.getElementById('setNote');
   if(sn) sn.textContent='عشان تحطه على الشاشة الرئيسية من الآيفون: دوس على زرار المشاركة فوق في سفاري، واختار "إضافة إلى الشاشة الرئيسية".';
 }
 var hv=(location.hash||'').replace('#','');
-if(hv && views[hv]) showView(hv);
-window.addEventListener('hashchange',function(){ var h=(location.hash||'').replace('#',''); if(views[h]) showView(h); });
+if(hv && views[hv]) showView(hv, true);
+window.addEventListener('hashchange',function(){ var h=(location.hash||'').replace('#',''); if(views[h]) showView(h, true); });
+window.addEventListener('popstate',function(e){
+  if(reader.classList.contains('on')){ closeReaderUI(); return; }
+  var v=(e.state&&e.state.v)||((location.hash||'').replace('#',''))||'times';
+  if(views[v]) showView(v, true);
+});
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
 if('serviceWorker' in navigator){
   var hadSW = !!navigator.serviceWorker.controller;

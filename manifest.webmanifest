@@ -2,6 +2,7 @@
  "name": "نور · مواقيت الصلاة والسبحة",
  "short_name": "نور",
  "description": "مواقيت الصلاة على الجهاز من غير نت، سبحة، والقرآن بأصوات قراء كتير تنزّلها وتشتغل من غير نت",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -24,7 +25,7 @@
    "purpose": "any"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-512-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
