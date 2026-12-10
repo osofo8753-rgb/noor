@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.osofo8753.noor",
+      "sha256_cert_fingerprints": [
+        "2C:7B:DA:50:14:28:D9:E5:65:75:EA:0A:94:71:D5:F1:9F:14:BB:AC:2F:27:05:90:22:1E:0B:45:25:EC:C1:16"
+      ]
+    }
+  }
+]
