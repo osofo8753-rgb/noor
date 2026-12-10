@@ -1,0 +1,4350 @@
+[
+ {
+  "chapter": 0,
+  "id": "adam",
+  "title": "آدم عليه السلام",
+  "segments": [
+   {
+    "file": "adam-000",
+    "chars": 1484,
+    "para_from": 0,
+    "para_to": 4
+   },
+   {
+    "file": "adam-001",
+    "chars": 1211,
+    "para_from": 5,
+    "para_to": 8
+   },
+   {
+    "file": "adam-002",
+    "chars": 1326,
+    "para_from": 9,
+    "para_to": 13
+   },
+   {
+    "file": "adam-003",
+    "chars": 1457,
+    "para_from": 14,
+    "para_to": 17
+   },
+   {
+    "file": "adam-004",
+    "chars": 1586,
+    "para_from": 18,
+    "para_to": 29
+   },
+   {
+    "file": "adam-005",
+    "chars": 1654,
+    "para_from": 30,
+    "para_to": 46
+   },
+   {
+    "file": "adam-006",
+    "chars": 1511,
+    "para_from": 47,
+    "para_to": 58
+   },
+   {
+    "file": "adam-007",
+    "chars": 1542,
+    "para_from": 59,
+    "para_to": 69
+   },
+   {
+    "file": "adam-008",
+    "chars": 1504,
+    "para_from": 70,
+    "para_to": 86
+   },
+   {
+    "file": "adam-009",
+    "chars": 1424,
+    "para_from": 87,
+    "para_to": 95
+   },
+   {
+    "file": "adam-010",
+    "chars": 1476,
+    "para_from": 96,
+    "para_to": 106
+   },
+   {
+    "file": "adam-011",
+    "chars": 1240,
+    "para_from": 107,
+    "para_to": 115
+   },
+   {
+    "file": "adam-012",
+    "chars": 1497,
+    "para_from": 116,
+    "para_to": 127
+   },
+   {
+    "file": "adam-013",
+    "chars": 1589,
+    "para_from": 128,
+    "para_to": 138
+   },
+   {
+    "file": "adam-014",
+    "chars": 1339,
+    "para_from": 139,
+    "para_to": 149
+   },
+   {
+    "file": "adam-015",
+    "chars": 1295,
+    "para_from": 150,
+    "para_to": 157
+   },
+   {
+    "file": "adam-016",
+    "chars": 1498,
+    "para_from": 158,
+    "para_to": 163
+   },
+   {
+    "file": "adam-017",
+    "chars": 1569,
+    "para_from": 164,
+    "para_to": 174
+   },
+   {
+    "file": "adam-018",
+    "chars": 1494,
+    "para_from": 175,
+    "para_to": 181
+   },
+   {
+    "file": "adam-019",
+    "chars": 1586,
+    "para_from": 182,
+    "para_to": 193
+   },
+   {
+    "file": "adam-020",
+    "chars": 1547,
+    "para_from": 194,
+    "para_to": 205
+   },
+   {
+    "file": "adam-021",
+    "chars": 1301,
+    "para_from": 206,
+    "para_to": 218
+   },
+   {
+    "file": "adam-022",
+    "chars": 1521,
+    "para_from": 219,
+    "para_to": 226
+   },
+   {
+    "file": "adam-023",
+    "chars": 1531,
+    "para_from": 227,
+    "para_to": 241
+   },
+   {
+    "file": "adam-024",
+    "chars": 1485,
+    "para_from": 242,
+    "para_to": 250
+   },
+   {
+    "file": "adam-025",
+    "chars": 1623,
+    "para_from": 251,
+    "para_to": 264
+   },
+   {
+    "file": "adam-026",
+    "chars": 1396,
+    "para_from": 265,
+    "para_to": 275
+   },
+   {
+    "file": "adam-027",
+    "chars": 1428,
+    "para_from": 276,
+    "para_to": 284
+   },
+   {
+    "file": "adam-028",
+    "chars": 1602,
+    "para_from": 285,
+    "para_to": 297
+   },
+   {
+    "file": "adam-029",
+    "chars": 1640,
+    "para_from": 298,
+    "para_to": 312
+   },
+   {
+    "file": "adam-030",
+    "chars": 1512,
+    "para_from": 313,
+    "para_to": 323
+   },
+   {
+    "file": "adam-031",
+    "chars": 1139,
+    "para_from": 324,
+    "para_to": 330
+   },
+   {
+    "file": "adam-032",
+    "chars": 1564,
+    "para_from": 331,
+    "para_to": 340
+   },
+   {
+    "file": "adam-033",
+    "chars": 1509,
+    "para_from": 341,
+    "para_to": 351
+   },
+   {
+    "file": "adam-034",
+    "chars": 1361,
+    "para_from": 352,
+    "para_to": 360
+   },
+   {
+    "file": "adam-035",
+    "chars": 1289,
+    "para_from": 361,
+    "para_to": 368
+   },
+   {
+    "file": "adam-036",
+    "chars": 1558,
+    "para_from": 369,
+    "para_to": 382
+   },
+   {
+    "file": "adam-037",
+    "chars": 1695,
+    "para_from": 383,
+    "para_to": 401
+   },
+   {
+    "file": "adam-038",
+    "chars": 1495,
+    "para_from": 402,
+    "para_to": 410
+   },
+   {
+    "file": "adam-039",
+    "chars": 1558,
+    "para_from": 411,
+    "para_to": 422
+   },
+   {
+    "file": "adam-040",
+    "chars": 1520,
+    "para_from": 423,
+    "para_to": 433
+   },
+   {
+    "file": "adam-041",
+    "chars": 1447,
+    "para_from": 434,
+    "para_to": 442
+   },
+   {
+    "file": "adam-042",
+    "chars": 1430,
+    "para_from": 443,
+    "para_to": 452
+   },
+   {
+    "file": "adam-043",
+    "chars": 1524,
+    "para_from": 453,
+    "para_to": 464
+   },
+   {
+    "file": "adam-044",
+    "chars": 1505,
+    "para_from": 465,
+    "para_to": 477
+   },
+   {
+    "file": "adam-045",
+    "chars": 1558,
+    "para_from": 478,
+    "para_to": 489
+   },
+   {
+    "file": "adam-046",
+    "chars": 1578,
+    "para_from": 490,
+    "para_to": 503
+   },
+   {
+    "file": "adam-047",
+    "chars": 1567,
+    "para_from": 504,
+    "para_to": 517
+   },
+   {
+    "file": "adam-048",
+    "chars": 1629,
+    "para_from": 518,
+    "para_to": 534
+   },
+   {
+    "file": "adam-049",
+    "chars": 1576,
+    "para_from": 535,
+    "para_to": 546
+   },
+   {
+    "file": "adam-050",
+    "chars": 1551,
+    "para_from": 547,
+    "para_to": 563
+   },
+   {
+    "file": "adam-051",
+    "chars": 1481,
+    "para_from": 564,
+    "para_to": 574
+   },
+   {
+    "file": "adam-052",
+    "chars": 1532,
+    "para_from": 575,
+    "para_to": 587
+   },
+   {
+    "file": "adam-053",
+    "chars": 1602,
+    "para_from": 588,
+    "para_to": 600
+   },
+   {
+    "file": "adam-054",
+    "chars": 1429,
+    "para_from": 601,
+    "para_to": 611
+   }
+  ]
+ },
+ {
+  "chapter": 1,
+  "id": "idris",
+  "title": "إدريس عليه السلام",
+  "segments": [
+   {
+    "file": "idris-000",
+    "chars": 1116,
+    "para_from": 0,
+    "para_to": 9
+   },
+   {
+    "file": "idris-001",
+    "chars": 1530,
+    "para_from": 10,
+    "para_to": 21
+   },
+   {
+    "file": "idris-002",
+    "chars": 773,
+    "para_from": 22,
+    "para_to": 27
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "id": "nuh",
+  "title": "نوح عليه السلام",
+  "segments": [
+   {
+    "file": "nuh-000",
+    "chars": 1278,
+    "para_from": 0,
+    "para_to": 11
+   },
+   {
+    "file": "nuh-001",
+    "chars": 1575,
+    "para_from": 12,
+    "para_to": 21
+   },
+   {
+    "file": "nuh-002",
+    "chars": 1443,
+    "para_from": 22,
+    "para_to": 28
+   },
+   {
+    "file": "nuh-003",
+    "chars": 1511,
+    "para_from": 29,
+    "para_to": 36
+   },
+   {
+    "file": "nuh-004",
+    "chars": 1463,
+    "para_from": 37,
+    "para_to": 40
+   },
+   {
+    "file": "nuh-005",
+    "chars": 1170,
+    "para_from": 41,
+    "para_to": 43
+   },
+   {
+    "file": "nuh-006",
+    "chars": 1278,
+    "para_from": 44,
+    "para_to": 47
+   },
+   {
+    "file": "nuh-007",
+    "chars": 1455,
+    "para_from": 48,
+    "para_to": 54
+   },
+   {
+    "file": "nuh-008",
+    "chars": 1584,
+    "para_from": 55,
+    "para_to": 66
+   },
+   {
+    "file": "nuh-009",
+    "chars": 1578,
+    "para_from": 67,
+    "para_to": 78
+   },
+   {
+    "file": "nuh-010",
+    "chars": 1163,
+    "para_from": 79,
+    "para_to": 88
+   },
+   {
+    "file": "nuh-011",
+    "chars": 1225,
+    "para_from": 89,
+    "para_to": 95
+   },
+   {
+    "file": "nuh-012",
+    "chars": 1525,
+    "para_from": 96,
+    "para_to": 104
+   },
+   {
+    "file": "nuh-013",
+    "chars": 1531,
+    "para_from": 105,
+    "para_to": 113
+   },
+   {
+    "file": "nuh-014",
+    "chars": 1523,
+    "para_from": 114,
+    "para_to": 120
+   },
+   {
+    "file": "nuh-015",
+    "chars": 1505,
+    "para_from": 121,
+    "para_to": 130
+   },
+   {
+    "file": "nuh-016",
+    "chars": 1535,
+    "para_from": 131,
+    "para_to": 140
+   },
+   {
+    "file": "nuh-017",
+    "chars": 1535,
+    "para_from": 141,
+    "para_to": 151
+   },
+   {
+    "file": "nuh-018",
+    "chars": 1596,
+    "para_from": 152,
+    "para_to": 166
+   },
+   {
+    "file": "nuh-019",
+    "chars": 1664,
+    "para_from": 167,
+    "para_to": 183
+   },
+   {
+    "file": "nuh-020",
+    "chars": 1514,
+    "para_from": 184,
+    "para_to": 196
+   },
+   {
+    "file": "nuh-021",
+    "chars": 1582,
+    "para_from": 197,
+    "para_to": 207
+   },
+   {
+    "file": "nuh-022",
+    "chars": 1501,
+    "para_from": 208,
+    "para_to": 221
+   },
+   {
+    "file": "nuh-023",
+    "chars": 1565,
+    "para_from": 222,
+    "para_to": 231
+   },
+   {
+    "file": "nuh-024",
+    "chars": 1591,
+    "para_from": 232,
+    "para_to": 244
+   },
+   {
+    "file": "nuh-025",
+    "chars": 1539,
+    "para_from": 245,
+    "para_to": 254
+   },
+   {
+    "file": "nuh-026",
+    "chars": 1630,
+    "para_from": 255,
+    "para_to": 270
+   },
+   {
+    "file": "nuh-027",
+    "chars": 1650,
+    "para_from": 271,
+    "para_to": 286
+   },
+   {
+    "file": "nuh-028",
+    "chars": 1599,
+    "para_from": 287,
+    "para_to": 298
+   },
+   {
+    "file": "nuh-029",
+    "chars": 1452,
+    "para_from": 299,
+    "para_to": 307
+   },
+   {
+    "file": "nuh-030",
+    "chars": 1456,
+    "para_from": 308,
+    "para_to": 319
+   },
+   {
+    "file": "nuh-031",
+    "chars": 1251,
+    "para_from": 320,
+    "para_to": 328
+   },
+   {
+    "file": "nuh-032",
+    "chars": 1546,
+    "para_from": 329,
+    "para_to": 338
+   },
+   {
+    "file": "nuh-033",
+    "chars": 1491,
+    "para_from": 339,
+    "para_to": 351
+   },
+   {
+    "file": "nuh-034",
+    "chars": 513,
+    "para_from": 352,
+    "para_to": 355
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "id": "hud",
+  "title": "هود عليه السلام",
+  "segments": [
+   {
+    "file": "hud-000",
+    "chars": 1603,
+    "para_from": 0,
+    "para_to": 13
+   },
+   {
+    "file": "hud-001",
+    "chars": 1364,
+    "para_from": 14,
+    "para_to": 21
+   },
+   {
+    "file": "hud-002",
+    "chars": 959,
+    "para_from": 22,
+    "para_to": 25
+   },
+   {
+    "file": "hud-003",
+    "chars": 1246,
+    "para_from": 26,
+    "para_to": 28
+   },
+   {
+    "file": "hud-004",
+    "chars": 1476,
+    "para_from": 29,
+    "para_to": 36
+   },
+   {
+    "file": "hud-005",
+    "chars": 1438,
+    "para_from": 37,
+    "para_to": 50
+   },
+   {
+    "file": "hud-006",
+    "chars": 1264,
+    "para_from": 51,
+    "para_to": 56
+   },
+   {
+    "file": "hud-007",
+    "chars": 1561,
+    "para_from": 57,
+    "para_to": 67
+   },
+   {
+    "file": "hud-008",
+    "chars": 1352,
+    "para_from": 68,
+    "para_to": 74
+   },
+   {
+    "file": "hud-009",
+    "chars": 1397,
+    "para_from": 75,
+    "para_to": 83
+   },
+   {
+    "file": "hud-010",
+    "chars": 1559,
+    "para_from": 84,
+    "para_to": 93
+   },
+   {
+    "file": "hud-011",
+    "chars": 1510,
+    "para_from": 94,
+    "para_to": 99
+   },
+   {
+    "file": "hud-012",
+    "chars": 1503,
+    "para_from": 100,
+    "para_to": 108
+   },
+   {
+    "file": "hud-013",
+    "chars": 1247,
+    "para_from": 109,
+    "para_to": 117
+   },
+   {
+    "file": "hud-014",
+    "chars": 1245,
+    "para_from": 118,
+    "para_to": 121
+   },
+   {
+    "file": "hud-015",
+    "chars": 1506,
+    "para_from": 122,
+    "para_to": 134
+   },
+   {
+    "file": "hud-016",
+    "chars": 1481,
+    "para_from": 135,
+    "para_to": 142
+   },
+   {
+    "file": "hud-017",
+    "chars": 1504,
+    "para_from": 143,
+    "para_to": 153
+   },
+   {
+    "file": "hud-018",
+    "chars": 1505,
+    "para_from": 154,
+    "para_to": 166
+   },
+   {
+    "file": "hud-019",
+    "chars": 1160,
+    "para_from": 167,
+    "para_to": 175
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "id": "salih",
+  "title": "صالح عليه السلام",
+  "segments": [
+   {
+    "file": "salih-000",
+    "chars": 1477,
+    "para_from": 0,
+    "para_to": 7
+   },
+   {
+    "file": "salih-001",
+    "chars": 1119,
+    "para_from": 8,
+    "para_to": 10
+   },
+   {
+    "file": "salih-002",
+    "chars": 1400,
+    "para_from": 11,
+    "para_to": 14
+   },
+   {
+    "file": "salih-003",
+    "chars": 1593,
+    "para_from": 15,
+    "para_to": 27
+   },
+   {
+    "file": "salih-004",
+    "chars": 1436,
+    "para_from": 28,
+    "para_to": 37
+   },
+   {
+    "file": "salih-005",
+    "chars": 1347,
+    "para_from": 38,
+    "para_to": 47
+   },
+   {
+    "file": "salih-006",
+    "chars": 1460,
+    "para_from": 48,
+    "para_to": 59
+   },
+   {
+    "file": "salih-007",
+    "chars": 1514,
+    "para_from": 60,
+    "para_to": 68
+   },
+   {
+    "file": "salih-008",
+    "chars": 1523,
+    "para_from": 69,
+    "para_to": 81
+   },
+   {
+    "file": "salih-009",
+    "chars": 1560,
+    "para_from": 82,
+    "para_to": 94
+   },
+   {
+    "file": "salih-010",
+    "chars": 1527,
+    "para_from": 95,
+    "para_to": 107
+   },
+   {
+    "file": "salih-011",
+    "chars": 1457,
+    "para_from": 108,
+    "para_to": 116
+   },
+   {
+    "file": "salih-012",
+    "chars": 1608,
+    "para_from": 117,
+    "para_to": 133
+   },
+   {
+    "file": "salih-013",
+    "chars": 1524,
+    "para_from": 134,
+    "para_to": 143
+   },
+   {
+    "file": "salih-014",
+    "chars": 1438,
+    "para_from": 144,
+    "para_to": 152
+   },
+   {
+    "file": "salih-015",
+    "chars": 1537,
+    "para_from": 153,
+    "para_to": 165
+   },
+   {
+    "file": "salih-016",
+    "chars": 646,
+    "para_from": 166,
+    "para_to": 171
+   }
+  ]
+ },
+ {
+  "chapter": 5,
+  "id": "ibrahim",
+  "title": "إبراهيم الخليل عليه السلام",
+  "segments": [
+   {
+    "file": "ibrahim-000",
+    "chars": 1546,
+    "para_from": 0,
+    "para_to": 13
+   },
+   {
+    "file": "ibrahim-001",
+    "chars": 1145,
+    "para_from": 14,
+    "para_to": 24
+   },
+   {
+    "file": "ibrahim-002",
+    "chars": 1168,
+    "para_from": 25,
+    "para_to": 28
+   },
+   {
+    "file": "ibrahim-003",
+    "chars": 1508,
+    "para_from": 29,
+    "para_to": 35
+   },
+   {
+    "file": "ibrahim-004",
+    "chars": 1427,
+    "para_from": 36,
+    "para_to": 45
+   },
+   {
+    "file": "ibrahim-005",
+    "chars": 1252,
+    "para_from": 46,
+    "para_to": 53
+   },
+   {
+    "file": "ibrahim-006",
+    "chars": 1382,
+    "para_from": 54,
+    "para_to": 60
+   },
+   {
+    "file": "ibrahim-007",
+    "chars": 846,
+    "para_from": 61,
+    "para_to": 62
+   },
+   {
+    "file": "ibrahim-008",
+    "chars": 1330,
+    "para_from": 63,
+    "para_to": 66
+   },
+   {
+    "file": "ibrahim-009",
+    "chars": 1483,
+    "para_from": 67,
+    "para_to": 75
+   },
+   {
+    "file": "ibrahim-010",
+    "chars": 1498,
+    "para_from": 76,
+    "para_to": 85
+   },
+   {
+    "file": "ibrahim-011",
+    "chars": 1512,
+    "para_from": 86,
+    "para_to": 100
+   },
+   {
+    "file": "ibrahim-012",
+    "chars": 1618,
+    "para_from": 101,
+    "para_to": 113
+   },
+   {
+    "file": "ibrahim-013",
+    "chars": 1595,
+    "para_from": 114,
+    "para_to": 125
+   },
+   {
+    "file": "ibrahim-014",
+    "chars": 1359,
+    "para_from": 126,
+    "para_to": 138
+   },
+   {
+    "file": "ibrahim-015",
+    "chars": 1547,
+    "para_from": 139,
+    "para_to": 148
+   },
+   {
+    "file": "ibrahim-016",
+    "chars": 1544,
+    "para_from": 149,
+    "para_to": 163
+   },
+   {
+    "file": "ibrahim-017",
+    "chars": 1522,
+    "para_from": 164,
+    "para_to": 173
+   },
+   {
+    "file": "ibrahim-018",
+    "chars": 1501,
+    "para_from": 174,
+    "para_to": 183
+   },
+   {
+    "file": "ibrahim-019",
+    "chars": 1651,
+    "para_from": 184,
+    "para_to": 199
+   },
+   {
+    "file": "ibrahim-020",
+    "chars": 1269,
+    "para_from": 200,
+    "para_to": 213
+   },
+   {
+    "file": "ibrahim-021",
+    "chars": 1398,
+    "para_from": 214,
+    "para_to": 223
+   },
+   {
+    "file": "ibrahim-022",
+    "chars": 1622,
+    "para_from": 224,
+    "para_to": 238
+   },
+   {
+    "file": "ibrahim-023",
+    "chars": 1615,
+    "para_from": 239,
+    "para_to": 256
+   },
+   {
+    "file": "ibrahim-024",
+    "chars": 1553,
+    "para_from": 257,
+    "para_to": 269
+   },
+   {
+    "file": "ibrahim-025",
+    "chars": 1452,
+    "para_from": 270,
+    "para_to": 280
+   },
+   {
+    "file": "ibrahim-026",
+    "chars": 1587,
+    "para_from": 281,
+    "para_to": 294
+   },
+   {
+    "file": "ibrahim-027",
+    "chars": 1444,
+    "para_from": 295,
+    "para_to": 304
+   },
+   {
+    "file": "ibrahim-028",
+    "chars": 1622,
+    "para_from": 305,
+    "para_to": 318
+   },
+   {
+    "file": "ibrahim-029",
+    "chars": 1697,
+    "para_from": 319,
+    "para_to": 337
+   },
+   {
+    "file": "ibrahim-030",
+    "chars": 1602,
+    "para_from": 338,
+    "para_to": 354
+   },
+   {
+    "file": "ibrahim-031",
+    "chars": 1558,
+    "para_from": 355,
+    "para_to": 367
+   },
+   {
+    "file": "ibrahim-032",
+    "chars": 1462,
+    "para_from": 368,
+    "para_to": 377
+   },
+   {
+    "file": "ibrahim-033",
+    "chars": 1537,
+    "para_from": 378,
+    "para_to": 392
+   },
+   {
+    "file": "ibrahim-034",
+    "chars": 1617,
+    "para_from": 393,
+    "para_to": 408
+   },
+   {
+    "file": "ibrahim-035",
+    "chars": 1507,
+    "para_from": 409,
+    "para_to": 419
+   },
+   {
+    "file": "ibrahim-036",
+    "chars": 1660,
+    "para_from": 420,
+    "para_to": 435
+   },
+   {
+    "file": "ibrahim-037",
+    "chars": 1376,
+    "para_from": 436,
+    "para_to": 445
+   },
+   {
+    "file": "ibrahim-038",
+    "chars": 1488,
+    "para_from": 446,
+    "para_to": 451
+   },
+   {
+    "file": "ibrahim-039",
+    "chars": 1631,
+    "para_from": 452,
+    "para_to": 465
+   },
+   {
+    "file": "ibrahim-040",
+    "chars": 1587,
+    "para_from": 466,
+    "para_to": 482
+   },
+   {
+    "file": "ibrahim-041",
+    "chars": 1529,
+    "para_from": 483,
+    "para_to": 491
+   },
+   {
+    "file": "ibrahim-042",
+    "chars": 1261,
+    "para_from": 492,
+    "para_to": 497
+   },
+   {
+    "file": "ibrahim-043",
+    "chars": 1375,
+    "para_from": 498,
+    "para_to": 509
+   },
+   {
+    "file": "ibrahim-044",
+    "chars": 1471,
+    "para_from": 510,
+    "para_to": 517
+   },
+   {
+    "file": "ibrahim-045",
+    "chars": 1504,
+    "para_from": 518,
+    "para_to": 525
+   },
+   {
+    "file": "ibrahim-046",
+    "chars": 1432,
+    "para_from": 526,
+    "para_to": 539
+   },
+   {
+    "file": "ibrahim-047",
+    "chars": 1583,
+    "para_from": 540,
+    "para_to": 550
+   },
+   {
+    "file": "ibrahim-048",
+    "chars": 1611,
+    "para_from": 551,
+    "para_to": 564
+   },
+   {
+    "file": "ibrahim-049",
+    "chars": 1526,
+    "para_from": 565,
+    "para_to": 578
+   },
+   {
+    "file": "ibrahim-050",
+    "chars": 1122,
+    "para_from": 579,
+    "para_to": 582
+   },
+   {
+    "file": "ibrahim-051",
+    "chars": 1466,
+    "para_from": 583,
+    "para_to": 587
+   },
+   {
+    "file": "ibrahim-052",
+    "chars": 1372,
+    "para_from": 588,
+    "para_to": 595
+   },
+   {
+    "file": "ibrahim-053",
+    "chars": 845,
+    "para_from": 596,
+    "para_to": 598
+   },
+   {
+    "file": "ibrahim-054",
+    "chars": 1394,
+    "para_from": 599,
+    "para_to": 606
+   },
+   {
+    "file": "ibrahim-055",
+    "chars": 1591,
+    "para_from": 607,
+    "para_to": 619
+   },
+   {
+    "file": "ibrahim-056",
+    "chars": 1622,
+    "para_from": 620,
+    "para_to": 634
+   },
+   {
+    "file": "ibrahim-057",
+    "chars": 1498,
+    "para_from": 635,
+    "para_to": 645
+   },
+   {
+    "file": "ibrahim-058",
+    "chars": 1611,
+    "para_from": 646,
+    "para_to": 658
+   },
+   {
+    "file": "ibrahim-059",
+    "chars": 1175,
+    "para_from": 659,
+    "para_to": 669
+   },
+   {
+    "file": "ibrahim-060",
+    "chars": 1397,
+    "para_from": 670,
+    "para_to": 679
+   },
+   {
+    "file": "ibrahim-061",
+    "chars": 1541,
+    "para_from": 680,
+    "para_to": 690
+   },
+   {
+    "file": "ibrahim-062",
+    "chars": 1607,
+    "para_from": 691,
+    "para_to": 703
+   },
+   {
+    "file": "ibrahim-063",
+    "chars": 1543,
+    "para_from": 704,
+    "para_to": 718
+   },
+   {
+    "file": "ibrahim-064",
+    "chars": 1007,
+    "para_from": 719,
+    "para_to": 727
+   }
+  ]
+ },
+ {
+  "chapter": 6,
+  "id": "lut",
+  "title": "لوط عليه السلام",
+  "segments": [
+   {
+    "file": "lut-000",
+    "chars": 1239,
+    "para_from": 0,
+    "para_to": 8
+   },
+   {
+    "file": "lut-001",
+    "chars": 992,
+    "para_from": 9,
+    "para_to": 11
+   },
+   {
+    "file": "lut-002",
+    "chars": 1206,
+    "para_from": 12,
+    "para_to": 14
+   },
+   {
+    "file": "lut-003",
+    "chars": 1161,
+    "para_from": 15,
+    "para_to": 18
+   },
+   {
+    "file": "lut-004",
+    "chars": 1518,
+    "para_from": 19,
+    "para_to": 24
+   },
+   {
+    "file": "lut-005",
+    "chars": 1537,
+    "para_from": 25,
+    "para_to": 37
+   },
+   {
+    "file": "lut-006",
+    "chars": 1452,
+    "para_from": 38,
+    "para_to": 45
+   },
+   {
+    "file": "lut-007",
+    "chars": 1553,
+    "para_from": 46,
+    "para_to": 61
+   },
+   {
+    "file": "lut-008",
+    "chars": 1594,
+    "para_from": 62,
+    "para_to": 75
+   },
+   {
+    "file": "lut-009",
+    "chars": 1570,
+    "para_from": 76,
+    "para_to": 88
+   },
+   {
+    "file": "lut-010",
+    "chars": 1369,
+    "para_from": 89,
+    "para_to": 98
+   },
+   {
+    "file": "lut-011",
+    "chars": 1613,
+    "para_from": 99,
+    "para_to": 111
+   },
+   {
+    "file": "lut-012",
+    "chars": 1431,
+    "para_from": 112,
+    "para_to": 121
+   },
+   {
+    "file": "lut-013",
+    "chars": 1410,
+    "para_from": 122,
+    "para_to": 127
+   },
+   {
+    "file": "lut-014",
+    "chars": 1353,
+    "para_from": 128,
+    "para_to": 134
+   }
+  ]
+ },
+ {
+  "chapter": 7,
+  "id": "shuayb",
+  "title": "شعيب عليه السلام",
+  "segments": [
+   {
+    "file": "shuayb-000",
+    "chars": 1482,
+    "para_from": 0,
+    "para_to": 3
+   },
+   {
+    "file": "shuayb-001",
+    "chars": 1083,
+    "para_from": 4,
+    "para_to": 7
+   },
+   {
+    "file": "shuayb-002",
+    "chars": 1480,
+    "para_from": 8,
+    "para_to": 20
+   },
+   {
+    "file": "shuayb-003",
+    "chars": 1359,
+    "para_from": 21,
+    "para_to": 31
+   },
+   {
+    "file": "shuayb-004",
+    "chars": 1424,
+    "para_from": 32,
+    "para_to": 41
+   },
+   {
+    "file": "shuayb-005",
+    "chars": 1620,
+    "para_from": 42,
+    "para_to": 55
+   },
+   {
+    "file": "shuayb-006",
+    "chars": 1236,
+    "para_from": 56,
+    "para_to": 63
+   },
+   {
+    "file": "shuayb-007",
+    "chars": 1497,
+    "para_from": 64,
+    "para_to": 74
+   },
+   {
+    "file": "shuayb-008",
+    "chars": 1464,
+    "para_from": 75,
+    "para_to": 85
+   },
+   {
+    "file": "shuayb-009",
+    "chars": 1227,
+    "para_from": 86,
+    "para_to": 93
+   },
+   {
+    "file": "shuayb-010",
+    "chars": 1505,
+    "para_from": 94,
+    "para_to": 100
+   },
+   {
+    "file": "shuayb-011",
+    "chars": 1476,
+    "para_from": 101,
+    "para_to": 108
+   },
+   {
+    "file": "shuayb-012",
+    "chars": 1490,
+    "para_from": 109,
+    "para_to": 123
+   },
+   {
+    "file": "shuayb-013",
+    "chars": 1504,
+    "para_from": 124,
+    "para_to": 131
+   },
+   {
+    "file": "shuayb-014",
+    "chars": 442,
+    "para_from": 132,
+    "para_to": 134
+   }
+  ]
+ },
+ {
+  "chapter": 8,
+  "id": "ismail",
+  "title": "إسماعيل عليه السلام",
+  "segments": [
+   {
+    "file": "ismail-000",
+    "chars": 1566,
+    "para_from": 0,
+    "para_to": 9
+   },
+   {
+    "file": "ismail-001",
+    "chars": 1486,
+    "para_from": 10,
+    "para_to": 16
+   },
+   {
+    "file": "ismail-002",
+    "chars": 1604,
+    "para_from": 17,
+    "para_to": 31
+   },
+   {
+    "file": "ismail-003",
+    "chars": 812,
+    "para_from": 32,
+    "para_to": 40
+   }
+  ]
+ },
+ {
+  "chapter": 9,
+  "id": "ishaq",
+  "title": "إسحاق عليه السلام",
+  "segments": [
+   {
+    "file": "ishaq-000",
+    "chars": 1588,
+    "para_from": 0,
+    "para_to": 13
+   },
+   {
+    "file": "ishaq-001",
+    "chars": 1595,
+    "para_from": 14,
+    "para_to": 25
+   },
+   {
+    "file": "ishaq-002",
+    "chars": 1614,
+    "para_from": 26,
+    "para_to": 40
+   },
+   {
+    "file": "ishaq-003",
+    "chars": 1416,
+    "para_from": 41,
+    "para_to": 51
+   },
+   {
+    "file": "ishaq-004",
+    "chars": 1695,
+    "para_from": 52,
+    "para_to": 70
+   },
+   {
+    "file": "ishaq-005",
+    "chars": 1515,
+    "para_from": 71,
+    "para_to": 83
+   },
+   {
+    "file": "ishaq-006",
+    "chars": 916,
+    "para_from": 84,
+    "para_to": 94
+   }
+  ]
+ },
+ {
+  "chapter": 10,
+  "id": "yusuf",
+  "title": "يوسف عليه السلام",
+  "segments": [
+   {
+    "file": "yusuf-000",
+    "chars": 1462,
+    "para_from": 0,
+    "para_to": 13
+   },
+   {
+    "file": "yusuf-001",
+    "chars": 1528,
+    "para_from": 14,
+    "para_to": 22
+   },
+   {
+    "file": "yusuf-002",
+    "chars": 1571,
+    "para_from": 23,
+    "para_to": 35
+   },
+   {
+    "file": "yusuf-003",
+    "chars": 1419,
+    "para_from": 36,
+    "para_to": 48
+   },
+   {
+    "file": "yusuf-004",
+    "chars": 1483,
+    "para_from": 49,
+    "para_to": 58
+   },
+   {
+    "file": "yusuf-005",
+    "chars": 1365,
+    "para_from": 59,
+    "para_to": 67
+   },
+   {
+    "file": "yusuf-006",
+    "chars": 1574,
+    "para_from": 68,
+    "para_to": 78
+   },
+   {
+    "file": "yusuf-007",
+    "chars": 1187,
+    "para_from": 79,
+    "para_to": 87
+   },
+   {
+    "file": "yusuf-008",
+    "chars": 1572,
+    "para_from": 88,
+    "para_to": 98
+   },
+   {
+    "file": "yusuf-009",
+    "chars": 1637,
+    "para_from": 99,
+    "para_to": 116
+   },
+   {
+    "file": "yusuf-010",
+    "chars": 1556,
+    "para_from": 117,
+    "para_to": 130
+   },
+   {
+    "file": "yusuf-011",
+    "chars": 1513,
+    "para_from": 131,
+    "para_to": 136
+   },
+   {
+    "file": "yusuf-012",
+    "chars": 1604,
+    "para_from": 137,
+    "para_to": 151
+   },
+   {
+    "file": "yusuf-013",
+    "chars": 1514,
+    "para_from": 152,
+    "para_to": 159
+   },
+   {
+    "file": "yusuf-014",
+    "chars": 1336,
+    "para_from": 160,
+    "para_to": 171
+   },
+   {
+    "file": "yusuf-015",
+    "chars": 1320,
+    "para_from": 172,
+    "para_to": 176
+   },
+   {
+    "file": "yusuf-016",
+    "chars": 1421,
+    "para_from": 177,
+    "para_to": 187
+   },
+   {
+    "file": "yusuf-017",
+    "chars": 1504,
+    "para_from": 188,
+    "para_to": 195
+   },
+   {
+    "file": "yusuf-018",
+    "chars": 1454,
+    "para_from": 196,
+    "para_to": 215
+   },
+   {
+    "file": "yusuf-019",
+    "chars": 1419,
+    "para_from": 216,
+    "para_to": 225
+   },
+   {
+    "file": "yusuf-020",
+    "chars": 1637,
+    "para_from": 226,
+    "para_to": 241
+   },
+   {
+    "file": "yusuf-021",
+    "chars": 1367,
+    "para_from": 242,
+    "para_to": 247
+   },
+   {
+    "file": "yusuf-022",
+    "chars": 1596,
+    "para_from": 248,
+    "para_to": 259
+   },
+   {
+    "file": "yusuf-023",
+    "chars": 1409,
+    "para_from": 260,
+    "para_to": 270
+   },
+   {
+    "file": "yusuf-024",
+    "chars": 1499,
+    "para_from": 271,
+    "para_to": 281
+   },
+   {
+    "file": "yusuf-025",
+    "chars": 1612,
+    "para_from": 282,
+    "para_to": 297
+   },
+   {
+    "file": "yusuf-026",
+    "chars": 1517,
+    "para_from": 298,
+    "para_to": 308
+   },
+   {
+    "file": "yusuf-027",
+    "chars": 1200,
+    "para_from": 309,
+    "para_to": 322
+   },
+   {
+    "file": "yusuf-028",
+    "chars": 1494,
+    "para_from": 323,
+    "para_to": 329
+   },
+   {
+    "file": "yusuf-029",
+    "chars": 1225,
+    "para_from": 330,
+    "para_to": 340
+   },
+   {
+    "file": "yusuf-030",
+    "chars": 1320,
+    "para_from": 341,
+    "para_to": 345
+   },
+   {
+    "file": "yusuf-031",
+    "chars": 1435,
+    "para_from": 346,
+    "para_to": 353
+   },
+   {
+    "file": "yusuf-032",
+    "chars": 1272,
+    "para_from": 354,
+    "para_to": 361
+   },
+   {
+    "file": "yusuf-033",
+    "chars": 1585,
+    "para_from": 362,
+    "para_to": 372
+   },
+   {
+    "file": "yusuf-034",
+    "chars": 1564,
+    "para_from": 373,
+    "para_to": 385
+   },
+   {
+    "file": "yusuf-035",
+    "chars": 1536,
+    "para_from": 386,
+    "para_to": 400
+   },
+   {
+    "file": "yusuf-036",
+    "chars": 1501,
+    "para_from": 401,
+    "para_to": 409
+   },
+   {
+    "file": "yusuf-037",
+    "chars": 1492,
+    "para_from": 410,
+    "para_to": 422
+   },
+   {
+    "file": "yusuf-038",
+    "chars": 1635,
+    "para_from": 423,
+    "para_to": 437
+   },
+   {
+    "file": "yusuf-039",
+    "chars": 1561,
+    "para_from": 438,
+    "para_to": 449
+   },
+   {
+    "file": "yusuf-040",
+    "chars": 1646,
+    "para_from": 450,
+    "para_to": 464
+   },
+   {
+    "file": "yusuf-041",
+    "chars": 1645,
+    "para_from": 465,
+    "para_to": 480
+   },
+   {
+    "file": "yusuf-042",
+    "chars": 293,
+    "para_from": 481,
+    "para_to": 483
+   }
+  ]
+ },
+ {
+  "chapter": 11,
+  "id": "ayyub",
+  "title": "أيوب عليه السلام",
+  "segments": [
+   {
+    "file": "ayyub-000",
+    "chars": 1506,
+    "para_from": 0,
+    "para_to": 11
+   },
+   {
+    "file": "ayyub-001",
+    "chars": 1497,
+    "para_from": 12,
+    "para_to": 24
+   },
+   {
+    "file": "ayyub-002",
+    "chars": 1494,
+    "para_from": 25,
+    "para_to": 36
+   },
+   {
+    "file": "ayyub-003",
+    "chars": 1412,
+    "para_from": 37,
+    "para_to": 46
+   },
+   {
+    "file": "ayyub-004",
+    "chars": 1451,
+    "para_from": 47,
+    "para_to": 54
+   },
+   {
+    "file": "ayyub-005",
+    "chars": 1539,
+    "para_from": 55,
+    "para_to": 67
+   },
+   {
+    "file": "ayyub-006",
+    "chars": 1573,
+    "para_from": 68,
+    "para_to": 78
+   },
+   {
+    "file": "ayyub-007",
+    "chars": 1183,
+    "para_from": 79,
+    "para_to": 89
+   }
+  ]
+ },
+ {
+  "chapter": 12,
+  "id": "dhulkifl",
+  "title": "ذو الكفل عليه السلام",
+  "segments": [
+   {
+    "file": "dhulkifl-000",
+    "chars": 1640,
+    "para_from": 0,
+    "para_to": 15
+   },
+   {
+    "file": "dhulkifl-001",
+    "chars": 1672,
+    "para_from": 16,
+    "para_to": 32
+   },
+   {
+    "file": "dhulkifl-002",
+    "chars": 1444,
+    "para_from": 33,
+    "para_to": 43
+   }
+  ]
+ },
+ {
+  "chapter": 13,
+  "id": "muhlaku",
+  "title": "من أُهلكوا بعامة",
+  "segments": [
+   {
+    "file": "muhlaku-000",
+    "chars": 1593,
+    "para_from": 0,
+    "para_to": 15
+   },
+   {
+    "file": "muhlaku-001",
+    "chars": 1584,
+    "para_from": 16,
+    "para_to": 29
+   },
+   {
+    "file": "muhlaku-002",
+    "chars": 1505,
+    "para_from": 30,
+    "para_to": 39
+   },
+   {
+    "file": "muhlaku-003",
+    "chars": 810,
+    "para_from": 40,
+    "para_to": 47
+   }
+  ]
+ },
+ {
+  "chapter": 14,
+  "id": "qawmyasin",
+  "title": "أصحاب القرية",
+  "segments": [
+   {
+    "file": "qawmyasin-000",
+    "chars": 1554,
+    "para_from": 0,
+    "para_to": 8
+   },
+   {
+    "file": "qawmyasin-001",
+    "chars": 1540,
+    "para_from": 9,
+    "para_to": 19
+   },
+   {
+    "file": "qawmyasin-002",
+    "chars": 1484,
+    "para_from": 20,
+    "para_to": 32
+   },
+   {
+    "file": "qawmyasin-003",
+    "chars": 1455,
+    "para_from": 33,
+    "para_to": 46
+   },
+   {
+    "file": "qawmyasin-004",
+    "chars": 385,
+    "para_from": 47,
+    "para_to": 49
+   }
+  ]
+ },
+ {
+  "chapter": 15,
+  "id": "yunus",
+  "title": "يونس عليه السلام",
+  "segments": [
+   {
+    "file": "yunus-000",
+    "chars": 1434,
+    "para_from": 0,
+    "para_to": 4
+   },
+   {
+    "file": "yunus-001",
+    "chars": 1547,
+    "para_from": 5,
+    "para_to": 17
+   },
+   {
+    "file": "yunus-002",
+    "chars": 1584,
+    "para_from": 18,
+    "para_to": 32
+   },
+   {
+    "file": "yunus-003",
+    "chars": 1491,
+    "para_from": 33,
+    "para_to": 41
+   },
+   {
+    "file": "yunus-004",
+    "chars": 1465,
+    "para_from": 42,
+    "para_to": 54
+   },
+   {
+    "file": "yunus-005",
+    "chars": 1581,
+    "para_from": 55,
+    "para_to": 68
+   },
+   {
+    "file": "yunus-006",
+    "chars": 1527,
+    "para_from": 69,
+    "para_to": 78
+   },
+   {
+    "file": "yunus-007",
+    "chars": 1553,
+    "para_from": 79,
+    "para_to": 89
+   },
+   {
+    "file": "yunus-008",
+    "chars": 1521,
+    "para_from": 90,
+    "para_to": 103
+   },
+   {
+    "file": "yunus-009",
+    "chars": 1550,
+    "para_from": 104,
+    "para_to": 114
+   },
+   {
+    "file": "yunus-010",
+    "chars": 270,
+    "para_from": 115,
+    "para_to": 115
+   }
+  ]
+ },
+ {
+  "chapter": 16,
+  "id": "musa",
+  "title": "موسى الكليم عليه السلام",
+  "segments": [
+   {
+    "file": "musa-000",
+    "chars": 1571,
+    "para_from": 0,
+    "para_to": 11
+   },
+   {
+    "file": "musa-001",
+    "chars": 1434,
+    "para_from": 12,
+    "para_to": 21
+   },
+   {
+    "file": "musa-002",
+    "chars": 1070,
+    "para_from": 22,
+    "para_to": 30
+   },
+   {
+    "file": "musa-003",
+    "chars": 1479,
+    "para_from": 31,
+    "para_to": 34
+   },
+   {
+    "file": "musa-004",
+    "chars": 1488,
+    "para_from": 35,
+    "para_to": 45
+   },
+   {
+    "file": "musa-005",
+    "chars": 1320,
+    "para_from": 46,
+    "para_to": 56
+   },
+   {
+    "file": "musa-006",
+    "chars": 1504,
+    "para_from": 57,
+    "para_to": 66
+   },
+   {
+    "file": "musa-007",
+    "chars": 908,
+    "para_from": 67,
+    "para_to": 72
+   },
+   {
+    "file": "musa-008",
+    "chars": 1525,
+    "para_from": 73,
+    "para_to": 80
+   },
+   {
+    "file": "musa-009",
+    "chars": 1053,
+    "para_from": 81,
+    "para_to": 86
+   },
+   {
+    "file": "musa-010",
+    "chars": 1439,
+    "para_from": 87,
+    "para_to": 98
+   },
+   {
+    "file": "musa-011",
+    "chars": 1524,
+    "para_from": 99,
+    "para_to": 106
+   },
+   {
+    "file": "musa-012",
+    "chars": 1528,
+    "para_from": 107,
+    "para_to": 115
+   },
+   {
+    "file": "musa-013",
+    "chars": 1399,
+    "para_from": 116,
+    "para_to": 129
+   },
+   {
+    "file": "musa-014",
+    "chars": 1521,
+    "para_from": 130,
+    "para_to": 140
+   },
+   {
+    "file": "musa-015",
+    "chars": 1478,
+    "para_from": 141,
+    "para_to": 148
+   },
+   {
+    "file": "musa-016",
+    "chars": 1406,
+    "para_from": 149,
+    "para_to": 157
+   },
+   {
+    "file": "musa-017",
+    "chars": 1086,
+    "para_from": 158,
+    "para_to": 165
+   },
+   {
+    "file": "musa-018",
+    "chars": 1144,
+    "para_from": 166,
+    "para_to": 170
+   },
+   {
+    "file": "musa-019",
+    "chars": 1485,
+    "para_from": 171,
+    "para_to": 177
+   },
+   {
+    "file": "musa-020",
+    "chars": 1377,
+    "para_from": 178,
+    "para_to": 186
+   },
+   {
+    "file": "musa-021",
+    "chars": 1468,
+    "para_from": 187,
+    "para_to": 194
+   },
+   {
+    "file": "musa-022",
+    "chars": 1530,
+    "para_from": 195,
+    "para_to": 201
+   },
+   {
+    "file": "musa-023",
+    "chars": 1525,
+    "para_from": 202,
+    "para_to": 211
+   },
+   {
+    "file": "musa-024",
+    "chars": 1548,
+    "para_from": 212,
+    "para_to": 222
+   },
+   {
+    "file": "musa-025",
+    "chars": 1406,
+    "para_from": 223,
+    "para_to": 232
+   },
+   {
+    "file": "musa-026",
+    "chars": 1067,
+    "para_from": 233,
+    "para_to": 237
+   },
+   {
+    "file": "musa-027",
+    "chars": 1455,
+    "para_from": 238,
+    "para_to": 243
+   },
+   {
+    "file": "musa-028",
+    "chars": 1200,
+    "para_from": 244,
+    "para_to": 250
+   },
+   {
+    "file": "musa-029",
+    "chars": 1343,
+    "para_from": 251,
+    "para_to": 255
+   },
+   {
+    "file": "musa-030",
+    "chars": 1617,
+    "para_from": 256,
+    "para_to": 270
+   },
+   {
+    "file": "musa-031",
+    "chars": 1082,
+    "para_from": 271,
+    "para_to": 275
+   },
+   {
+    "file": "musa-032",
+    "chars": 1386,
+    "para_from": 276,
+    "para_to": 278
+   },
+   {
+    "file": "musa-033",
+    "chars": 1454,
+    "para_from": 279,
+    "para_to": 285
+   },
+   {
+    "file": "musa-034",
+    "chars": 1520,
+    "para_from": 286,
+    "para_to": 297
+   },
+   {
+    "file": "musa-035",
+    "chars": 1435,
+    "para_from": 298,
+    "para_to": 305
+   },
+   {
+    "file": "musa-036",
+    "chars": 1148,
+    "para_from": 306,
+    "para_to": 310
+   },
+   {
+    "file": "musa-037",
+    "chars": 1383,
+    "para_from": 311,
+    "para_to": 315
+   },
+   {
+    "file": "musa-038",
+    "chars": 1033,
+    "para_from": 316,
+    "para_to": 318
+   },
+   {
+    "file": "musa-039",
+    "chars": 1180,
+    "para_from": 319,
+    "para_to": 322
+   },
+   {
+    "file": "musa-040",
+    "chars": 1456,
+    "para_from": 323,
+    "para_to": 327
+   },
+   {
+    "file": "musa-041",
+    "chars": 1530,
+    "para_from": 328,
+    "para_to": 334
+   },
+   {
+    "file": "musa-042",
+    "chars": 1594,
+    "para_from": 335,
+    "para_to": 346
+   },
+   {
+    "file": "musa-043",
+    "chars": 1513,
+    "para_from": 347,
+    "para_to": 355
+   },
+   {
+    "file": "musa-044",
+    "chars": 1519,
+    "para_from": 356,
+    "para_to": 369
+   },
+   {
+    "file": "musa-045",
+    "chars": 1279,
+    "para_from": 370,
+    "para_to": 377
+   },
+   {
+    "file": "musa-046",
+    "chars": 1166,
+    "para_from": 378,
+    "para_to": 383
+   },
+   {
+    "file": "musa-047",
+    "chars": 1099,
+    "para_from": 384,
+    "para_to": 389
+   },
+   {
+    "file": "musa-048",
+    "chars": 1451,
+    "para_from": 390,
+    "para_to": 394
+   },
+   {
+    "file": "musa-049",
+    "chars": 1500,
+    "para_from": 395,
+    "para_to": 402
+   },
+   {
+    "file": "musa-050",
+    "chars": 1466,
+    "para_from": 403,
+    "para_to": 412
+   },
+   {
+    "file": "musa-051",
+    "chars": 1347,
+    "para_from": 413,
+    "para_to": 419
+   },
+   {
+    "file": "musa-052",
+    "chars": 1465,
+    "para_from": 420,
+    "para_to": 426
+   },
+   {
+    "file": "musa-053",
+    "chars": 1439,
+    "para_from": 427,
+    "para_to": 434
+   },
+   {
+    "file": "musa-054",
+    "chars": 1587,
+    "para_from": 435,
+    "para_to": 446
+   },
+   {
+    "file": "musa-055",
+    "chars": 1558,
+    "para_from": 447,
+    "para_to": 457
+   },
+   {
+    "file": "musa-056",
+    "chars": 1497,
+    "para_from": 458,
+    "para_to": 466
+   },
+   {
+    "file": "musa-057",
+    "chars": 1348,
+    "para_from": 467,
+    "para_to": 472
+   },
+   {
+    "file": "musa-058",
+    "chars": 877,
+    "para_from": 473,
+    "para_to": 475
+   },
+   {
+    "file": "musa-059",
+    "chars": 1151,
+    "para_from": 476,
+    "para_to": 479
+   },
+   {
+    "file": "musa-060",
+    "chars": 1353,
+    "para_from": 480,
+    "para_to": 485
+   },
+   {
+    "file": "musa-061",
+    "chars": 1545,
+    "para_from": 486,
+    "para_to": 496
+   },
+   {
+    "file": "musa-062",
+    "chars": 1529,
+    "para_from": 497,
+    "para_to": 506
+   },
+   {
+    "file": "musa-063",
+    "chars": 1502,
+    "para_from": 507,
+    "para_to": 516
+   },
+   {
+    "file": "musa-064",
+    "chars": 1429,
+    "para_from": 517,
+    "para_to": 523
+   },
+   {
+    "file": "musa-065",
+    "chars": 1614,
+    "para_from": 524,
+    "para_to": 536
+   },
+   {
+    "file": "musa-066",
+    "chars": 1045,
+    "para_from": 537,
+    "para_to": 543
+   },
+   {
+    "file": "musa-067",
+    "chars": 1184,
+    "para_from": 544,
+    "para_to": 548
+   },
+   {
+    "file": "musa-068",
+    "chars": 1372,
+    "para_from": 549,
+    "para_to": 555
+   },
+   {
+    "file": "musa-069",
+    "chars": 1387,
+    "para_from": 556,
+    "para_to": 563
+   },
+   {
+    "file": "musa-070",
+    "chars": 1242,
+    "para_from": 564,
+    "para_to": 570
+   },
+   {
+    "file": "musa-071",
+    "chars": 1525,
+    "para_from": 571,
+    "para_to": 580
+   },
+   {
+    "file": "musa-072",
+    "chars": 1425,
+    "para_from": 581,
+    "para_to": 585
+   },
+   {
+    "file": "musa-073",
+    "chars": 1525,
+    "para_from": 586,
+    "para_to": 597
+   },
+   {
+    "file": "musa-074",
+    "chars": 1549,
+    "para_from": 598,
+    "para_to": 608
+   },
+   {
+    "file": "musa-075",
+    "chars": 1500,
+    "para_from": 609,
+    "para_to": 619
+   },
+   {
+    "file": "musa-076",
+    "chars": 1477,
+    "para_from": 620,
+    "para_to": 623
+   },
+   {
+    "file": "musa-077",
+    "chars": 1272,
+    "para_from": 624,
+    "para_to": 629
+   },
+   {
+    "file": "musa-078",
+    "chars": 1338,
+    "para_from": 630,
+    "para_to": 633
+   },
+   {
+    "file": "musa-079",
+    "chars": 1572,
+    "para_from": 634,
+    "para_to": 646
+   },
+   {
+    "file": "musa-080",
+    "chars": 1529,
+    "para_from": 647,
+    "para_to": 657
+   },
+   {
+    "file": "musa-081",
+    "chars": 1544,
+    "para_from": 658,
+    "para_to": 667
+   },
+   {
+    "file": "musa-082",
+    "chars": 1363,
+    "para_from": 668,
+    "para_to": 676
+   },
+   {
+    "file": "musa-083",
+    "chars": 1505,
+    "para_from": 677,
+    "para_to": 686
+   },
+   {
+    "file": "musa-084",
+    "chars": 1429,
+    "para_from": 687,
+    "para_to": 702
+   },
+   {
+    "file": "musa-085",
+    "chars": 1007,
+    "para_from": 703,
+    "para_to": 706
+   },
+   {
+    "file": "musa-086",
+    "chars": 1417,
+    "para_from": 707,
+    "para_to": 710
+   },
+   {
+    "file": "musa-087",
+    "chars": 1401,
+    "para_from": 711,
+    "para_to": 713
+   },
+   {
+    "file": "musa-088",
+    "chars": 1506,
+    "para_from": 714,
+    "para_to": 721
+   },
+   {
+    "file": "musa-089",
+    "chars": 1556,
+    "para_from": 722,
+    "para_to": 732
+   },
+   {
+    "file": "musa-090",
+    "chars": 1438,
+    "para_from": 733,
+    "para_to": 740
+   },
+   {
+    "file": "musa-091",
+    "chars": 1567,
+    "para_from": 741,
+    "para_to": 753
+   },
+   {
+    "file": "musa-092",
+    "chars": 1560,
+    "para_from": 754,
+    "para_to": 762
+   },
+   {
+    "file": "musa-093",
+    "chars": 1314,
+    "para_from": 763,
+    "para_to": 770
+   },
+   {
+    "file": "musa-094",
+    "chars": 1020,
+    "para_from": 771,
+    "para_to": 771
+   },
+   {
+    "file": "musa-095",
+    "chars": 1452,
+    "para_from": 772,
+    "para_to": 777
+   },
+   {
+    "file": "musa-096",
+    "chars": 1198,
+    "para_from": 778,
+    "para_to": 786
+   },
+   {
+    "file": "musa-097",
+    "chars": 1437,
+    "para_from": 787,
+    "para_to": 791
+   },
+   {
+    "file": "musa-098",
+    "chars": 1504,
+    "para_from": 792,
+    "para_to": 800
+   },
+   {
+    "file": "musa-099",
+    "chars": 1169,
+    "para_from": 801,
+    "para_to": 807
+   },
+   {
+    "file": "musa-100",
+    "chars": 1402,
+    "para_from": 808,
+    "para_to": 816
+   },
+   {
+    "file": "musa-101",
+    "chars": 1484,
+    "para_from": 817,
+    "para_to": 827
+   },
+   {
+    "file": "musa-102",
+    "chars": 1439,
+    "para_from": 828,
+    "para_to": 839
+   },
+   {
+    "file": "musa-103",
+    "chars": 1276,
+    "para_from": 840,
+    "para_to": 849
+   },
+   {
+    "file": "musa-104",
+    "chars": 1578,
+    "para_from": 850,
+    "para_to": 860
+   },
+   {
+    "file": "musa-105",
+    "chars": 1629,
+    "para_from": 861,
+    "para_to": 876
+   },
+   {
+    "file": "musa-106",
+    "chars": 1628,
+    "para_from": 877,
+    "para_to": 892
+   },
+   {
+    "file": "musa-107",
+    "chars": 1339,
+    "para_from": 893,
+    "para_to": 901
+   },
+   {
+    "file": "musa-108",
+    "chars": 1251,
+    "para_from": 902,
+    "para_to": 909
+   },
+   {
+    "file": "musa-109",
+    "chars": 1381,
+    "para_from": 910,
+    "para_to": 916
+   },
+   {
+    "file": "musa-110",
+    "chars": 1622,
+    "para_from": 917,
+    "para_to": 930
+   },
+   {
+    "file": "musa-111",
+    "chars": 1336,
+    "para_from": 931,
+    "para_to": 938
+   },
+   {
+    "file": "musa-112",
+    "chars": 1483,
+    "para_from": 939,
+    "para_to": 942
+   },
+   {
+    "file": "musa-113",
+    "chars": 1567,
+    "para_from": 943,
+    "para_to": 952
+   },
+   {
+    "file": "musa-114",
+    "chars": 1417,
+    "para_from": 953,
+    "para_to": 959
+   },
+   {
+    "file": "musa-115",
+    "chars": 1500,
+    "para_from": 960,
+    "para_to": 968
+   },
+   {
+    "file": "musa-116",
+    "chars": 1528,
+    "para_from": 969,
+    "para_to": 980
+   },
+   {
+    "file": "musa-117",
+    "chars": 1636,
+    "para_from": 981,
+    "para_to": 995
+   },
+   {
+    "file": "musa-118",
+    "chars": 1593,
+    "para_from": 996,
+    "para_to": 1007
+   },
+   {
+    "file": "musa-119",
+    "chars": 1690,
+    "para_from": 1008,
+    "para_to": 1026
+   },
+   {
+    "file": "musa-120",
+    "chars": 1482,
+    "para_from": 1027,
+    "para_to": 1034
+   },
+   {
+    "file": "musa-121",
+    "chars": 1258,
+    "para_from": 1035,
+    "para_to": 1042
+   },
+   {
+    "file": "musa-122",
+    "chars": 1494,
+    "para_from": 1043,
+    "para_to": 1052
+   },
+   {
+    "file": "musa-123",
+    "chars": 1567,
+    "para_from": 1053,
+    "para_to": 1063
+   },
+   {
+    "file": "musa-124",
+    "chars": 1471,
+    "para_from": 1064,
+    "para_to": 1072
+   },
+   {
+    "file": "musa-125",
+    "chars": 1384,
+    "para_from": 1073,
+    "para_to": 1078
+   },
+   {
+    "file": "musa-126",
+    "chars": 1527,
+    "para_from": 1079,
+    "para_to": 1086
+   },
+   {
+    "file": "musa-127",
+    "chars": 1478,
+    "para_from": 1087,
+    "para_to": 1098
+   },
+   {
+    "file": "musa-128",
+    "chars": 1561,
+    "para_from": 1099,
+    "para_to": 1108
+   },
+   {
+    "file": "musa-129",
+    "chars": 1502,
+    "para_from": 1109,
+    "para_to": 1117
+   },
+   {
+    "file": "musa-130",
+    "chars": 1450,
+    "para_from": 1118,
+    "para_to": 1126
+   },
+   {
+    "file": "musa-131",
+    "chars": 1575,
+    "para_from": 1127,
+    "para_to": 1136
+   },
+   {
+    "file": "musa-132",
+    "chars": 1463,
+    "para_from": 1137,
+    "para_to": 1144
+   },
+   {
+    "file": "musa-133",
+    "chars": 1584,
+    "para_from": 1145,
+    "para_to": 1155
+   },
+   {
+    "file": "musa-134",
+    "chars": 1421,
+    "para_from": 1156,
+    "para_to": 1165
+   },
+   {
+    "file": "musa-135",
+    "chars": 1544,
+    "para_from": 1166,
+    "para_to": 1176
+   },
+   {
+    "file": "musa-136",
+    "chars": 1556,
+    "para_from": 1177,
+    "para_to": 1188
+   },
+   {
+    "file": "musa-137",
+    "chars": 1372,
+    "para_from": 1189,
+    "para_to": 1193
+   },
+   {
+    "file": "musa-138",
+    "chars": 1539,
+    "para_from": 1194,
+    "para_to": 1202
+   },
+   {
+    "file": "musa-139",
+    "chars": 1447,
+    "para_from": 1203,
+    "para_to": 1209
+   },
+   {
+    "file": "musa-140",
+    "chars": 1439,
+    "para_from": 1210,
+    "para_to": 1217
+   },
+   {
+    "file": "musa-141",
+    "chars": 1511,
+    "para_from": 1218,
+    "para_to": 1231
+   },
+   {
+    "file": "musa-142",
+    "chars": 1245,
+    "para_from": 1232,
+    "para_to": 1240
+   },
+   {
+    "file": "musa-143",
+    "chars": 1469,
+    "para_from": 1241,
+    "para_to": 1248
+   },
+   {
+    "file": "musa-144",
+    "chars": 1178,
+    "para_from": 1249,
+    "para_to": 1256
+   },
+   {
+    "file": "musa-145",
+    "chars": 1585,
+    "para_from": 1257,
+    "para_to": 1267
+   },
+   {
+    "file": "musa-146",
+    "chars": 1538,
+    "para_from": 1268,
+    "para_to": 1277
+   },
+   {
+    "file": "musa-147",
+    "chars": 1537,
+    "para_from": 1278,
+    "para_to": 1287
+   },
+   {
+    "file": "musa-148",
+    "chars": 1299,
+    "para_from": 1288,
+    "para_to": 1295
+   },
+   {
+    "file": "musa-149",
+    "chars": 1499,
+    "para_from": 1296,
+    "para_to": 1303
+   },
+   {
+    "file": "musa-150",
+    "chars": 1559,
+    "para_from": 1304,
+    "para_to": 1313
+   },
+   {
+    "file": "musa-151",
+    "chars": 1284,
+    "para_from": 1314,
+    "para_to": 1322
+   },
+   {
+    "file": "musa-152",
+    "chars": 1563,
+    "para_from": 1323,
+    "para_to": 1334
+   },
+   {
+    "file": "musa-153",
+    "chars": 1592,
+    "para_from": 1335,
+    "para_to": 1347
+   },
+   {
+    "file": "musa-154",
+    "chars": 1519,
+    "para_from": 1348,
+    "para_to": 1359
+   },
+   {
+    "file": "musa-155",
+    "chars": 1353,
+    "para_from": 1360,
+    "para_to": 1371
+   },
+   {
+    "file": "musa-156",
+    "chars": 725,
+    "para_from": 1372,
+    "para_to": 1376
+   }
+  ]
+ },
+ {
+  "chapter": 17,
+  "id": "yusha",
+  "title": "يوشع عليه السلام",
+  "segments": [
+   {
+    "file": "yusha-000",
+    "chars": 1525,
+    "para_from": 0,
+    "para_to": 9
+   },
+   {
+    "file": "yusha-001",
+    "chars": 1463,
+    "para_from": 10,
+    "para_to": 14
+   },
+   {
+    "file": "yusha-002",
+    "chars": 1522,
+    "para_from": 15,
+    "para_to": 23
+   },
+   {
+    "file": "yusha-003",
+    "chars": 1510,
+    "para_from": 24,
+    "para_to": 35
+   },
+   {
+    "file": "yusha-004",
+    "chars": 1114,
+    "para_from": 36,
+    "para_to": 41
+   },
+   {
+    "file": "yusha-005",
+    "chars": 1249,
+    "para_from": 42,
+    "para_to": 44
+   },
+   {
+    "file": "yusha-006",
+    "chars": 1550,
+    "para_from": 45,
+    "para_to": 54
+   },
+   {
+    "file": "yusha-007",
+    "chars": 1299,
+    "para_from": 55,
+    "para_to": 60
+   },
+   {
+    "file": "yusha-008",
+    "chars": 1552,
+    "para_from": 61,
+    "para_to": 71
+   },
+   {
+    "file": "yusha-009",
+    "chars": 1392,
+    "para_from": 72,
+    "para_to": 81
+   },
+   {
+    "file": "yusha-010",
+    "chars": 1484,
+    "para_from": 82,
+    "para_to": 91
+   },
+   {
+    "file": "yusha-011",
+    "chars": 1444,
+    "para_from": 92,
+    "para_to": 98
+   },
+   {
+    "file": "yusha-012",
+    "chars": 202,
+    "para_from": 99,
+    "para_to": 99
+   }
+  ]
+ },
+ {
+  "chapter": 18,
+  "id": "khidr",
+  "title": "الخضر وإلياس عليهما السلام",
+  "segments": [
+   {
+    "file": "khidr-000",
+    "chars": 1606,
+    "para_from": 0,
+    "para_to": 12
+   },
+   {
+    "file": "khidr-001",
+    "chars": 1625,
+    "para_from": 13,
+    "para_to": 29
+   },
+   {
+    "file": "khidr-002",
+    "chars": 1537,
+    "para_from": 30,
+    "para_to": 44
+   },
+   {
+    "file": "khidr-003",
+    "chars": 1542,
+    "para_from": 45,
+    "para_to": 56
+   },
+   {
+    "file": "khidr-004",
+    "chars": 1577,
+    "para_from": 57,
+    "para_to": 67
+   },
+   {
+    "file": "khidr-005",
+    "chars": 1287,
+    "para_from": 68,
+    "para_to": 77
+   },
+   {
+    "file": "khidr-006",
+    "chars": 1513,
+    "para_from": 78,
+    "para_to": 87
+   },
+   {
+    "file": "khidr-007",
+    "chars": 1536,
+    "para_from": 88,
+    "para_to": 97
+   },
+   {
+    "file": "khidr-008",
+    "chars": 1548,
+    "para_from": 98,
+    "para_to": 112
+   },
+   {
+    "file": "khidr-009",
+    "chars": 1489,
+    "para_from": 113,
+    "para_to": 126
+   },
+   {
+    "file": "khidr-010",
+    "chars": 1418,
+    "para_from": 127,
+    "para_to": 134
+   },
+   {
+    "file": "khidr-011",
+    "chars": 1625,
+    "para_from": 135,
+    "para_to": 149
+   },
+   {
+    "file": "khidr-012",
+    "chars": 1562,
+    "para_from": 150,
+    "para_to": 160
+   },
+   {
+    "file": "khidr-013",
+    "chars": 1598,
+    "para_from": 161,
+    "para_to": 174
+   },
+   {
+    "file": "khidr-014",
+    "chars": 1485,
+    "para_from": 175,
+    "para_to": 182
+   },
+   {
+    "file": "khidr-015",
+    "chars": 1587,
+    "para_from": 183,
+    "para_to": 195
+   },
+   {
+    "file": "khidr-016",
+    "chars": 1524,
+    "para_from": 196,
+    "para_to": 205
+   },
+   {
+    "file": "khidr-017",
+    "chars": 1284,
+    "para_from": 206,
+    "para_to": 215
+   },
+   {
+    "file": "khidr-018",
+    "chars": 1512,
+    "para_from": 216,
+    "para_to": 224
+   },
+   {
+    "file": "khidr-019",
+    "chars": 1532,
+    "para_from": 225,
+    "para_to": 234
+   },
+   {
+    "file": "khidr-020",
+    "chars": 1585,
+    "para_from": 235,
+    "para_to": 246
+   },
+   {
+    "file": "khidr-021",
+    "chars": 1523,
+    "para_from": 247,
+    "para_to": 258
+   },
+   {
+    "file": "khidr-022",
+    "chars": 1358,
+    "para_from": 259,
+    "para_to": 265
+   },
+   {
+    "file": "khidr-023",
+    "chars": 1493,
+    "para_from": 266,
+    "para_to": 273
+   },
+   {
+    "file": "khidr-024",
+    "chars": 1338,
+    "para_from": 274,
+    "para_to": 283
+   },
+   {
+    "file": "khidr-025",
+    "chars": 560,
+    "para_from": 284,
+    "para_to": 287
+   }
+  ]
+ },
+ {
+  "chapter": 19,
+  "id": "israil1",
+  "title": "أنبياء بني إسرائيل بعد موسى",
+  "segments": [
+   {
+    "file": "israil1-000",
+    "chars": 1477,
+    "para_from": 0,
+    "para_to": 6
+   },
+   {
+    "file": "israil1-001",
+    "chars": 1508,
+    "para_from": 7,
+    "para_to": 18
+   },
+   {
+    "file": "israil1-002",
+    "chars": 1351,
+    "para_from": 19,
+    "para_to": 31
+   },
+   {
+    "file": "israil1-003",
+    "chars": 1384,
+    "para_from": 32,
+    "para_to": 38
+   },
+   {
+    "file": "israil1-004",
+    "chars": 1533,
+    "para_from": 39,
+    "para_to": 52
+   }
+  ]
+ },
+ {
+  "chapter": 20,
+  "id": "shamwil",
+  "title": "شمويل عليه السلام",
+  "segments": [
+   {
+    "file": "shamwil-000",
+    "chars": 1583,
+    "para_from": 0,
+    "para_to": 12
+   },
+   {
+    "file": "shamwil-001",
+    "chars": 1601,
+    "para_from": 13,
+    "para_to": 24
+   },
+   {
+    "file": "shamwil-002",
+    "chars": 1567,
+    "para_from": 25,
+    "para_to": 34
+   },
+   {
+    "file": "shamwil-003",
+    "chars": 1410,
+    "para_from": 35,
+    "para_to": 40
+   },
+   {
+    "file": "shamwil-004",
+    "chars": 1381,
+    "para_from": 41,
+    "para_to": 51
+   },
+   {
+    "file": "shamwil-005",
+    "chars": 1403,
+    "para_from": 52,
+    "para_to": 56
+   },
+   {
+    "file": "shamwil-006",
+    "chars": 1657,
+    "para_from": 57,
+    "para_to": 73
+   },
+   {
+    "file": "shamwil-007",
+    "chars": 336,
+    "para_from": 74,
+    "para_to": 77
+   }
+  ]
+ },
+ {
+  "chapter": 21,
+  "id": "dawud",
+  "title": "داود عليه السلام",
+  "segments": [
+   {
+    "file": "dawud-000",
+    "chars": 1497,
+    "para_from": 0,
+    "para_to": 9
+   },
+   {
+    "file": "dawud-001",
+    "chars": 1644,
+    "para_from": 10,
+    "para_to": 24
+   },
+   {
+    "file": "dawud-002",
+    "chars": 1511,
+    "para_from": 25,
+    "para_to": 32
+   },
+   {
+    "file": "dawud-003",
+    "chars": 1531,
+    "para_from": 33,
+    "para_to": 45
+   },
+   {
+    "file": "dawud-004",
+    "chars": 1532,
+    "para_from": 46,
+    "para_to": 59
+   },
+   {
+    "file": "dawud-005",
+    "chars": 1316,
+    "para_from": 60,
+    "para_to": 71
+   },
+   {
+    "file": "dawud-006",
+    "chars": 1512,
+    "para_from": 72,
+    "para_to": 79
+   },
+   {
+    "file": "dawud-007",
+    "chars": 1602,
+    "para_from": 80,
+    "para_to": 91
+   },
+   {
+    "file": "dawud-008",
+    "chars": 1356,
+    "para_from": 92,
+    "para_to": 97
+   },
+   {
+    "file": "dawud-009",
+    "chars": 1594,
+    "para_from": 98,
+    "para_to": 109
+   },
+   {
+    "file": "dawud-010",
+    "chars": 1324,
+    "para_from": 110,
+    "para_to": 119
+   },
+   {
+    "file": "dawud-011",
+    "chars": 1595,
+    "para_from": 120,
+    "para_to": 131
+   },
+   {
+    "file": "dawud-012",
+    "chars": 1638,
+    "para_from": 132,
+    "para_to": 147
+   },
+   {
+    "file": "dawud-013",
+    "chars": 1544,
+    "para_from": 148,
+    "para_to": 162
+   },
+   {
+    "file": "dawud-014",
+    "chars": 671,
+    "para_from": 163,
+    "para_to": 168
+   }
+  ]
+ },
+ {
+  "chapter": 22,
+  "id": "sulayman",
+  "title": "سليمان عليه السلام",
+  "segments": [
+   {
+    "file": "sulayman-000",
+    "chars": 1150,
+    "para_from": 0,
+    "para_to": 4
+   },
+   {
+    "file": "sulayman-001",
+    "chars": 1233,
+    "para_from": 5,
+    "para_to": 7
+   },
+   {
+    "file": "sulayman-002",
+    "chars": 1218,
+    "para_from": 8,
+    "para_to": 12
+   },
+   {
+    "file": "sulayman-003",
+    "chars": 1296,
+    "para_from": 13,
+    "para_to": 18
+   },
+   {
+    "file": "sulayman-004",
+    "chars": 1589,
+    "para_from": 19,
+    "para_to": 29
+   },
+   {
+    "file": "sulayman-005",
+    "chars": 1381,
+    "para_from": 30,
+    "para_to": 36
+   },
+   {
+    "file": "sulayman-006",
+    "chars": 1505,
+    "para_from": 37,
+    "para_to": 45
+   },
+   {
+    "file": "sulayman-007",
+    "chars": 1246,
+    "para_from": 46,
+    "para_to": 49
+   },
+   {
+    "file": "sulayman-008",
+    "chars": 1248,
+    "para_from": 50,
+    "para_to": 55
+   },
+   {
+    "file": "sulayman-009",
+    "chars": 1411,
+    "para_from": 56,
+    "para_to": 64
+   },
+   {
+    "file": "sulayman-010",
+    "chars": 1502,
+    "para_from": 65,
+    "para_to": 77
+   },
+   {
+    "file": "sulayman-011",
+    "chars": 1505,
+    "para_from": 78,
+    "para_to": 89
+   },
+   {
+    "file": "sulayman-012",
+    "chars": 1614,
+    "para_from": 90,
+    "para_to": 107
+   },
+   {
+    "file": "sulayman-013",
+    "chars": 1618,
+    "para_from": 108,
+    "para_to": 124
+   },
+   {
+    "file": "sulayman-014",
+    "chars": 1584,
+    "para_from": 125,
+    "para_to": 136
+   },
+   {
+    "file": "sulayman-015",
+    "chars": 998,
+    "para_from": 137,
+    "para_to": 141
+   },
+   {
+    "file": "sulayman-016",
+    "chars": 1325,
+    "para_from": 142,
+    "para_to": 148
+   },
+   {
+    "file": "sulayman-017",
+    "chars": 1427,
+    "para_from": 149,
+    "para_to": 153
+   },
+   {
+    "file": "sulayman-018",
+    "chars": 1376,
+    "para_from": 154,
+    "para_to": 165
+   },
+   {
+    "file": "sulayman-019",
+    "chars": 1515,
+    "para_from": 166,
+    "para_to": 172
+   },
+   {
+    "file": "sulayman-020",
+    "chars": 1564,
+    "para_from": 173,
+    "para_to": 187
+   },
+   {
+    "file": "sulayman-021",
+    "chars": 1522,
+    "para_from": 188,
+    "para_to": 199
+   },
+   {
+    "file": "sulayman-022",
+    "chars": 1466,
+    "para_from": 200,
+    "para_to": 211
+   },
+   {
+    "file": "sulayman-023",
+    "chars": 1562,
+    "para_from": 212,
+    "para_to": 227
+   },
+   {
+    "file": "sulayman-024",
+    "chars": 1357,
+    "para_from": 228,
+    "para_to": 238
+   },
+   {
+    "file": "sulayman-025",
+    "chars": 1525,
+    "para_from": 239,
+    "para_to": 248
+   },
+   {
+    "file": "sulayman-026",
+    "chars": 956,
+    "para_from": 249,
+    "para_to": 259
+   }
+  ]
+ },
+ {
+  "chapter": 23,
+  "id": "israil2",
+  "title": "أنبياء بني إسرائيل",
+  "segments": [
+   {
+    "file": "israil2-000",
+    "chars": 1524,
+    "para_from": 0,
+    "para_to": 9
+   },
+   {
+    "file": "israil2-001",
+    "chars": 1491,
+    "para_from": 10,
+    "para_to": 20
+   },
+   {
+    "file": "israil2-002",
+    "chars": 1274,
+    "para_from": 21,
+    "para_to": 29
+   },
+   {
+    "file": "israil2-003",
+    "chars": 1488,
+    "para_from": 30,
+    "para_to": 33
+   },
+   {
+    "file": "israil2-004",
+    "chars": 1307,
+    "para_from": 34,
+    "para_to": 40
+   },
+   {
+    "file": "israil2-005",
+    "chars": 1255,
+    "para_from": 41,
+    "para_to": 44
+   },
+   {
+    "file": "israil2-006",
+    "chars": 1250,
+    "para_from": 45,
+    "para_to": 49
+   },
+   {
+    "file": "israil2-007",
+    "chars": 1372,
+    "para_from": 50,
+    "para_to": 52
+   },
+   {
+    "file": "israil2-008",
+    "chars": 1250,
+    "para_from": 53,
+    "para_to": 57
+   },
+   {
+    "file": "israil2-009",
+    "chars": 1403,
+    "para_from": 58,
+    "para_to": 62
+   },
+   {
+    "file": "israil2-010",
+    "chars": 1381,
+    "para_from": 63,
+    "para_to": 66
+   },
+   {
+    "file": "israil2-011",
+    "chars": 1394,
+    "para_from": 67,
+    "para_to": 76
+   },
+   {
+    "file": "israil2-012",
+    "chars": 1546,
+    "para_from": 77,
+    "para_to": 84
+   },
+   {
+    "file": "israil2-013",
+    "chars": 533,
+    "para_from": 85,
+    "para_to": 89
+   }
+  ]
+ },
+ {
+  "chapter": 24,
+  "id": "daniyal",
+  "title": "دانيال عليه السلام",
+  "segments": [
+   {
+    "file": "daniyal-000",
+    "chars": 1557,
+    "para_from": 0,
+    "para_to": 12
+   },
+   {
+    "file": "daniyal-001",
+    "chars": 1239,
+    "para_from": 13,
+    "para_to": 19
+   },
+   {
+    "file": "daniyal-002",
+    "chars": 1485,
+    "para_from": 20,
+    "para_to": 25
+   },
+   {
+    "file": "daniyal-003",
+    "chars": 1547,
+    "para_from": 26,
+    "para_to": 34
+   },
+   {
+    "file": "daniyal-004",
+    "chars": 1025,
+    "para_from": 35,
+    "para_to": 40
+   },
+   {
+    "file": "daniyal-005",
+    "chars": 1078,
+    "para_from": 41,
+    "para_to": 46
+   }
+  ]
+ },
+ {
+  "chapter": 25,
+  "id": "uzayr",
+  "title": "عزير عليه السلام",
+  "segments": [
+   {
+    "file": "uzayr-000",
+    "chars": 1090,
+    "para_from": 0,
+    "para_to": 8
+   },
+   {
+    "file": "uzayr-001",
+    "chars": 1386,
+    "para_from": 9,
+    "para_to": 14
+   },
+   {
+    "file": "uzayr-002",
+    "chars": 1548,
+    "para_from": 15,
+    "para_to": 25
+   },
+   {
+    "file": "uzayr-003",
+    "chars": 1424,
+    "para_from": 26,
+    "para_to": 37
+   },
+   {
+    "file": "uzayr-004",
+    "chars": 1467,
+    "para_from": 38,
+    "para_to": 45
+   },
+   {
+    "file": "uzayr-005",
+    "chars": 1634,
+    "para_from": 46,
+    "para_to": 60
+   },
+   {
+    "file": "uzayr-006",
+    "chars": 350,
+    "para_from": 61,
+    "para_to": 61
+   }
+  ]
+ },
+ {
+  "chapter": 26,
+  "id": "zakariya",
+  "title": "زكريا ويحيى عليهما السلام",
+  "segments": [
+   {
+    "file": "zakariya-000",
+    "chars": 1666,
+    "para_from": 0,
+    "para_to": 21
+   },
+   {
+    "file": "zakariya-001",
+    "chars": 1316,
+    "para_from": 22,
+    "para_to": 34
+   },
+   {
+    "file": "zakariya-002",
+    "chars": 708,
+    "para_from": 35,
+    "para_to": 36
+   },
+   {
+    "file": "zakariya-003",
+    "chars": 1406,
+    "para_from": 37,
+    "para_to": 39
+   },
+   {
+    "file": "zakariya-004",
+    "chars": 1487,
+    "para_from": 40,
+    "para_to": 50
+   },
+   {
+    "file": "zakariya-005",
+    "chars": 1565,
+    "para_from": 51,
+    "para_to": 60
+   },
+   {
+    "file": "zakariya-006",
+    "chars": 1564,
+    "para_from": 61,
+    "para_to": 71
+   },
+   {
+    "file": "zakariya-007",
+    "chars": 1489,
+    "para_from": 72,
+    "para_to": 86
+   },
+   {
+    "file": "zakariya-008",
+    "chars": 1554,
+    "para_from": 87,
+    "para_to": 95
+   },
+   {
+    "file": "zakariya-009",
+    "chars": 1625,
+    "para_from": 96,
+    "para_to": 110
+   },
+   {
+    "file": "zakariya-010",
+    "chars": 1580,
+    "para_from": 111,
+    "para_to": 123
+   },
+   {
+    "file": "zakariya-011",
+    "chars": 1396,
+    "para_from": 124,
+    "para_to": 134
+   },
+   {
+    "file": "zakariya-012",
+    "chars": 1567,
+    "para_from": 135,
+    "para_to": 145
+   },
+   {
+    "file": "zakariya-013",
+    "chars": 1481,
+    "para_from": 146,
+    "para_to": 157
+   },
+   {
+    "file": "zakariya-014",
+    "chars": 1490,
+    "para_from": 158,
+    "para_to": 170
+   },
+   {
+    "file": "zakariya-015",
+    "chars": 1542,
+    "para_from": 171,
+    "para_to": 180
+   },
+   {
+    "file": "zakariya-016",
+    "chars": 120,
+    "para_from": 181,
+    "para_to": 181
+   }
+  ]
+ },
+ {
+  "chapter": 27,
+  "id": "isa",
+  "title": "عيسى بن مريم عليه السلام",
+  "segments": [
+   {
+    "file": "isa-000",
+    "chars": 1411,
+    "para_from": 0,
+    "para_to": 7
+   },
+   {
+    "file": "isa-001",
+    "chars": 1470,
+    "para_from": 8,
+    "para_to": 16
+   },
+   {
+    "file": "isa-002",
+    "chars": 1379,
+    "para_from": 17,
+    "para_to": 27
+   },
+   {
+    "file": "isa-003",
+    "chars": 1522,
+    "para_from": 28,
+    "para_to": 37
+   },
+   {
+    "file": "isa-004",
+    "chars": 1463,
+    "para_from": 38,
+    "para_to": 43
+   },
+   {
+    "file": "isa-005",
+    "chars": 1424,
+    "para_from": 44,
+    "para_to": 58
+   },
+   {
+    "file": "isa-006",
+    "chars": 1393,
+    "para_from": 59,
+    "para_to": 65
+   },
+   {
+    "file": "isa-007",
+    "chars": 1308,
+    "para_from": 66,
+    "para_to": 72
+   },
+   {
+    "file": "isa-008",
+    "chars": 1533,
+    "para_from": 73,
+    "para_to": 81
+   },
+   {
+    "file": "isa-009",
+    "chars": 1462,
+    "para_from": 82,
+    "para_to": 92
+   },
+   {
+    "file": "isa-010",
+    "chars": 1459,
+    "para_from": 93,
+    "para_to": 100
+   },
+   {
+    "file": "isa-011",
+    "chars": 1442,
+    "para_from": 101,
+    "para_to": 111
+   },
+   {
+    "file": "isa-012",
+    "chars": 1450,
+    "para_from": 112,
+    "para_to": 120
+   },
+   {
+    "file": "isa-013",
+    "chars": 1508,
+    "para_from": 121,
+    "para_to": 133
+   },
+   {
+    "file": "isa-014",
+    "chars": 1391,
+    "para_from": 134,
+    "para_to": 149
+   },
+   {
+    "file": "isa-015",
+    "chars": 1280,
+    "para_from": 150,
+    "para_to": 154
+   },
+   {
+    "file": "isa-016",
+    "chars": 1487,
+    "para_from": 155,
+    "para_to": 163
+   },
+   {
+    "file": "isa-017",
+    "chars": 1466,
+    "para_from": 164,
+    "para_to": 170
+   },
+   {
+    "file": "isa-018",
+    "chars": 1603,
+    "para_from": 171,
+    "para_to": 186
+   },
+   {
+    "file": "isa-019",
+    "chars": 1589,
+    "para_from": 187,
+    "para_to": 198
+   },
+   {
+    "file": "isa-020",
+    "chars": 1580,
+    "para_from": 199,
+    "para_to": 212
+   },
+   {
+    "file": "isa-021",
+    "chars": 1614,
+    "para_from": 213,
+    "para_to": 225
+   },
+   {
+    "file": "isa-022",
+    "chars": 1593,
+    "para_from": 226,
+    "para_to": 239
+   },
+   {
+    "file": "isa-023",
+    "chars": 802,
+    "para_from": 240,
+    "para_to": 244
+   },
+   {
+    "file": "isa-024",
+    "chars": 1464,
+    "para_from": 245,
+    "para_to": 249
+   },
+   {
+    "file": "isa-025",
+    "chars": 1389,
+    "para_from": 250,
+    "para_to": 253
+   },
+   {
+    "file": "isa-026",
+    "chars": 1318,
+    "para_from": 254,
+    "para_to": 262
+   },
+   {
+    "file": "isa-027",
+    "chars": 997,
+    "para_from": 263,
+    "para_to": 268
+   },
+   {
+    "file": "isa-028",
+    "chars": 1158,
+    "para_from": 269,
+    "para_to": 272
+   },
+   {
+    "file": "isa-029",
+    "chars": 1460,
+    "para_from": 273,
+    "para_to": 279
+   },
+   {
+    "file": "isa-030",
+    "chars": 1671,
+    "para_from": 280,
+    "para_to": 297
+   },
+   {
+    "file": "isa-031",
+    "chars": 1603,
+    "para_from": 298,
+    "para_to": 312
+   },
+   {
+    "file": "isa-032",
+    "chars": 1246,
+    "para_from": 313,
+    "para_to": 319
+   },
+   {
+    "file": "isa-033",
+    "chars": 1193,
+    "para_from": 320,
+    "para_to": 324
+   },
+   {
+    "file": "isa-034",
+    "chars": 1218,
+    "para_from": 325,
+    "para_to": 328
+   },
+   {
+    "file": "isa-035",
+    "chars": 1595,
+    "para_from": 329,
+    "para_to": 340
+   },
+   {
+    "file": "isa-036",
+    "chars": 1543,
+    "para_from": 341,
+    "para_to": 355
+   },
+   {
+    "file": "isa-037",
+    "chars": 1349,
+    "para_from": 356,
+    "para_to": 364
+   },
+   {
+    "file": "isa-038",
+    "chars": 827,
+    "para_from": 365,
+    "para_to": 368
+   },
+   {
+    "file": "isa-039",
+    "chars": 1479,
+    "para_from": 369,
+    "para_to": 374
+   },
+   {
+    "file": "isa-040",
+    "chars": 1617,
+    "para_from": 375,
+    "para_to": 393
+   },
+   {
+    "file": "isa-041",
+    "chars": 1380,
+    "para_from": 394,
+    "para_to": 399
+   },
+   {
+    "file": "isa-042",
+    "chars": 1423,
+    "para_from": 400,
+    "para_to": 406
+   },
+   {
+    "file": "isa-043",
+    "chars": 1555,
+    "para_from": 407,
+    "para_to": 416
+   },
+   {
+    "file": "isa-044",
+    "chars": 1310,
+    "para_from": 417,
+    "para_to": 422
+   },
+   {
+    "file": "isa-045",
+    "chars": 1340,
+    "para_from": 423,
+    "para_to": 432
+   },
+   {
+    "file": "isa-046",
+    "chars": 1541,
+    "para_from": 433,
+    "para_to": 445
+   },
+   {
+    "file": "isa-047",
+    "chars": 1314,
+    "para_from": 446,
+    "para_to": 453
+   },
+   {
+    "file": "isa-048",
+    "chars": 1380,
+    "para_from": 454,
+    "para_to": 461
+   },
+   {
+    "file": "isa-049",
+    "chars": 1237,
+    "para_from": 462,
+    "para_to": 465
+   },
+   {
+    "file": "isa-050",
+    "chars": 1509,
+    "para_from": 466,
+    "para_to": 474
+   },
+   {
+    "file": "isa-051",
+    "chars": 1363,
+    "para_from": 475,
+    "para_to": 478
+   },
+   {
+    "file": "isa-052",
+    "chars": 1505,
+    "para_from": 479,
+    "para_to": 484
+   },
+   {
+    "file": "isa-053",
+    "chars": 1338,
+    "para_from": 485,
+    "para_to": 494
+   },
+   {
+    "file": "isa-054",
+    "chars": 1526,
+    "para_from": 495,
+    "para_to": 502
+   },
+   {
+    "file": "isa-055",
+    "chars": 1463,
+    "para_from": 503,
+    "para_to": 509
+   },
+   {
+    "file": "isa-056",
+    "chars": 1338,
+    "para_from": 510,
+    "para_to": 514
+   },
+   {
+    "file": "isa-057",
+    "chars": 1542,
+    "para_from": 515,
+    "para_to": 524
+   },
+   {
+    "file": "isa-058",
+    "chars": 1389,
+    "para_from": 525,
+    "para_to": 538
+   },
+   {
+    "file": "isa-059",
+    "chars": 1446,
+    "para_from": 539,
+    "para_to": 547
+   },
+   {
+    "file": "isa-060",
+    "chars": 1543,
+    "para_from": 548,
+    "para_to": 559
+   },
+   {
+    "file": "isa-061",
+    "chars": 1459,
+    "para_from": 560,
+    "para_to": 567
+   },
+   {
+    "file": "isa-062",
+    "chars": 1592,
+    "para_from": 568,
+    "para_to": 581
+   },
+   {
+    "file": "isa-063",
+    "chars": 1615,
+    "para_from": 582,
+    "para_to": 594
+   },
+   {
+    "file": "isa-064",
+    "chars": 1425,
+    "para_from": 595,
+    "para_to": 603
+   },
+   {
+    "file": "isa-065",
+    "chars": 1387,
+    "para_from": 604,
+    "para_to": 613
+   },
+   {
+    "file": "isa-066",
+    "chars": 1601,
+    "para_from": 614,
+    "para_to": 626
+   },
+   {
+    "file": "isa-067",
+    "chars": 1396,
+    "para_from": 627,
+    "para_to": 633
+   },
+   {
+    "file": "isa-068",
+    "chars": 1539,
+    "para_from": 634,
+    "para_to": 644
+   },
+   {
+    "file": "isa-069",
+    "chars": 1499,
+    "para_from": 645,
+    "para_to": 657
+   },
+   {
+    "file": "isa-070",
+    "chars": 1329,
+    "para_from": 658,
+    "para_to": 665
+   },
+   {
+    "file": "isa-071",
+    "chars": 1583,
+    "para_from": 666,
+    "para_to": 678
+   },
+   {
+    "file": "isa-072",
+    "chars": 1450,
+    "para_from": 679,
+    "para_to": 688
+   },
+   {
+    "file": "isa-073",
+    "chars": 1587,
+    "para_from": 689,
+    "para_to": 702
+   },
+   {
+    "file": "isa-074",
+    "chars": 1439,
+    "para_from": 703,
+    "para_to": 707
+   },
+   {
+    "file": "isa-075",
+    "chars": 1546,
+    "para_from": 708,
+    "para_to": 715
+   },
+   {
+    "file": "isa-076",
+    "chars": 1559,
+    "para_from": 716,
+    "para_to": 727
+   },
+   {
+    "file": "isa-077",
+    "chars": 1582,
+    "para_from": 728,
+    "para_to": 740
+   },
+   {
+    "file": "isa-078",
+    "chars": 1360,
+    "para_from": 741,
+    "para_to": 748
+   },
+   {
+    "file": "isa-079",
+    "chars": 1447,
+    "para_from": 749,
+    "para_to": 761
+   },
+   {
+    "file": "isa-080",
+    "chars": 1512,
+    "para_from": 762,
+    "para_to": 771
+   },
+   {
+    "file": "isa-081",
+    "chars": 1632,
+    "para_from": 772,
+    "para_to": 785
+   },
+   {
+    "file": "isa-082",
+    "chars": 1475,
+    "para_from": 786,
+    "para_to": 795
+   },
+   {
+    "file": "isa-083",
+    "chars": 1431,
+    "para_from": 796,
+    "para_to": 805
+   },
+   {
+    "file": "isa-084",
+    "chars": 1401,
+    "para_from": 806,
+    "para_to": 812
+   },
+   {
+    "file": "isa-085",
+    "chars": 1254,
+    "para_from": 813,
+    "para_to": 816
+   },
+   {
+    "file": "isa-086",
+    "chars": 931,
+    "para_from": 817,
+    "para_to": 818
+   }
+  ]
+ }
+]

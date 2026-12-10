@@ -1,5 +1,5 @@
-const SHELL = 'noor-shell-9f8208a382';
-const CORE = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png'];
+const SHELL = 'noor-shell-1a90b5c93d';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(function(c){
@@ -7,6 +7,8 @@ self.addEventListener('install', function(e){
       return c.add(new Request('./quran.json', {cache:'reload'})).catch(function(){});
     }).then(function(){
       return c.add(new Request('./stories.json', {cache:'reload'})).catch(function(){});
+    }).then(function(){
+      return c.add(new Request('./audio/manifest.json', {cache:'reload'})).catch(function(){});
     });
   }));
 });
@@ -19,6 +21,7 @@ self.addEventListener('fetch', function(e){
   var u = new URL(e.request.url);
   if(u.origin !== location.origin) return;
   if(e.request.method !== 'GET') return;
+  if(/\.m4a$/i.test(u.pathname)) return;   // narration audio is kept in IndexedDB, not the cache
   if(e.request.mode === 'navigate'){
     e.respondWith(fetch(e.request, {cache:'reload'}).then(function(r){
       var cp = r.clone();
