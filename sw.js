@@ -1,4 +1,4 @@
-const SHELL = 'noor-shell-3300474d0e';
+const SHELL = 'noor-shell-7e08b1cd2f';
 const CORE = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();

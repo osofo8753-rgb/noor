@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="3300474d0e">
+<meta name="noor-build" content="7e08b1cd2f">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -332,6 +332,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 .hero .at.date{font-size:16.5px;font-weight:600;color:var(--txt);letter-spacing:.2px}
 .hero .at.date b{font-weight:700}
+
+.today{margin:2px 0 12px;padding:0 2px;transform:translateZ(10px)}
+.today .tg{font-size:20px;font-weight:700;color:var(--txt);line-height:1.45}
+.today .th{font-size:17px;font-weight:600;color:var(--gold2);margin-top:3px;line-height:1.5}
 </style>
 </head>
 
@@ -434,6 +438,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
   <div class="views">
     <section class="view on" id="v-times">
+      <div class="today">
+        <div class="tg" id="todayG">—</div>
+        <div class="th" id="todayH">—</div>
+      </div>
       <div class="ram" id="ramadan" style="display:none">
         <div class="rhead2"><span id="ramDay">—</span><b id="ramPhase">—</b></div>
         <div class="rcd" id="ramCd">—</div>
@@ -714,6 +722,7 @@ function fmtFor(tz){
       d:new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}),
       t:new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:true}),
       greg:new Intl.DateTimeFormat('ar-EG',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}),
+      gregFull:new Intl.DateTimeFormat('ar-EG',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}),
       hij:new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{timeZone:tz,day:'numeric',month:'long',year:'numeric'})
     };
   }
@@ -841,11 +850,18 @@ function buildDeck(now, st){
   updateCountdowns(now, st);
 }
 var tick=0;
+function renderToday(now){
+  var f=fmtFor(city().tz), d=new Date(now||Date.now());
+  var g=document.getElementById('todayG'), h=document.getElementById('todayH');
+  if(g) g.textContent=f.gregFull.format(d);
+  if(h) h.textContent=f.hij.format(d)+' هـ';
+}
 function render(){
   var now=Date.now(), c=city(), m=method(), st=info(now);
   cityLabel.textContent=c.name;
   deckCity.textContent=c.name+' · '+m.name;
   heroDate.textContent=fmtFor(c.tz).greg.format(new Date(now))+' · '+fmtFor(c.tz).hij.format(new Date(now))+' هـ';
+  renderToday(now);
   heroSun.textContent='الشروق '+clock(st.today[1]);
   if(st.nxt){
     heroLabel.textContent='باقي على صلاة '+st.nxt.name;
