@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="89c311bc76">
+<meta name="noor-build" content="9f8208a382">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1358,7 +1358,7 @@ function ttsSetMode(m){
   if(tBar) tBar.style.display = on ? 'flex' : 'none';
   var sl = document.getElementById('rSleep'); if(sl) sl.style.display = on ? '' : 'none';
   var ss = document.getElementById('sleepSurah'); if(ss) ss.style.display = on ? 'none' : '';
-  if(on){ ttsBuild(); ttsPlay(); }
+  if(on){ ttsBuild(); tts.i = ttsIndexAtScroll(); ttsPlay(); }
   else { ttsHalt(); }
 }
 
