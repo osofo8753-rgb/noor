@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="11f53cf43f">
+<meta name="noor-build" content="25535dc430">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1585,6 +1585,7 @@ function ttsPause(){
 }
 
 function ttsHalt(){
+  try{ mediaPaused(); }catch(e){}
   try{ auHalt(); }catch(e){}
   tts.playing = false; tts.token++;
   try{ speechSynthesis.cancel(); }catch(e){}
@@ -1649,6 +1650,9 @@ function silentOn(){
   }catch(e){}
 }
 function silentOff(){ if(silentEl){ try{ silentEl.pause(); }catch(e){} } }
+
+/* the lock screen must not keep saying "playing" after we stop */
+function mediaPaused(){ try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; }catch(e){} }
 
 function mediaOn(){
   if(!('mediaSession' in navigator)) return;
@@ -2312,6 +2316,7 @@ function recState(rc){
 var pv={el:null,id:null,folder:'',tok:0,to:null};
 function pvStop(){
   pv.tok++;
+  try{ if(pv.id) mediaPaused(); }catch(e){}
   if(pv.to){ clearTimeout(pv.to); pv.to=null; }
   if(pv.el){ try{ pv.el.pause(); }catch(e){} try{ pv.el.removeAttribute('src'); pv.el.load(); }catch(e){} }
   pv.id=null;
@@ -3575,6 +3580,7 @@ function auStart(){
 }
 function auPause(){
   au.playing = false;
+  try{ mediaPaused(); }catch(e){}
   if(au.el){ try{ au.el.pause(); }catch(e){} }
   auIcon(false);
   ttsState('متوقف');
@@ -3592,6 +3598,7 @@ function auHalt(){
   if(!au.active && !au.el) return;
   au.active = false;
   au.playing = false;
+  try{ mediaPaused(); }catch(e){}
   if(au.el){ try{ au.el.pause(); }catch(e){} try{ au.el.removeAttribute('src'); au.el.load(); }catch(e){} }
   if(au.marked != null && rBody.children[au.marked]) rBody.children[au.marked].classList.remove('now');
   au.marked = null;
@@ -4208,6 +4215,7 @@ function qpResume(){ if(!qp.active){ return; } qp.playing = true; if(qp.el){ var
 function qpStop(){
   qp.active = false;
   qp.playing = false;
+  try{ mediaPaused(); }catch(e){}
   if(qp.el){ try{ qp.el.pause(); }catch(e){} try{ qp.el.removeAttribute('src'); qp.el.load(); }catch(e){} }
   qp.list = [];
   qp.i = 0;
