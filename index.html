@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="ed8ddb7b8b">
+<meta name="noor-build" content="0959f8fcf2">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -134,7 +134,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .srow .n{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-size:14px;color:var(--gold2);background:rgba(216,178,106,.12);border:1px solid rgba(216,178,106,.22)}
 .srow .nm{flex:1;min-width:0}
 .srow .nm b{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.srow .nm span{font-size:13px;color:var(--dim)}
+.srow .nm span{font-size:13px;color:var(--dim);display:block;white-space:nowrap;overflow:visible;text-align:right;line-height:1.5}
 .srow .dl{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--stroke);font-size:17px;color:var(--muted)}
 .srow.ready .dl{background:rgba(87,214,199,.14);border-color:rgba(87,214,199,.3);color:#a9efe7}
 .srow.playing{border-color:rgba(216,178,106,.45);background:rgba(216,178,106,.07)}
@@ -177,7 +177,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .sheet h3{margin:0 0 4px;font-size:18px}
 .sheet p{margin:0 0 14px;font-size:14px;color:var(--dim);line-height:1.7}
 .sheet .line{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.06);font-size:15px}
-.sheet .line span{color:var(--muted);font-size:14px}
+.sheet .line span{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.5}
 .sw{width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s}
 .sw:after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
 .sw.on{background:linear-gradient(90deg,var(--teal),#3fb9a9)}
@@ -860,7 +860,7 @@ function render(){
   var now=Date.now(), c=city(), m=method(), st=info(now);
   cityLabel.textContent=c.name;
   deckCity.textContent=c.name+' · '+m.name;
-  heroDate.textContent='';
+  heroDate.textContent=''; heroDate.style.display='none';
   renderToday(now);
   heroSun.textContent='الشروق '+clock(st.today[1]);
   if(st.nxt){
