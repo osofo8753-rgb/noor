@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="audioorus1">
+<meta name="noor-build" content="sleepend1">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1715,7 +1715,7 @@ function saToggle(n, btn){
   try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} try{ auHalt(); }catch(e){} try{ qpStop(); }catch(e){} try{ pvStop(); }catch(e){}
   if(!SA.el){
     SA.el=new Audio(); SA.el.preload='auto';
-    SA.el.addEventListener('ended', function(){ saStop(); });
+    SA.el.addEventListener('ended', function(){ if(sleep.expired){ sleepStop(); return; } saStop(); });
   }
   SA.n=n; SA.el.src=SALAH_AUDIO[n].f;
   var pr=SA.el.play();
@@ -2195,6 +2195,10 @@ ayAudio.addEventListener('timeupdate',function(){
     if(a!==pb.a){
       pb.a=a; markAyah(pb.n,a);
       if(readerSurah===pb.n) rMeta.textContent='آية '+ar(a)+' من '+ar(SURAHS[pb.n-1].ayahs);
+    }
+    if(sleep.expired){
+      var aend=(pb.a < pb.offs.length) ? pb.offs[pb.a] : (ayAudio.duration||0);
+      if(aend && t>=aend-0.06){ ayStop(); sleepStop(); return; }
     }
     var end=(pb.to && pb.offs[pb.to]) ? pb.offs[pb.to] : 0;
     if(end && t>=end-0.06){
@@ -2873,7 +2877,7 @@ function sleepChip(){
   if(!sleepLeft) return;
   if(!sleep.mode){ sleepLeft.textContent=''; return; }
   if(sleep.mode==='end'){ sleepLeft.textContent='لسه آخر اللي اخترته'; return; }
-  if(sleep.expired){ sleepLeft.textContent='باقي آخر الآية'; return; }
+  if(sleep.expired){ sleepLeft.textContent='هيقف في آخر اللي شغّال'; return; }
   var left=Math.max(0, sleep.endAt-Date.now());
   sleepLeft.textContent=ar(pad2(Math.floor(left/60000)))+':'+ar(pad2(Math.floor(left%60000/1000)));
 }
@@ -2881,6 +2885,7 @@ function anyPlaying(){
   try{ if(pb.playing) return true; }catch(e){}
   try{ if(au && au.playing) return true; }catch(e){}
   try{ if(qp && qp.playing) return true; }catch(e){}
+  try{ if(SA && SA.n) return true; }catch(e){}
   return false;
 }
 function sleepStop(){
@@ -2890,9 +2895,10 @@ function sleepStop(){
   try{ ttsHalt(); }catch(e){}
   try{ auHalt(); }catch(e){}
   try{ qpStop(); }catch(e){}
+  try{ saStop(); }catch(e){}
   if(sleepPanel) ovHide(sleepPanel);
   sleepChip();
-  if(was) toast(wasExpired ? 'خلص وقت التايمر · وقفنا في آخر الآية' : 'وقفنا التشغيل');
+  if(was) toast(wasExpired ? 'خلص وقت التايمر · وقفنا في آخر اللي كان شغّال' : 'وقفنا التشغيل');
 }
 function renderSleepPanel(){
   if(!sleepPanel) return;
