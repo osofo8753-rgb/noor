@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="d9a2bf2ba5">
+<meta name="noor-build" content="cc0043cf9f">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -361,7 +361,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 
 <style>
-.orb .num.zero{font-size:.56em;opacity:.9}
+.orb .num.zero{font-size:clamp(42px,15vw,64px);opacity:.9}
 
 /* ---------- qibla ---------- */
 .qibla{border-radius:24px;padding:14px 15px;display:flex;align-items:center;gap:15px;
@@ -972,6 +972,7 @@ function bump(){
   tState.counts[it.id] = (tState.counts[it.id]||0) + 1; saveT();
   var c = tState.counts[it.id], tg = it.r;
   orbNum.textContent = ar(c);
+  orbNum.classList.toggle('zero', c===0);
   orbNum.classList.remove('pop'); void orbNum.offsetWidth; orbNum.classList.add('pop');
   var rip = document.createElement('div'); rip.className='rip';
   document.getElementById('orb').appendChild(rip);
