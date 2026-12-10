@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="e7f0421b23">
+<meta name="noor-build" content="ed8ddb7b8b">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -77,8 +77,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .sechead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 8px}
 .sechead h3{margin:0;font-size:15.5px;font-weight:600;color:#cfd9e8}
 .sechead span{font-size:13.5px;color:var(--dim)}
-.deck{position:relative;display:flex;flex-direction:column;gap:8px;transform-style:preserve-3d;transform:rotateX(13deg);margin-top:2px}
-.pcard{position:relative;height:68px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+.deck{position:relative;display:flex;flex-direction:column;gap:11px;transform-style:preserve-3d;transform:rotateX(13deg);margin-top:2px}
+.pcard{position:relative;height:auto;min-height:84px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:11px 16px;
   background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
   border:1px solid var(--stroke);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s,opacity .4s;
@@ -860,7 +860,7 @@ function render(){
   var now=Date.now(), c=city(), m=method(), st=info(now);
   cityLabel.textContent=c.name;
   deckCity.textContent=c.name+' · '+m.name;
-  heroDate.textContent=fmtFor(c.tz).greg.format(new Date(now))+' · '+fmtFor(c.tz).hij.format(new Date(now));
+  heroDate.textContent='';
   renderToday(now);
   heroSun.textContent='الشروق '+clock(st.today[1]);
   if(st.nxt){
