@@ -1013,10 +1013,16 @@ async function openSurah(n, atAyah){
   openReader(ar(n)+'. '+SURAHS[n-1].name, txt, n);
   var q = await loadQuran();
   if(!q || !q[n]){ rBody.innerHTML = '<div class="ayahnote">النص محتاج يتنزّل مرة واحدة وهو متصل بالنت.</div>'; return; }
+  var BISM = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
   var ayahs = q[n].map(function(t, i){
-    return '<span class="ay" data-a="'+(i+1)+'">'+t+' <span class="aynum">﴿'+ar(i+1)+'﴾</span></span> ';
+    var txt = String(t);
+    if(i===0 && n!==1 && n!==9){
+      var s2 = txt.replace(/^\ufeff/,'');
+      if(s2.indexOf(BISM)===0) txt = s2.slice(BISM.length).replace(/^\s+/,'');
+    }
+    return '<span class="ay" data-a="'+(i+1)+'">'+txt+' <span class="aynum">﴿'+ar(i+1)+'﴾</span></span> ';
   }).join('');
-  var bism = (n===1 || n===9) ? '' : '<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
+  var bism = (n===1 || n===9) ? '' : '<div class="bism">'+BISM+'</div>';
   rBody.innerHTML = bism + '<div class="qtext">'+ayahs+'</div>';
   rMeta.textContent = ar(SURAHS[n-1].ayahs)+' آية';
   if(atAyah){
