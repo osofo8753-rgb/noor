@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="8db57d67c4">
+<meta name="noor-build" content="20c2c05e30">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1293,9 +1293,9 @@ function ttsSpeakChunk(){
   if(tts.i >= tts.chunks.length){ ttsFinish(); return; }
   var ch = tts.chunks[tts.i];
   var u = new SpeechSynthesisUtterance(ch.t);
-  u.lang = (tts.voice && tts.voice.lang) || 'ar-SA';
-  if(tts.voice) u.voice = tts.voice;
-  u.rate = tts.rate;
+  try{ u.lang = (tts.voice && tts.voice.lang) || 'ar-SA'; }catch(e){}
+  try{ if(tts.voice) u.voice = tts.voice; }catch(e){}
+  try{ u.rate = tts.rate; }catch(e){}
   var tok = tts.token;
   u.onend = function(){
     if(tok !== tts.token || !tts.playing) return;
@@ -1319,7 +1319,7 @@ function ttsPlay(){
   tts.playing = true;
   tts.token++;
   if(tPlayBtn) tPlayBtn.textContent = '❚❚';
-  if(!tts.voice){ ttsState('جهازك مافيهوش صوت عربي متاح'); }
+  if(!tts.voice){ ttsState('مفيش صوت عربي على الجهاز · بيتكلم بالصوت الافتراضي'); }
   else { ttsState('بيقرا · ' + ar(tts.i+1) + ' من ' + ar(tts.chunks.length)); }
   ttsSpeakChunk();
   silentOn(); mediaOn();
