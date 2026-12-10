@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="3e293baebc">
+<meta name="noor-build" content="f1659f3c51">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1857,7 +1857,21 @@ function downloadAllowed(){
 }
 
 /* --- download queue: resumable, 4 in flight, per reciter --- */
-var dl={folder:'',running:false,cancel:false,fails:[],saveAt:0};
+var dl={folder:'',running:false,cancel:false,fails:[],saveAt:0,lastByte:0,switchTo:null,stalled:false,quota:false};
+function dlName(folder){
+  for(var i=0;i<RECITERS.length;i++){ if(RECITERS[i].folder===folder) return RECITERS[i].ar; }
+  return '';
+}
+function dlFetch(url){
+  if(typeof AbortController==='undefined') return fetch(url,{cache:'no-store'});
+  var ac=new AbortController();
+  var to=setTimeout(function(){ try{ ac.abort(); }catch(e){} }, 25000);
+  return fetch(url,{cache:'no-store',signal:ac.signal}).then(function(r){ clearTimeout(to); return r; },function(e){ clearTimeout(to); throw e; });
+}
+setInterval(function(){
+  if(!dl.running) return;
+  if(Date.now()-(dl.lastByte||0)>30000){ dl.stalled=true; dl.cancel=true; }
+},7000);
 function qNote(txt){
   var q=document.getElementById('qstatus'); if(q) q.textContent=txt;
 }
@@ -1866,13 +1880,21 @@ function dlNote(txt){
   var el=document.getElementById('recNote'); if(el) el.textContent=txt;
 }
 function dlStart(rcId){
-  if(dl.running) return;
   var rc=recById(rcId), folder=rc.folder;
-  if(!navigator.onLine){ dlNote('محتاج نت أول مرة عشان التنزيل.'); return; }
-  if(!downloadAllowed()){ dlNote('التنزيل بيستنى واي فاي · لو عايزه على بيانات الموبايل شغّل الخيار من الإعدادات.'); return; }
-  dl.running=true; dl.cancel=false; dl.folder=folder; dl.fails=[];
+  if(!navigator.onLine){ dlNote('محتاج نت أول مرة عشان التنزيل.'); toast('التنزيل محتاج نت'); return; }
+  if(!downloadAllowed()){ dlNote('التنزيل بيستنى واي فاي · لو عايزه على بيانات الموبايل شغّل الخيار من الإعدادات.'); toast('التنزيل مستني واي فاي · شغّله من الإعدادات'); return; }
+  if(dl.running){
+    if(dl.folder===folder){ toast('التنزيل شغال خلاص · استنى شوية'); return; }
+    dl.switchTo=rcId; dl.cancel=true;
+    dlNote('بنوقف تنزيل '+dlName(dl.folder)+' ونبدأ '+rc.ar+'…');
+    toast('بنوقف '+dlName(dl.folder)+' ونبدأ '+rc.ar);
+    return;
+  }
+  dl.running=true; dl.cancel=false; dl.folder=folder; dl.fails=[]; dl.stalled=false; dl.quota=false;
+  dl.lastByte=Date.now(); dl.switchTo=null;
   dl.orderAtStart=null; dl.orderAtStart=recOrder().map(function(r){ return r.id; });
   dlNote('بننزّل '+rc.ar+' · بيقف ويكمّل من مكانه لو النت قطع.'+(netType()?'':' (لو إنت على بيانات الموبايل، التنزيل هياخد منها.)'));
+  toast('بننزّل '+rc.ar);
   renderRecSheet();
   var cur=0, CONC=4, r=null;
   recLoad(folder).then(function(rec){
@@ -1890,18 +1912,19 @@ function dlStart(rcId){
           var url=ayUrlOf(folder,n,a), tries=0;
           function attempt(){
             if(dl.cancel){ done(); return; }
-            fetch(url,{cache:'no-store'}).then(function(res){
+            dlFetch(url).then(function(res){
               if(!res.ok) throw new Error('HTTP '+res.status);
               return res.blob();
             }).then(function(b){
               if(!b || !b.size) throw new Error('empty');
               return blobPut(folder+'|'+i,b).then(function(){
-                r.done[i]=1; r.bytes+=b.size; r.count=(r.count||0)+1;
+                r.done[i]=1; r.bytes+=b.size; r.count=(r.count||0)+1; dl.lastByte=Date.now();
               });
             }).then(function(){
               if(Date.now()-dl.saveAt>2500){ dl.saveAt=Date.now(); recSave(folder); renderRecSheet(); }
               step();
-            },function(){
+            },function(err){
+              if(err && (err.name==='QuotaExceededError' || /quota/i.test(String(err.message||err)))){ dl.quota=true; dl.cancel=true; done(); return; }
               tries++;
               if(tries<3 && !dl.cancel){ setTimeout(attempt, 500*tries); }
               else { dl.fails.push(i); step(); }
@@ -1918,7 +1941,16 @@ function dlStart(rcId){
     return recSave(folder);
   }).then(function(){
     dl.running=false; dl.folder=''; dl.orderAtStart=null;
-    if(dl.cancel){
+    var sw=dl.switchTo; dl.switchTo=null;
+    if(dl.quota){
+      dl.quota=false;
+      dlNote('مساحة الجهاز مش كفاية للتنزيل ده · امسح صوت قارئ تاني الأول.');
+      toast('مساحة الجهاز مش كفاية · امسح قارئ تاني');
+    }else if(dl.stalled){
+      dl.stalled=false;
+      dlNote('التنزيل واقف · النت مش بيوصل · جرّب تاني.');
+      toast('التنزيل واقف · جرّب تاني');
+    }else if(dl.cancel){
       dlNote('وقّفنا التنزيل · هيكمّل من مكانه لما تدوس "كمّل".');
     }else if(dl.fails.length){
       dlNote('نزّلنا اللي قدرنا عليه · '+ar(dl.fails.length)+' آية لسه محتاجة نت، دوس "كمّل" تاني.');
@@ -1927,10 +1959,13 @@ function dlStart(rcId){
       toast('خلص تنزيل '+rc.ar+' · '+fmtSize(r.bytes));
     }
     renderRecSheet(); renderSurahs();
+    if(sw){ setTimeout(function(){ dlStart(sw); }, 60); }
   }).catch(function(){
     dl.running=false; dl.folder=''; dl.orderAtStart=null;
+    var sw2=dl.switchTo; dl.switchTo=null;
     dlNote('التنزيل وقف · جرّب تاني.');
     renderRecSheet();
+    if(sw2){ setTimeout(function(){ dlStart(sw2); }, 60); }
   });
 }
 
