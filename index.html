@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="0e746da4b0">
+<meta name="noor-build" content="audioorus1">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -4435,7 +4435,8 @@ function qPlay(){
    Kept apart from the service-worker shell cache (which a new build replaces), so a
    downloaded chapter or hadith survives updates. Playback asks this store first and
    falls back to the network. */
-var DL_CACHE = 'noor-dl-audio-v1';
+var DL_CACHE = 'noor-dl-audio-v2';
+try{ caches.delete('noor-dl-audio-v1'); }catch(e){}
 var DL_SIZES = null, dlBusy = null, dlPct = 0, dlHave = {}, dlArmed = {}, dlAllBusy = false;
 
 function dlSupported(){
