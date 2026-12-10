@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="460d918ae9">
+<meta name="noor-build" content="3cf93d9fb2">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -3632,7 +3632,11 @@ function auTick(){
       var fseg = segs[k];
       if(fseg){
         var sl = (fx.offs[k+1] != null ? fx.offs[k+1] : fx.dur) - fx.offs[k];
-        var fp = sl > 0 ? Math.min(1, (ft - fx.offs[k]) / sl) : 0;
+        if(sleep.expired){
+        var send = (fx.offs[k+1] != null) ? fx.offs[k+1] : (fx.dur || el.duration || 0);
+        if(send && ft >= send - 0.06){ sleepStop(); return; }
+      }
+      var fp = sl > 0 ? Math.min(1, (ft - fx.offs[k]) / sl) : 0;
         auMarkPara(auParaAt(fseg, fp));
         ttsState('الجزء ' + ar(k+1) + ' من ' + ar(segs.length) + ' · ' +
           ar(Math.floor(ft/60)) + ':' + ar(pad2(Math.floor(ft%60))) +
@@ -3978,7 +3982,7 @@ function hdRender(){
       hdSetCrumb([nw2.title]);
       var h = '', nItems = [], nTot = 0, allDur = true, full = haudFull('nawawi');
       if(full){
-        nItems.push({url:full.url, key:'h|nawawi|full', label:'الأربعين النووية'});
+        nItems.push({url:full.url, key:'h|nawawi|full', label:'الأربعين النووية', offs:full.offs, dur:full.dur});
         nTot = full.dur || 0;
       }else{
         nw2.hadiths.forEach(function(x){
@@ -4312,6 +4316,17 @@ function qpEl(){
       }
     }, 600);
   });
+  /* the sleep timer finishes the item that is playing and stops there: for a joined
+     file (a whole book, or a story chapter) the item ends at the next offset */
+  el.addEventListener('timeupdate', function(){
+    if(!qp.active || !sleep.expired) return;
+    var it = qp.list[qp.i];
+    if(!it || !it.offs || !it.offs.length) return;
+    var t = el.currentTime || 0, nxt = null, k;
+    for(k = 0; k < it.offs.length; k++){ if(it.offs[k] > t + 0.02){ nxt = it.offs[k]; break; } }
+    if(nxt == null) nxt = it.dur || el.duration || 0;
+    if(nxt && t >= nxt - 0.06) sleepStop();
+  });
   el.addEventListener('play', function(){ qp.playing = true; qpSay(); });
   el.addEventListener('pause', function(){ qp.playing = false; qpSay(); });
   qp.el = el;
@@ -4461,7 +4476,7 @@ function qItems(){
     }else{
       var fx=(typeof auFull==='function') ? auFull(it.id) : null;
       if(fx && fx.offs){
-        out.push({url: 'audio_full/' + it.id + '.m4a', label: qStoryTitle(it.id)});
+        out.push({url: 'audio_full/' + it.id + '.m4a', label: qStoryTitle(it.id), offs: fx.offs, dur: fx.dur});
       }else if(!window.NO_SEG){
         var segs=(typeof AUDIO_MAN!=='undefined' && AUDIO_MAN && AUDIO_MAN[it.id]) || [];
         segs.forEach(function(sg){
