@@ -18,7 +18,7 @@ self.addEventListener('fetch', function(e){
   if(u.origin !== location.origin) return;
   if(e.request.method !== 'GET') return;
   if(e.request.mode === 'navigate'){
-    e.respondWith(fetch(e.request).then(function(r){
+    e.respondWith(fetch(e.request, {cache:'reload'}).then(function(r){
       var cp = r.clone();
       caches.open(SHELL).then(function(c){ c.put('./index.html', cp); });
       return r;
