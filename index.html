@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="1a90b5c93d">
+<meta name="noor-build" content="b95c944cdb">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -792,7 +792,7 @@ body.hasq .view{padding-bottom:calc(212px + var(--safe-b))}
   </div>
   <div class="tbar" id="tBar" style="display:none">
     <button class="tplay" id="tPlay" aria-label="تشغيل">▶</button>
-    <div class="twho"><b>صوت الجهاز</b><span id="tState">مش قارئ · بيتكلم بصوت الموبايل</span></div>
+    <div class="twho"><b>قراءة صوتية</b><span id="tState">جاهز</span></div>
     <button class="tchip" id="tSpeed">×١</button>
   </div>
   <div class="rbody" id="rBody"></div>
@@ -1536,6 +1536,9 @@ function ttsSpeakChunk(){
 }
 
 function ttsPlay(){
+  /* the lean build ships recorded narration only: the phone's own voice is
+     never used, so nobody hears a synthetic device voice by accident. */
+  if(window.NO_SEG){ ttsState('القراءة الصوتية للحكاية دي مش جاهزة'); return; }
   if(!window.speechSynthesis){ ttsState('الجهاز ده مش بيدعم القراءة بصوت'); return; }
   if(!tts.chunks.length) ttsBuild();
   if(!tts.chunks.length){ ttsState('مفيش نص يتقري'); return; }
@@ -1626,7 +1629,7 @@ function mediaOn(){
   if(!('mediaSession' in navigator)) return;
   try{
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: rTitle.textContent, artist: 'قصص الأنبياء · صوت الجهاز', album: 'نور'
+      title: rTitle.textContent, artist: 'قصص الأنبياء · قراءة صوتية', album: 'نور'
     });
     navigator.mediaSession.setActionHandler('play', function(){ ttsPlay(); });
     navigator.mediaSession.setActionHandler('pause', function(){ ttsPause(); });
@@ -3233,6 +3236,11 @@ function auEl(){
   });
   el.addEventListener('error', function(){
     if(!au.active) return;
+    if(window.NO_SEG || au.full){
+      ttsState('الصوت مش راضي يشتغل · جرّب تاني');
+      au.playing = false; au.active = false; auIcon(false);
+      return;
+    }
     if(au.misses++ < 6) auPlaySeg(au.i+1);
     else { ttsState('الأجزاء دي لسه ما وصلتش'); au.playing = false; auIcon(false); }
   });
@@ -3307,7 +3315,7 @@ function auPlaySeg(i){
     return;
   }
   au.full = false;
-  if(window.NO_SEG){ ttsState('الأجزاء دي لسه ما وصلتش'); au.playing = false; auIcon(false); return; }
+  if(window.NO_SEG){ ttsState('القراءة الصوتية للحكاية دي مش جاهزة'); au.playing = false; au.active = false; auIcon(false); return; }
   ttsState('الجزء ' + ar(i+1) + ' من ' + ar(segs.length) + ' · بنجهّز…');
   auSegUrl(i).then(function(u){
     if(!au.active) return;
@@ -3424,10 +3432,13 @@ function auStart(){
   au.misses = 0;
   au.marked = null;
   ttsState('بنجهّز الصوت…');
-  manLoad().then(function(){
+  manLoad().then(function(){ return fullIdxLoad(); }).then(function(){
     if(!au.active) return;
-    if(!auHas(curStory)){
+    if(!auHas(curStory) || (window.NO_SEG && !auFull(curStory))){
       au.active = false;
+      au.playing = false;
+      auIcon(false);
+      if(window.NO_SEG){ ttsState('القراءة الصوتية للحكاية دي مش جاهزة'); return; }
       ttsBuild(); tts.i = ttsIndexAtScroll(); ttsPlay();
       return;
     }
@@ -3464,7 +3475,7 @@ function auHalt(){
   au.marked = null;
   auIcon(false);
   var w = document.querySelector('#tBar .twho b');
-  if(w) w.textContent = 'صوت الجهاز';
+  if(w) w.textContent = 'قراءة صوتية';
   silentOff();
 }
 function auFinish(){
@@ -4127,5 +4138,5 @@ function qPlay(){
 })();
 
 </script>
-</body>
+<script>window.NO_SEG=1;</script></body>
 </html>
