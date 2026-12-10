@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="c8a0c7890d">
+<meta name="noor-build" content="a0ff5da463">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1418,6 +1418,7 @@ if(recListEl) recListEl.addEventListener('click',function(e){
     var r=recById(pick.dataset.pick);
     settings.reciter=r.id; saveSettings();
     ayStop();
+    if(pState) pState.textContent='متوقّف · '+r.ar;
     renderRecSheet(); renderSurahs();
     toast('القارئ: '+r.ar);
   }
