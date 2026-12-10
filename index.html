@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="f1659f3c51">
+<meta name="noor-build" content="0e746da4b0">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -345,6 +345,9 @@ body.hasq .view{padding-bottom:calc(212px + var(--safe-b))}
 .reclist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-top:8px;padding-left:2px}
 .rrow2{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;background:var(--panel);border:1px solid var(--stroke)}
 .rgroup{display:flex;align-items:center;gap:9px;margin:6px 2px 0;font-size:13px;font-weight:600;color:var(--gold2);opacity:.9}
+.sap{display:flex;align-items:center;gap:10px;margin-top:14px}
+.sap .rbtn.sa{background:rgba(216,178,106,.1);border-color:rgba(216,178,106,.35);color:var(--gold2);font-size:15px;padding:10px 16px}
+.sap span{font-size:13.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .rgroup:after{content:'';flex:1;height:1px;background:var(--stroke)}
 .rrow2.cur{border-color:rgba(216,178,106,.45);background:rgba(216,178,106,.07)}
 .rrow2 .ri{flex:1;min-width:0}
@@ -1099,6 +1102,7 @@ function showView(name, skipHist){
   /* the story narration and the phone's voice have no controls outside the
      story reader, so they stop when he leaves that section */
   if(name !== 'stories'){ try{ auHalt(); }catch(e){} try{ ttsHalt(); }catch(e){} }
+  try{ saStop(); }catch(e){}
   if(skipHist) return;
   if((location.hash||'').replace('#','')===name) return;
   try{ history.pushState({v:name},'', '#'+name); }catch(e){ location.hash=name; }
@@ -1411,7 +1415,7 @@ function openReader(title, html, surahN){
   reader.classList.add('on');
   rBody.scrollTop = 0;
 }
-function closeReaderUI(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} try{ auHalt(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } }
+function closeReaderUI(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} try{ auHalt(); }catch(e){} try{ saStop(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } }
 document.getElementById('rClose').addEventListener('click', function(){
   if(history.state && history.state.r){ try{ history.back(); return; }catch(e){} }
   closeReaderUI();
@@ -1682,6 +1686,42 @@ if(rBody) rBody.addEventListener('scroll', function(){
     savePosT = null;
   }, 400);
 }, {passive:true});
+/* --- تشهد وأذكار بعد الصلاة: تسجيلات ياسر الدوسري نفسه --- */
+var SALAH_AUDIO = {
+  1:{f:'salah_audio/salah-001.m4a', dur:30.0},
+  2:{f:'salah_audio/salah-002.m4a', dur:33.6},
+  4:{f:'salah_audio/salah-004.m4a', dur:2.6},
+  5:{f:'salah_audio/salah-005.m4a', dur:2.2},
+  6:{f:'salah_audio/salah-006.m4a', dur:3.0},
+  7:{f:'salah_audio/salah-007.m4a', dur:12.1},
+  8:{f:'salah_audio/salah-008.m4a', dur:5.2},
+  9:{f:'salah_audio/salah-009.m4a', dur:19.7},
+  10:{f:'salah_audio/salah-010.m4a', dur:38.0},
+  11:{f:'salah_audio/salah-011.m4a', dur:30.0},
+  13:{f:'salah_audio/salah-013.mp3', dur:83.9},
+  14:{f:'salah_audio/salah-014.mp3', dur:54.6}
+};
+function saFmt(d){ d=Math.round(d||0); return ar(Math.floor(d/60))+':'+ar(('0'+(d%60)).slice(-2)); }
+var SA={el:null,n:0};
+function saStop(){
+  if(SA.el){ try{ SA.el.pause(); }catch(e){} }
+  var b=document.querySelector('[data-sa="'+SA.n+'"]');
+  if(b) b.textContent='▶ اسمع';
+  SA.n=0;
+}
+function saToggle(n, btn){
+  if(SA.n===n){ saStop(); return; }
+  saStop();
+  try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} try{ auHalt(); }catch(e){} try{ qpStop(); }catch(e){} try{ pvStop(); }catch(e){}
+  if(!SA.el){
+    SA.el=new Audio(); SA.el.preload='auto';
+    SA.el.addEventListener('ended', function(){ saStop(); });
+  }
+  SA.n=n; SA.el.src=SALAH_AUDIO[n].f;
+  var pr=SA.el.play();
+  if(pr&&pr.catch) pr.catch(function(){ toast('الصوت مش راضي يشتغل · جرّب تاني'); saStop(); });
+  if(btn) btn.textContent='■ وقّف';
+}
 function renderSalahSection(){
   var box = document.getElementById('salahList');
   var list = ADHKAR.filter(function(a){ return a.g==='tashahhud' || a.g==='salah'; });
@@ -1690,14 +1730,21 @@ function renderSalahSection(){
     var label;
     if(it.g==='tashahhud'){ label = (i===0) ? 'التشهد' : 'الصلاة على النبي ﷺ'; }
     else { k++; label = 'بعد الصلاة · ' + ar(k); }
-    return '<div class="rrow" data-id="'+it.id+'"><div class="rt">'+label+'</div><div class="rs">'+
+    return '<div class="rrow" data-id="'+it.id+'" data-n="'+(i+1)+'"><div class="rt">'+label+'</div><div class="rs">'+
       it.t.replace(/[()﴿﴾]/g,' ').replace(/\s+/g,' ').slice(0,70)+'…</div>'+
       '<div class="rn">'+ar(it.r)+' مرة</div></div>';
   }).join('');
   Array.prototype.forEach.call(box.querySelectorAll('.rrow'), function(el){
     el.addEventListener('click', function(){
       var it = itemById(el.dataset.id);
-      openReader(el.querySelector('.rt').textContent, '<div class="ayah">'+it.t.replace(/\n/g,'<br>')+'</div><div class="ayahnote">تُقال '+ar(it.r)+' مرة</div>', 0);
+      var n = Number(el.dataset.n || 0);
+      var extra = '';
+      if(n && SALAH_AUDIO[n]){
+        extra = '<div class="sap"><button class="rbtn sa" data-sa="'+n+'">▶ اسمع</button><span>'+saFmt(SALAH_AUDIO[n].dur)+'</span></div>';
+      }
+      openReader(el.querySelector('.rt').textContent, '<div class="ayah">'+it.t.replace(/\n/g,'<br>')+'</div><div class="ayahnote">تُقال '+ar(it.r)+' مرة</div>'+extra, 0);
+      var _b = rBody.querySelector('[data-sa]');
+      if(_b) _b.addEventListener('click', function(){ saToggle(Number(_b.dataset.sa), _b); });
     });
   });
 }
