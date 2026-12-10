@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="2a7e321fcf">
+<meta name="noor-build" content="72332b4e39">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2403,10 +2403,10 @@ function checkAlerts(now){
     var rem=ms-30*60000;
     if(rem<=now && now-rem<120000){
       var kp=st.iso+'|pre|'+p.n;
-      if(kp!==lastPre){ lastPre=kp; store.set('lastPre',kp); preAlert(p, ms); }
+      if(kp!==lastPre){ lastPre=kp; store.set('lastPre',kp); preAlert({name:p.n}, ms); }
     }
     if(ms<=now && now-ms<120000){
-      var key=st.iso+'|'+p.name;
+      var key=st.iso+'|'+p.n;
       if(key!==lastAlert){ lastAlert=key; store.set('lastAlert',key); fireAlert({name:p.n, ms:ms}); }
     }
   });
