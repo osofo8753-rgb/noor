@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="ce4509dec5">
+<meta name="noor-build" content="41ec2d6104">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -3328,6 +3328,8 @@ function auPlaySeg(i){
         el.addEventListener('loadedmetadata', go, {once:true});
       });
     }
+    /* keep what he listens to, so it plays again with no internet */
+    if(typeof dlAutoUrl === 'function') dlAutoUrl('audio_full/' + au.id + '.m4a');
     return;
   }
   au.full = false;
@@ -4026,6 +4028,7 @@ function qpPlay(i){
       el.src = src;
       var pr = el.play();
       if(pr && pr.catch) pr.catch(function(){ qp.playing = false; qpSay(); });
+      if(typeof dlAutoUrl === 'function') dlAutoUrl(u);
       if('mediaSession' in navigator){
         try{
           navigator.mediaSession.metadata = new MediaMetadata({
@@ -4219,8 +4222,8 @@ function dlTotal(){
     });
   }).then(function(a){ return a.reduce(function(x,y){ return x+y; }, 0); }).catch(function(){ return 0; });
 }
-function dlFetchBlob(p, onProg){
-  return fetch(dlUrl(p), {cache:'no-store'}).then(function(r){
+function dlFetchBlob(p, onProg, useHttpCache){
+  return fetch(dlUrl(p), {cache: useHttpCache ? 'default' : 'no-store'}).then(function(r){
     if(!r.ok) throw new Error('http ' + r.status);
     var total = +(r.headers.get('content-length') || 0);
     if(!r.body || !r.body.getReader){ return r.blob().then(function(b){ if(onProg) onProg(1); return b; }); }
@@ -4257,6 +4260,27 @@ function dlOne(kind, key, path){
     dlBusy = null; dlPct = 0;
     return dlRemove(path).then(function(){ dlPaint(); throw e; });
   });
+}
+/* anything that plays gets kept for next time, without waiting for a tap */
+var dlAutoBusy = {};
+function dlAuto(kind, key, path){
+  var u = dlUrl(path);
+  if(dlHave[u] || dlAutoBusy[u]) return;
+  dlAutoBusy[u] = 1;
+  dlFetchBlob(path, null, true).then(function(blob){
+    if(!blob || !blob.size) throw new Error('empty');
+    return dlOpen().then(function(c){
+      return c.put(u, new Response(blob, {headers:{'content-type':'audio/mp4','x-dl-size':String(blob.size)}}));
+    });
+  }).then(function(){ delete dlAutoBusy[u]; dlHave[u] = 1; dlPaint(); })
+    .catch(function(){ delete dlAutoBusy[u]; });
+}
+function dlAutoUrl(u){
+  if(!dlSupported() || !u) return;
+  var m = String(u).match(/audio_full\/([^\/]+)\.m4a/);
+  if(m){ dlAuto('chapter', m[1], 'audio_full/' + m[1] + '.m4a'); return; }
+  m = String(u).match(/hadith_audio\/(nawawi-\d+)\.m4a/);
+  if(m){ dlAuto('hadith', String(parseInt(m[1].split('-')[1], 10)), 'hadith_audio/' + m[1] + '.m4a'); return; }
 }
 /* playable source: downloaded copy first, network second */
 function dlPlayUrl(path){
