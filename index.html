@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="cc0043cf9f">
+<meta name="noor-build" content="e82d046f2a">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -350,10 +350,30 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .dcard.on{border-color:rgba(216,178,106,.5);background:linear-gradient(160deg,rgba(216,178,106,.11),rgba(255,255,255,.025))}
 .dcard.done{border-color:rgba(87,214,199,.42)}
 .dcard .dtext{display:block;font-family:'Amiri',serif;font-size:19.5px;line-height:2.05;color:#eaf1f9}
-.dcard .dfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07);padding-top:11px}
-.dcard .dgoal{font-size:13.5px;color:var(--muted)}
-.dcard .dcnt{min-width:56px;height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:15px;background:rgba(216,178,106,.13);border:1px solid rgba(216,178,106,.3);font-size:24px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
-.dcard.done .dcnt{color:#a9efe7}
+.dcard .dfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px;margin-top:2px}
+.dcard .tgt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.dcard .tglabel{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.dcard .tghint{color:var(--dim);margin-right:6px}
+.dcard .tsteprow{display:flex;align-items:center;gap:5px}
+.dcard .tval{min-width:36px;text-align:center;font-size:19px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;line-height:1}
+.tstep{width:34px;height:34px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:var(--txt);font-family:inherit;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tstep:active{transform:scale(.93)}
+.orbstep{display:inline-flex;align-items:center;gap:7px}
+.ccircle{position:relative;width:78px;height:78px;flex:0 0 auto;border-radius:50%;border:0;padding:0;display:grid;place-items:center;touch-action:manipulation;
+  background:radial-gradient(circle at 34% 28%,rgba(216,178,106,.17),rgba(87,214,199,.05) 66%,rgba(255,255,255,0) 74%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.ccircle svg{position:absolute;inset:0;width:78px;height:78px;transform:rotate(-90deg)}
+.ccircle circle{fill:none;stroke-width:4.6;stroke-linecap:round}
+.ccircle .ctrack{stroke:rgba(255,255,255,.11)}
+.ccircle .cfill{stroke:#e8c682;transition:stroke-dashoffset .24s cubic-bezier(.3,.9,.3,1),stroke .3s}
+.ccircle .cnum{position:relative;font-family:'Cairo',sans-serif;font-size:24px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+.ccircle .cnum.pop{animation:pop .32s cubic-bezier(.2,1.6,.4,1)}
+.dcard.done .ccircle .cfill{stroke:#57d6c7}
+.dcard.done .ccircle .cnum{color:#a9efe7}
+.ccircle:active{transform:scale(.955)}
+.creset{height:34px;min-width:66px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;line-height:1;touch-action:manipulation}
+.creset:active{transform:scale(.95)}
+.creset.arm{color:#f2ddb0;border-color:rgba(216,178,106,.45);background:rgba(216,178,106,.14)}
 .orb .dz{position:absolute;bottom:9%;left:0;right:0;padding:0 13%;transform:translateZ(34px);font-family:'Amiri',serif;font-size:15.5px;line-height:1.6;color:rgba(226,236,250,.62);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcard .dgoal b{color:var(--txt);font-weight:600}
 </style>
@@ -528,9 +548,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       </div></div>
       <div class="tstats">
         <button class="tbtn" id="resetBtn">تصفير</button>
-        <button class="tbtn gold" id="targetBtn">الهدف ٣٣</button>
+        <span class="orbstep"><button class="tstep" id="tDec" aria-label="أنقص الهدف">−</button><button class="tbtn gold" id="targetBtn">الهدف ٣٣</button><button class="tstep" id="tInc" aria-label="زوّد الهدف">+</button></span>
       </div>
-      <div class="tinfo" id="tinfo">اضغط في النص، كل ضغطة تتحسب واحدة والعدد بيفضل محفوظ.</div>
+      <div class="tinfo" id="tinfo">كل ذكر تحته دايرته: اضغطها تعدّ، وحدد الهدف اللي تحبه.</div>
       <div class="adhkar" id="dhikrList"></div>
       <div class="foot">لكل ذكر عدّاده وهدفه، والعدد بيتحفظ على الجهاز لوحده.</div>
     </section>
@@ -915,7 +935,12 @@ var GROUPS = [
 ];
 var tState = store.get('tasbih', {});
 if(!tState.counts) tState.counts = {};
-if(!tState.active) tState.active = (ADHKAR[0] || {}).id;
+if(!tState.targets) tState.targets = {};
+if(!tState.active){
+  var _f=null;
+  for(var _i=0;_i<ADHKAR.length;_i++){ if(ADHKAR[_i].g==='salah' && ADHKAR[_i].r>=3){ _f=ADHKAR[_i]; break; } }
+  tState.active = (_f || ADHKAR[0] || {}).id;
+}
 if(!tState.group) tState.group = 'salah';
 function saveT(){ store.set('tasbih', tState); }
 function itemById(id){ for(var i=0;i<ADHKAR.length;i++){ if(ADHKAR[i].id===id) return ADHKAR[i]; } return ADHKAR[0]; }
@@ -931,35 +956,64 @@ var dhikrList = document.getElementById('dhikrList'),
     orbDhikr = document.getElementById('orbDhikr'),
     targetBtn = document.getElementById('targetBtn'),
     tinfo = document.getElementById('tinfo');
-var ARC = 2*Math.PI*94;
+var ARC = 2*Math.PI*94, CRING = 2*Math.PI*44;
+var TGDEF = 33, TGMIN = 1, TGMAX = 9999;
+
+function getTg(it){ var v = tState.targets[it.id]; return (typeof v === 'number' && v >= TGMIN) ? v : TGDEF; }
+function ringOff(c, tg){ var p = (tg > 0) ? Math.min(1, c/tg) : 0; return (CRING*(1-p)).toFixed(1); }
+function hintOf(it, tg){ return (it.r && it.r !== tg) ? '<span class="tghint">السنة '+ar(it.r)+'</span>' : ''; }
 
 function renderGroupBar(){}
+
+function cardHTML(it){
+  var c = tState.counts[it.id] || 0, tg = getTg(it), full = c >= tg;
+  return '<div class="dcard'+(it.id===tState.active?' on':'')+(full?' done':'')+'" data-id="'+it.id+'">'+
+    '<div class="dtext">'+it.t.replace(/\n/g,'<br>')+'</div>'+
+    '<div class="dfoot">'+
+      '<div class="tgt"><span class="tglabel">الهدف'+hintOf(it,tg)+'</span>'+
+        '<div class="tsteprow"><button class="tstep" data-act="dec" data-id="'+it.id+'" aria-label="أنقص الهدف">−</button>'+
+        '<b class="tval">'+ar(tg)+'</b>'+
+        '<button class="tstep" data-act="inc" data-id="'+it.id+'" aria-label="زوّد الهدف">+</button></div></div>'+
+      '<button class="ccircle" data-act="count" data-id="'+it.id+'" aria-label="عدّ">'+
+        '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+          '<circle class="ctrack" cx="50" cy="50" r="44"/>'+
+          '<circle class="cfill" cx="50" cy="50" r="44" stroke-dasharray="'+CRING.toFixed(1)+'" stroke-dashoffset="'+ringOff(c,tg)+'"/>'+
+        '</svg><span class="cnum">'+ar(c)+'</span></button>'+
+      '<button class="creset'+(resetArmCard[it.id]?' arm':'')+'" data-act="reset" data-id="'+it.id+'">'+(resetArmCard[it.id]?'متأكد؟':'تصفير')+'</button>'+
+    '</div></div>';
+}
+
 function renderList(){
   var html='';
   GROUPS.forEach(function(g){
     var items = ADHKAR.filter(function(a){ return a.g===g.k; });
     if(!items.length) return;
     html += '<div class="dsect"><div class="dshead"><h4>'+g.t+'</h4><span>'+ar(items.length)+' ذكر</span></div>';
-    items.forEach(function(it){
-      var c = tState.counts[it.id] || 0;
-      html += '<button class="dcard'+(it.id===tState.active?' on':'')+(c>=it.r?' done':'')+'" data-id="'+it.id+'">'+
-        '<span class="dtext">'+it.t.replace(/\n/g,'<br>')+'</span>'+
-        '<span class="dfoot"><span class="dgoal">الهدف <b>'+ar(it.r)+'</b></span><span class="dcnt">'+ar(c)+'</span></span>'+
-      '</button>';
-    });
+    items.forEach(function(it){ html += cardHTML(it); });
     html += '</div>';
   });
   dhikrList.innerHTML = html;
+}
+
+function markActive(){
   Array.prototype.forEach.call(dhikrList.querySelectorAll('.dcard'), function(el){
-    el.addEventListener('click', function(){
-      tState.active = el.dataset.id; saveT(); renderTasbih();
-      var v = document.getElementById('v-tasbih'); if(v) v.scrollTop = 0;
-    });
+    el.classList.toggle('on', el.getAttribute('data-id') === tState.active);
   });
 }
-function renderTasbih(){
-  renderList();
-  var it = curItem(), c = tState.counts[it.id] || 0, tg = it.r;
+
+function paintCard(id, pop){
+  var card = dhikrList.querySelector('.dcard[data-id="'+id+'"]'); if(!card) return;
+  var it = itemById(id), c = tState.counts[id] || 0, tg = getTg(it);
+  card.classList.toggle('done', c >= tg);
+  var num = card.querySelector('.cnum');
+  if(num){ num.textContent = ar(c); if(pop){ num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); } }
+  var f = card.querySelector('.cfill'); if(f) f.setAttribute('stroke-dashoffset', ringOff(c,tg));
+  var lab = card.querySelector('.tglabel'); if(lab) lab.innerHTML = 'الهدف'+hintOf(it,tg);
+  var tv = card.querySelector('.tval'); if(tv) tv.textContent = ar(tg);
+}
+
+function paintOrb(){
+  var it = curItem(), c = tState.counts[it.id] || 0, tg = getTg(it);
   orbDhikr.textContent = shortOf(it);
   orbNum.textContent = ar(c);
   orbNum.classList.toggle('zero', c===0);
@@ -967,35 +1021,93 @@ function renderTasbih(){
   targetBtn.textContent = 'الهدف ' + ar(tg);
   tinfo.textContent = c>=tg ? ('خلصت '+ar(tg)+' ✓') : ('باقي '+ar(tg-c)+' من '+ar(tg));
 }
-function bump(){
-  var it = curItem();
-  tState.counts[it.id] = (tState.counts[it.id]||0) + 1; saveT();
-  var c = tState.counts[it.id], tg = it.r;
-  orbNum.textContent = ar(c);
-  orbNum.classList.toggle('zero', c===0);
-  orbNum.classList.remove('pop'); void orbNum.offsetWidth; orbNum.classList.add('pop');
-  var rip = document.createElement('div'); rip.className='rip';
-  document.getElementById('orb').appendChild(rip);
-  setTimeout(function(){ rip.remove(); }, 720);
-  orbArc.style.strokeDashoffset = (ARC*(1-(tg?Math.min(1,c/tg):0))).toFixed(1);
-  if(navigator.vibrate) navigator.vibrate(c===tg ? [18,50,18] : 12);
-  tinfo.textContent = c>=tg ? ('خلصت '+ar(tg)+' ✓') : ('باقي '+ar(tg-c)+' من '+ar(tg));
-  var card = dhikrList.querySelector('.dcard[data-id="'+it.id+'"]');
-  if(card){
-    var cc = card.querySelector('.dcnt');
-    if(cc) cc.textContent = ar(c);
-    card.classList.toggle('done', c>=tg);
+
+function renderTasbih(){ renderList(); paintOrb(); }
+
+function countDhikr(id, fromOrb){
+  var it = itemById(id);
+  tState.counts[id] = (tState.counts[id] || 0) + 1;
+  if(tState.active !== id){ tState.active = id; markActive(); }
+  saveT();
+  var c = tState.counts[id], tg = getTg(it);
+  paintCard(id, true);
+  paintOrb();
+  if(fromOrb){
+    var rip = document.createElement('div'); rip.className='rip';
+    document.getElementById('orb').appendChild(rip);
+    setTimeout(function(){ rip.remove(); }, 720);
   }
+  if(navigator.vibrate) navigator.vibrate(c===tg ? [18,50,18] : 12);
 }
-document.getElementById('orb').addEventListener('click', bump);
+
+function stepTg(id, d){
+  var it = itemById(id);
+  var v = Math.max(TGMIN, Math.min(TGMAX, getTg(it) + d));
+  tState.targets[id] = v; saveT();
+  paintCard(id); paintOrb();
+}
+
+function selectDhikr(id){
+  if(tState.active === id) return;
+  tState.active = id; saveT(); markActive(); paintOrb();
+  var v = document.getElementById('v-tasbih'); if(v) v.scrollTop = 0;
+}
+
+var resetArmCard = {};
+function resetCard(id, btn){
+  var now = Date.now();
+  if(resetArmCard[id] && (now - resetArmCard[id]) < 2500){
+    resetArmCard[id] = 0; btn.classList.remove('arm'); btn.textContent = 'تصفير';
+    tState.counts[id] = 0; saveT(); paintCard(id); paintOrb();
+    return;
+  }
+  resetArmCard[id] = now; btn.classList.add('arm'); btn.textContent = 'متأكد؟';
+  setTimeout(function(){
+    if(resetArmCard[id]){
+      resetArmCard[id] = 0;
+      var b = dhikrList.querySelector('.creset[data-id="'+id+'"]');
+      if(b){ b.classList.remove('arm'); b.textContent = 'تصفير'; }
+    }
+  }, 2500);
+}
+
+document.getElementById('orb').addEventListener('click', function(){ countDhikr(tState.active, true); });
+
+dhikrList.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-act]') : null;
+  if(b){
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
+    if(act==='count') countDhikr(id, false);
+    else if(act==='inc') stepTg(id, 1);
+    else if(act==='dec') stepTg(id, -1);
+    else if(act==='reset') resetCard(id, b);
+    return;
+  }
+  var card = e.target.closest ? e.target.closest('.dcard') : null;
+  if(card) selectDhikr(card.getAttribute('data-id'));
+});
+
+var holdT = null, holdI = null;
+function holdStop(){ if(holdT){ clearTimeout(holdT); holdT=null; } if(holdI){ clearInterval(holdI); holdI=null; } }
+dhikrList.addEventListener('pointerdown', function(e){
+  var b = e.target.closest ? e.target.closest('[data-act="inc"],[data-act="dec"]') : null;
+  if(!b) return;
+  var id = b.getAttribute('data-id'), d = (b.getAttribute('data-act')==='inc') ? 1 : -1;
+  holdStop();
+  holdT = setTimeout(function(){ holdI = setInterval(function(){ stepTg(id, d); }, 80); }, 450);
+});
+document.addEventListener('pointerup', holdStop);
+document.addEventListener('pointercancel', holdStop);
+
 var resetArm = 0;
 document.getElementById('resetBtn').addEventListener('click', function(e){
   var btn = e.currentTarget;
   if(Date.now()-resetArm > 2500){ resetArm = Date.now(); btn.textContent = 'متأكد؟'; return; }
   resetArm = 0; btn.textContent = 'تصفير';
-  tState.counts[curItem().id] = 0; saveT(); renderTasbih();
+  var id = curItem().id; tState.counts[id] = 0; saveT(); paintCard(id); paintOrb();
 });
-targetBtn.addEventListener('click', function(){ document.getElementById('orb').click(); });
+document.getElementById('tInc').addEventListener('click', function(){ stepTg(tState.active, 1); });
+document.getElementById('tDec').addEventListener('click', function(){ stepTg(tState.active, -1); });
 
 /* ---------- reader overlay ---------- */
 var reader = document.getElementById('reader'), rTitle = document.getElementById('rTitle'),
