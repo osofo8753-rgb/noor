@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
+<meta name="noor-build" content="2839676073">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1651,7 +1652,18 @@ if(hv && views[hv]) showView(hv);
 window.addEventListener('hashchange',function(){ var h=(location.hash||'').replace('#',''); if(views[h]) showView(h); });
 refreshCache();
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator){
+  var hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    try{ reg.update(); }catch(e){}
+    var done=false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(done || !hadSW) return;
+      done=true;
+      location.reload();
+    });
+  }).catch(function(){});
+}
 })();
 
 </script>

@@ -1,9 +1,11 @@
-const SHELL = 'noor-shell-v4';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png', './quran.json'];
+const SHELL = 'noor-shell-2839676073';
+const CORE = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(function(c){
-    return Promise.all(ASSETS.map(function(a){ return c.add(new Request(a, {cache:'reload'})).catch(function(){}); }));
+    return c.addAll(CORE).then(function(){
+      return c.add(new Request('./quran.json', {cache:'reload'})).catch(function(){});
+    });
   }));
 });
 self.addEventListener('activate', function(e){
