@@ -1,4 +1,4 @@
-const SHELL = 'noor-shell-665db53820';
+const SHELL = 'noor-shell-1c21580a1b';
 const CORE = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
@@ -10,7 +10,7 @@ self.addEventListener('install', function(e){
 });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.map(function(k){ return (k===SHELL || k==='noor-quran-v1') ? null : caches.delete(k); }));
+    return Promise.all(keys.map(function(k){ return (k===SHELL) ? null : caches.delete(k); }));
   }).then(function(){ return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function(e){
