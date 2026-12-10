@@ -1,10 +1,12 @@
-const SHELL = 'noor-shell-5e12c4f226';
+const SHELL = 'noor-shell-614d9403bd';
 const CORE = ['./', './index.html', './manifest.webmanifest', './adhan.mp3', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(function(c){
     return c.addAll(CORE).then(function(){
       return c.add(new Request('./quran.json', {cache:'reload'})).catch(function(){});
+    }).then(function(){
+      return c.add(new Request('./stories.json', {cache:'reload'})).catch(function(){});
     });
   }));
 });

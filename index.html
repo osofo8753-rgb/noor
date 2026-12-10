@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="5e12c4f226">
+<meta name="noor-build" content="614d9403bd">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -376,6 +376,25 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .creset.arm{color:#f2ddb0;border-color:rgba(216,178,106,.45);background:rgba(216,178,106,.14)}
 .orb .dz{position:absolute;bottom:9%;left:0;right:0;padding:0 13%;transform:translateZ(34px);font-family:'Amiri',serif;font-size:15.5px;line-height:1.6;color:rgba(226,236,250,.62);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcard .dgoal b{color:var(--txt);font-weight:600}
+
+/* ---------- prophets' stories ---------- */
+.srcnote{margin:2px 0 14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--stroke);font-size:13.5px;line-height:1.9;color:var(--muted)}
+.stories{display:flex;flex-direction:column;gap:9px;transform:translateZ(8px)}
+.sload{padding:20px;text-align:center;color:var(--dim);font-size:14px;line-height:1.8}
+.story{display:flex;align-items:center;gap:12px;width:100%;text-align:right;font-family:inherit;color:var(--txt);cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.018));
+  border:1px solid var(--stroke);border-radius:18px;padding:13px 14px;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .16s}
+.story:active{transform:scale(.995)}
+.story .st-n{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(216,178,106,.13);border:1px solid rgba(216,178,106,.28);color:var(--gold2);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.story .st-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.story .st-t{font-size:16px;font-weight:700;line-height:1.45}
+.story .st-s{font-size:12.5px;color:var(--dim);line-height:1.5}
+.story .st-p{flex:0 0 auto;font-size:12px;color:var(--gold2);border:1px solid rgba(216,178,106,.3);border-radius:9px;padding:3px 7px;white-space:nowrap}
+.st-h{font-family:'Cairo',sans-serif;font-size:16.5px;font-weight:700;color:var(--gold2);margin:22px 0 6px;line-height:1.65}
+.st-h:first-child{margin-top:4px}
+.st-txt{font-family:'Amiri',serif;font-size:19px;line-height:2.1;color:#eaf1f9;margin:0 0 12px}
+.st-sep{text-align:center;color:var(--dim);font-size:13px;margin:6px 0 14px;letter-spacing:3px}
 </style>
 </head>
 
@@ -571,6 +590,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="qstatus" id="qstatus">بتنزّل لوحدها على واي فاي، وبعد كده تشتغل من غير نت.</div>
       <div class="surahs" id="surahs"></div>
     </section>
+
+    <section class="view" id="v-stories">
+      <div class="qhead"><div><h2>قصص الأنبياء</h2><p>للحافظ ابن كثير · النص كما هو</p></div></div>
+      <div class="srcnote">النص من كتاب «قصص الأنبياء» للحافظ عماد الدين ابن كثير، وهو قسم قصص الأنبياء من كتابه «البداية والنهاية»، بتحقيق مصطفى عبد الواحد، الطبعة الأولى ١٣٨٨هـ. منقول كما هو من غير تلخيص ولا تصرف، وفيه أسانيد الروايات كما ذكرها المؤلف.</div>
+      <div class="stories" id="storyList"><div class="sload">بيتحمّل…</div></div>
+      <div class="foot">القصص محفوظة على الجهاز وتشتغل من غير نت. مكان وقوفك في كل قصة بيتحفظ لوحده.</div>
+    </section>
   </div>
 
   <div class="player" id="player">
@@ -588,6 +614,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <button class="tab on" data-v="times"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 21V12.5C3 7.8 7 4 12 4s9 3.8 9 8.5V21"/><path d="M3 21h18"/><path d="M9 21v-5.5a3 3 0 0 1 6 0V21"/></svg>المواقيت</button>
     <button class="tab" data-v="tasbih"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>السبحة</button>
     <button class="tab" data-v="quran"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>القرآن</button>
+    <button class="tab" data-v="stories"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11v15H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H13v15h4.5A2.5 2.5 0 0 1 20 21.5z"/></svg>الأنبياء</button>
   </div>
 </div></div>
 
@@ -816,13 +843,13 @@ window.addEventListener('pointermove',function(e){
 },{passive:true});
 
 /* ---------- tabs ---------- */
-var views={times:document.getElementById('v-times'),tasbih:document.getElementById('v-tasbih'),quran:document.getElementById('v-quran')};
+var views={times:document.getElementById('v-times'),tasbih:document.getElementById('v-tasbih'),quran:document.getElementById('v-quran'),stories:document.getElementById('v-stories')};
 var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
 function showView(name){
   Object.keys(views).forEach(function(k){ views[k].classList.toggle('on',k===name); });
   tabs.forEach(function(t){ t.classList.toggle('on',t.dataset.v===name); });
 }
-tabs.forEach(function(t){ t.addEventListener('click',function(){ showView(t.dataset.v); }); });
+tabs.forEach(function(t){ t.addEventListener('click',function(){ showView(t.dataset.v); if(t.dataset.v==='stories') loadStories(); }); });
 
 /* ---------- times ---------- */
 var heroLabel=document.getElementById('heroLabel'), heroName=document.getElementById('heroName'),
@@ -1115,6 +1142,8 @@ var reader = document.getElementById('reader'), rTitle = document.getElementById
 var readerSurah = 0;
 function openReader(title, html, surahN){
   try{ ayStop(); }catch(e){}
+  curStory = null;
+  var _sl = document.getElementById('rSleep'); if(_sl) _sl.style.display = '';
   rTitle.textContent = title;
   rBody.innerHTML = html;
   readerSurah = surahN || 0;
@@ -1124,6 +1153,69 @@ function openReader(title, html, surahN){
   rBody.scrollTop = 0;
 }
 document.getElementById('rClose').addEventListener('click', function(){ try{ ayStop(); }catch(e){} reader.classList.remove('on'); });
+
+/* ---------- prophets' stories ---------- */
+var storyList = document.getElementById('storyList'), STORIES = null, storyLoading = false, curStory = null;
+var storyPos = store.get('storypos', {});
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function storyById(id){
+  if(!STORIES) return null;
+  for(var i=0;i<STORIES.chapters.length;i++){ if(STORIES.chapters[i].id===id) return STORIES.chapters[i]; }
+  return null;
+}
+function loadStories(){
+  if(STORIES){ renderStoryList(); return; }
+  if(storyLoading) return;
+  storyLoading = true;
+  fetch('./stories.json').then(function(r){ return r.json(); }).then(function(j){
+    STORIES = j; storyLoading = false; renderStoryList();
+  }).catch(function(){
+    storyLoading = false;
+    if(storyList) storyList.innerHTML = '<div class="sload">القصص لسه ما نزلتش على الجهاز. افتح التطبيق مرة وهو متصل بالنت وهتنزل لوحدها وبعدها تشتغل من غير نت.</div>';
+  });
+}
+function renderStoryList(){
+  if(!STORIES || !storyList) return;
+  var html = '';
+  STORIES.chapters.forEach(function(c,i){
+    var p = storyPos[c.id];
+    html += '<button class="story" data-id="'+c.id+'">'+
+      '<span class="st-n">'+ar(i+1)+'</span>'+
+      '<span class="st-body"><b class="st-t">'+esc(c.t)+'</b>'+(c.s?'<span class="st-s">'+esc(c.s)+'</span>':'')+'</span>'+
+      (p?'<span class="st-p">متابعة</span>':'')+
+    '</button>';
+  });
+  storyList.innerHTML = html;
+  Array.prototype.forEach.call(storyList.querySelectorAll('.story'), function(el){
+    el.addEventListener('click', function(){ openStory(el.getAttribute('data-id')); });
+  });
+}
+function openStory(id){
+  var c = storyById(id); if(!c) return;
+  var html = '', i;
+  for(i=0;i<c.b.length;i++){
+    var k = c.b[i][0], t = c.b[i][1];
+    if(k==='h') html += '<div class="st-h">'+esc(t)+'</div>';
+    else if(k==='s') html += '<div class="st-sep">* * *</div>';
+    else html += '<p class="st-txt">'+esc(t)+'</p>';
+  }
+  openReader(c.t, html, 0);
+  curStory = id;
+  rMeta.textContent = 'ابن كثير · قصص الأنبياء';
+  var sl = document.getElementById('rSleep'); if(sl) sl.style.display = 'none';
+  rBody.scrollTop = storyPos[id] || 0;
+}
+var savePosT = null;
+if(rBody) rBody.addEventListener('scroll', function(){
+  if(!curStory) return;
+  if(savePosT) clearTimeout(savePosT);
+  var id = curStory;
+  savePosT = setTimeout(function(){
+    storyPos[id] = Math.round(rBody.scrollTop);
+    store.set('storypos', storyPos);
+    savePosT = null;
+  }, 400);
+}, {passive:true});
 function renderSalahSection(){
   var box = document.getElementById('salahList');
   var list = ADHKAR.filter(function(a){ return a.g==='tashahhud' || a.g==='salah'; });
