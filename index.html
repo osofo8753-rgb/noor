@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="4c6422ead6">
+<meta name="noor-build" content="460d918ae9">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2052,7 +2052,7 @@ function updateMedia(n){
     navigator.mediaSession.setActionHandler('nexttrack',function(){ playSurah(Math.min(SURAHS.length,pb.n+1)); });
     navigator.mediaSession.setActionHandler('previoustrack',function(){ playSurah(Math.max(1,pb.n-1)); });
     navigator.mediaSession.setActionHandler('play',function(){ ayAudio.play().catch(function(){}); });
-    navigator.mediaSession.setActionHandler('pause',function(){ ayAudio.pause(); });
+    navigator.mediaSession.setActionHandler('pause',function(){ ayStop(); });
     navigator.mediaSession.setActionHandler('stop',function(){ ayStop(); });
     navigator.mediaSession.setActionHandler('seekbackward',function(d){ try{ ayAudio.currentTime=Math.max(0, ayAudio.currentTime-((d&&d.seekOffset)||10)); }catch(e){} });
     navigator.mediaSession.setActionHandler('seekforward',function(d){ try{ ayAudio.currentTime=ayAudio.currentTime+((d&&d.seekOffset)||10); }catch(e){} });
