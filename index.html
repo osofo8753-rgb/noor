@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="313aee4026">
+<meta name="noor-build" content="16859b0d57">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1092,6 +1092,9 @@ var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
 function showView(name, skipHist){
   Object.keys(views).forEach(function(k){ views[k].classList.toggle('on',k===name); });
   tabs.forEach(function(t){ t.classList.toggle('on',t.dataset.v===name); });
+  /* the story narration and the phone's voice have no controls outside the
+     story reader, so they stop when he leaves that section */
+  if(name !== 'stories'){ try{ auHalt(); }catch(e){} try{ ttsHalt(); }catch(e){} }
   if(skipHist) return;
   if((location.hash||'').replace('#','')===name) return;
   try{ history.pushState({v:name},'', '#'+name); }catch(e){ location.hash=name; }
@@ -1404,7 +1407,7 @@ function openReader(title, html, surahN){
   reader.classList.add('on');
   rBody.scrollTop = 0;
 }
-function closeReaderUI(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } }
+function closeReaderUI(){ try{ ayStop(); }catch(e){} try{ ttsHalt(); }catch(e){} try{ auHalt(); }catch(e){} reader.classList.remove('on'); if(curStory){ curStory=null; renderStoryList(); } }
 document.getElementById('rClose').addEventListener('click', function(){
   if(history.state && history.state.r){ try{ history.back(); return; }catch(e){} }
   closeReaderUI();
@@ -1610,6 +1613,7 @@ function ttsSetMode(m){
 }
 
 if(tPlayBtn) tPlayBtn.addEventListener('click', function(){
+  try{ qpStop(); }catch(e){}   /* a hadith or a queue run must not play under the story */
   if(au.active){ if(au.playing) auPause(); else auResume(); return; }
   if(tts.playing) ttsPause(); else ttsPlay();
 });
@@ -1650,8 +1654,9 @@ function mediaOn(){
     navigator.mediaSession.metadata = new MediaMetadata({
       title: rTitle.textContent, artist: 'قصص الأنبياء · قراءة صوتية', album: 'نور'
     });
-    navigator.mediaSession.setActionHandler('play', function(){ ttsPlay(); });
-    navigator.mediaSession.setActionHandler('pause', function(){ ttsPause(); });
+    /* the lock screen drives the recorded narration, never the phone's own voice */
+    navigator.mediaSession.setActionHandler('play', function(){ auResume(); });
+    navigator.mediaSession.setActionHandler('pause', function(){ auPause(); });
     navigator.mediaSession.playbackState = 'playing';
   }catch(e){}
 }
@@ -3651,6 +3656,9 @@ function haudFull(book){
 function hdQueue(list, label){
   if(qp.active){ qpStop(); hdRefreshPlayBtn(); toast('وقفنا التشغيل'); return; }
   if(!list.length) return;
+  /* one narration at a time: a story chapter must not keep playing under the hadith */
+  try{ if(typeof auHalt === 'function') auHalt(); }catch(e){}
+  try{ if(typeof ttsHalt === 'function') ttsHalt(); }catch(e){}
   qpStart(list, label, function(){ hdRefreshPlayBtn(); });
   toast('بنشغّل ' + label);
 }
@@ -4224,6 +4232,9 @@ function qPlay(){
   var start = function(){
     var list=qItems();
     if(!list.length) return;
+    /* the queue takes over: a story chapter or the phone's voice stops here */
+    try{ if(typeof auHalt === 'function') auHalt(); }catch(e){}
+    try{ if(typeof ttsHalt === 'function') ttsHalt(); }catch(e){}
     var tot=qTotal();
     qpStart(list, 'قائمة الاستماع', function(playing, it, i, n){
       var s=qEl('qBarS'), go=qEl('qBarGo');
