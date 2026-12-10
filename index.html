@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="20c2c05e30">
+<meta name="noor-build" content="89c311bc76">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1278,6 +1278,7 @@ function ttsIndexAtScroll(){
 function ttsMark(){
   var ch = tts.chunks[tts.i];
   if(!ch) return;
+  ttsState(ar(tts.i+1) + ' من ' + ar(tts.chunks.length) + (tts.voice ? '' : ' · مفيش صوت عربي'));
   if(tts.curEl) tts.curEl.classList.remove('now');
   ch.el.classList.add('now'); tts.curEl = ch.el;
   var rt = rBody.getBoundingClientRect(), b = ch.el.getBoundingClientRect();
@@ -1319,8 +1320,7 @@ function ttsPlay(){
   tts.playing = true;
   tts.token++;
   if(tPlayBtn) tPlayBtn.textContent = '❚❚';
-  if(!tts.voice){ ttsState('مفيش صوت عربي على الجهاز · بيتكلم بالصوت الافتراضي'); }
-  else { ttsState('بيقرا · ' + ar(tts.i+1) + ' من ' + ar(tts.chunks.length)); }
+  ttsState('بيبدأ…');
   ttsSpeakChunk();
   silentOn(); mediaOn();
 }
