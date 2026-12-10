@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="16859b0d57">
+<meta name="noor-build" content="11f53cf43f">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -352,6 +352,8 @@ body.hasq .view{padding-bottom:calc(212px + var(--safe-b))}
 .rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold2))}
 .rbtn{background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:var(--txt);font-family:inherit;font-size:14px;padding:7px 12px;border-radius:11px;white-space:nowrap;flex:0 0 auto}
 .rbtn.stop{color:var(--gold2);border-color:rgba(216,178,106,.32)}
+.rbtn.pv{color:var(--teal);border-color:rgba(87,214,199,.28);padding:7px 9px}
+.rbtn.pv.on{background:rgba(87,214,199,.14)}
 .rbtn.del{color:#e2908f;border-color:rgba(226,144,143,.28)}
 .recnote{font-size:13px;color:var(--dim);margin-top:10px;line-height:1.8}
 
@@ -2201,7 +2203,7 @@ function rngOpen(){
   rngN=n;
   rngFrom.value=ar(pb.n===n && pb.a ? pb.a : 1);
   rngTo.value=ar(SURAHS[n-1].ayahs);
-  if(rangeSheet) rangeSheet.classList.add('on');
+  if(rangeSheet) ovOpen(rangeSheet);
   rngCalc();
 }
 function rngPlay(){
@@ -2209,10 +2211,10 @@ function rngPlay(){
   var v=rngVals();
   pb.to=v.t;
   ayPlay(rngN, v.f, 'range');
-  if(rangeSheet) rangeSheet.classList.remove('on');
+  if(rangeSheet) ovClose(rangeSheet);
 }
 if(rRangeBtn) rRangeBtn.addEventListener('click', rngOpen);
-if(rngClose) rngClose.addEventListener('click', function(){ if(rangeSheet) rangeSheet.classList.remove('on'); });
+if(rngClose) rngClose.addEventListener('click', function(){ if(rangeSheet) ovClose(rangeSheet); });
 if(rngGo) rngGo.addEventListener('click', rngPlay);
 [rngFrom, rngTo].forEach(function(el){
   if(!el) return;
@@ -2232,7 +2234,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#rangeSheet .rngQuick bu
 
 /* --- listening queue wiring --- */
 var qSheetEl=document.getElementById('qSheet');
-function qOpenSheet(){ qDraw(); if(qSheetEl) qSheetEl.classList.add('on'); }
+function qOpenSheet(){ qDraw(); if(qSheetEl) ovOpen(qSheetEl); }
 (function(){
  try{
   if(!q) q = {list:[]};
@@ -2241,7 +2243,7 @@ function qOpenSheet(){ qDraw(); if(qSheetEl) qSheetEl.classList.add('on'); }
     if(!rngN) return;
     var v=rngVals();
     qAdd({type:'q', n:rngN, f:v.f, t:v.t});
-    if(rangeSheet) rangeSheet.classList.remove('on');
+    if(rangeSheet) ovClose(rangeSheet);
     qOpenSheet();
   });
   var bg=document.getElementById('qBarGo');
@@ -2252,11 +2254,11 @@ function qOpenSheet(){ qDraw(); if(qSheetEl) qSheetEl.classList.add('on'); }
   var bo=document.getElementById('qBarOpen');
   if(bo) bo.addEventListener('click', qOpenSheet);
   var go=document.getElementById('qGo');
-  if(go) go.addEventListener('click', function(){ if(qSheetEl) qSheetEl.classList.remove('on'); qPlay(); });
+  if(go) go.addEventListener('click', function(){ if(qSheetEl) ovClose(qSheetEl); qPlay(); });
   var cl=document.getElementById('qClear');
   if(cl) cl.addEventListener('click', function(){ qClear(); });
   var qc=document.getElementById('qClose');
-  if(qc) qc.addEventListener('click', function(){ if(qSheetEl) qSheetEl.classList.remove('on'); });
+  if(qc) qc.addEventListener('click', function(){ if(qSheetEl) ovClose(qSheetEl); });
   qLoad();
   qDraw();
   if(typeof durManLoad==='function') durManLoad().then(function(){ qDraw(); });
@@ -2306,6 +2308,37 @@ function recState(rc){
   if(done>0) return {txt:'ناقص '+ar(100-pct)+'٪ · '+fmtSize(bytes), act:'more'};
   return {txt:'مش منزّل · حوالي '+fmtSize((rc.mb||0)*1048576), act:'dl'};
 }
+/* --- hear the reciter first: 20 seconds of his voice before any download --- */
+var pv={el:null,id:null,folder:'',tok:0,to:null};
+function pvStop(){
+  pv.tok++;
+  if(pv.to){ clearTimeout(pv.to); pv.to=null; }
+  if(pv.el){ try{ pv.el.pause(); }catch(e){} try{ pv.el.removeAttribute('src'); pv.el.load(); }catch(e){} }
+  pv.id=null;
+}
+function pvToggle(rcId){
+  if(pv.id===rcId){ pvStop(); renderRecSheet(); return; }
+  var rc=recById(rcId);
+  pvStop();
+  try{ if(typeof qpStop==='function') qpStop(); }catch(e){}
+  try{ if(typeof auHalt==='function') auHalt(); }catch(e){}
+  try{ if(typeof ttsHalt==='function') ttsHalt(); }catch(e){}
+  try{ ayStop(); }catch(e){}
+  if(!pv.el){ pv.el=document.createElement('audio'); pv.el.preload='auto'; pv.el.setAttribute('playsinline',''); }
+  var el=pv.el, tk=++pv.tok;
+  pv.id=rcId; pv.folder=rc.folder;
+  pv.to=setTimeout(function(){ if(tk===pv.tok){ pvStop(); renderRecSheet(); } }, 20000);
+  function seg(a){
+    if(tk!==pv.tok) return;
+    if(a>SURAHS[0].ayahs){ pvStop(); renderRecSheet(); return; }
+    el.src=ayUrlOf(pv.folder,1,a);
+    el.onended=function(){ if(tk!==pv.tok) return; seg(a+1); };
+    var pr=el.play();
+    if(pr&&pr.catch) pr.catch(function(){ if(tk===pv.tok){ toast('الصوت مش راضي يشتغل · جرّب تاني'); pvStop(); renderRecSheet(); } });
+  }
+  seg(1);
+  renderRecSheet();
+}
 function renderRecSheet(){
   var box=document.getElementById('recList'); if(!box) return;
   var cur=curRec().id, html='';
@@ -2314,11 +2347,15 @@ function renderRecSheet(){
     var act='';
     if(st.act==='stop') act='<button class="rbtn stop" data-stop="1">وقّف</button>';
     else if(st.act==='del') act='<button class="rbtn del" data-del="'+rc.id+'">مسح</button>';
-    else act='<button class="rbtn" data-dl="'+rc.id+'">'+(st.act==='more'?'كمّل':'نزّل')+'</button>';
+    else if(st.act==='more') act='<button class="rbtn" data-dl="'+rc.id+'">كمّل</button><button class="rbtn del" data-del="'+rc.id+'">مسح</button>';
+    else act='<button class="rbtn" data-dl="'+rc.id+'">نزّل</button>';
+    var pvb = (pv.id===rc.id)
+      ? '<button class="rbtn pv on" data-pv="'+rc.id+'">■ وقّف</button>'
+      : '<button class="rbtn pv" data-pv="'+rc.id+'">▶ ٢٠ث</button>';
     html+='<div class="rrow2'+(rc.id===cur?' cur':'')+'" data-pick="'+rc.id+'">'+
       '<div class="ri"><b>'+rc.ar+'</b><span>'+ar(rc.kbps)+' كيلوبت · '+st.txt+'</span>'+
       ((done>0&&done<AYTOTAL)?'<div class="rbar"><i style="width:'+pct+'%"></i></div>':'')+
-      '</div>'+act+'</div>';
+      '</div>'+pvb+act+'</div>';
   });
   box.innerHTML=html;
   var sl=document.getElementById('recSpace');
@@ -2331,6 +2368,8 @@ function renderRecSheet(){
 }
 var recListEl=document.getElementById('recList');
 if(recListEl) recListEl.addEventListener('click',function(e){
+  var pvb=e.target.closest('[data-pv]');
+  if(pvb){ pvToggle(pvb.dataset.pv); return; }
   var stop=e.target.closest('[data-stop]');
   if(stop){ dl.cancel=true; dlNote('وقّفنا التنزيل · هيكمّل من مكانه لما تدوس "كمّل".'); return; }
   var del=e.target.closest('[data-del]');
@@ -2357,6 +2396,7 @@ if(recListEl) recListEl.addEventListener('click',function(e){
     var r=recById(pick.dataset.pick);
     settings.reciter=r.id; saveSettings();
     ayStop();
+    pvStop();
     if(pState) pState.textContent='متوقّف · '+r.ar;
     renderRecSheet();
     durIdxLoad(r.id).then(function(){ renderSurahs(); });
@@ -2364,9 +2404,9 @@ if(recListEl) recListEl.addEventListener('click',function(e){
   }
 });
 var recBtn=document.getElementById('recBtn'), recSheet=document.getElementById('recSheet');
-if(recBtn) recBtn.addEventListener('click',function(){ renderRecSheet(); recSheet.classList.add('on'); });
+if(recBtn) recBtn.addEventListener('click',function(){ renderRecSheet(); ovOpen(recSheet); });
 var recClose=document.getElementById('recClose');
-if(recClose) recClose.addEventListener('click',function(){ recSheet.classList.remove('on'); });
+if(recClose) recClose.addEventListener('click',function(){ ovClose(recSheet); });
 
 /* --- boot: load progress for every reciter, drop the old full-surah cache --- */
 (function(){
@@ -2431,8 +2471,8 @@ document.getElementById('alertOk').addEventListener('click',function(){
 
 /* ---------- sheet ---------- */
 var sheet=document.getElementById('sheet');
-document.getElementById('cityBtn').addEventListener('click',function(){ sheet.classList.add('on'); });
-document.getElementById('sheetClose').addEventListener('click',function(){ sheet.classList.remove('on'); });
+document.getElementById('cityBtn').addEventListener('click',function(){ ovOpen(sheet); });
+document.getElementById('sheetClose').addEventListener('click',function(){ ovClose(sheet); });
 var swAdhan=document.getElementById('swAdhan'), swNotif=document.getElementById('swNotif'),
     swData=document.getElementById('swData'), notifState=document.getElementById('notifState'),
     citySel=document.getElementById('citySel'), methodSel=document.getElementById('methodSel');
@@ -2742,7 +2782,7 @@ function sleepStop(){
   try{ ttsHalt(); }catch(e){}
   try{ auHalt(); }catch(e){}
   try{ qpStop(); }catch(e){}
-  if(sleepPanel) sleepPanel.classList.remove('on');
+  if(sleepPanel) ovHide(sleepPanel);
   sleepChip();
   if(was) toast(wasExpired ? 'خلص وقت التايمر · وقفنا في آخر الآية' : 'وقفنا التشغيل');
 }
@@ -2752,11 +2792,11 @@ function renderSleepPanel(){
   if(sleep.mode==='timer') setMin(Math.max(1,Math.round(left/60000)));
 }
 function sleepSet(v){
-  if(v==='off'){ sleep.mode=null; sleep.endAt=0; sleep.expired=false; sleepChip(); if(sleepPanel) sleepPanel.classList.remove('on'); return; }
+  if(v==='off'){ sleep.mode=null; sleep.endAt=0; sleep.expired=false; sleepChip(); if(sleepPanel) ovClose(sleepPanel); return; }
   if(v==='end'){ sleep.mode='end'; sleep.endAt=0; sleep.expired=false; }
   else { v=clampMin(v); sleep.mode='timer'; sleep.expired=false; sleep.endAt=Date.now()+(+v)*60000; }
   sleepChip(); renderSleepPanel();
-  if(sleepPanel) sleepPanel.classList.remove('on');
+  if(sleepPanel) ovClose(sleepPanel);
   toast(v==='end' ? 'هنقف في آخر اللي اخترته' : ('التايمر اتظبط على '+ar(+v)+' دقيقة'));
 }
 function sleepTick(){
@@ -2792,7 +2832,9 @@ if(sleepPanel){
 ['pSleep','rSleep'].forEach(function(id){
   var el=document.getElementById(id);
   if(el) el.addEventListener('click', function(){
-    if(sleepPanel){ renderSleepPanel(); sleepPanel.classList.toggle('on'); }
+    if(!sleepPanel) return;
+    if(sleepPanel.classList.contains('on')){ ovClose(sleepPanel); return; }
+    renderSleepPanel(); ovOpen(sleepPanel);
   });
 });
 /* ---------- boot ---------- */
@@ -2833,8 +2875,36 @@ if(isIOS && !isStandalone()){
 var hv=(location.hash||'').replace('#','');
 if(hv && views[hv]) showView(hv, true);
 window.addEventListener('hashchange',function(){ var h=(location.hash||'').replace('#',''); if(views[h]) showView(h, true); });
+/* ---------- back gesture: close what is open before leaving the app ---------- */
+var OVERLAY_IDS=['sheet','aySheet','rangeSheet','qSheet','recSheet','sleepPanel','hReader'];
+function topOverlay(){
+  for(var i=OVERLAY_IDS.length-1;i>=0;i--){
+    var el=document.getElementById(OVERLAY_IDS[i]);
+    if(el && el.classList.contains('on')) return el;
+  }
+  return null;
+}
+function ovOpen(el){
+  if(!el || el.classList.contains('on')) return;
+  try{ history.pushState({o:el.id},'', location.hash||'#times'); }catch(e){}
+  el.classList.add('on');
+}
+function ovHide(el){
+  if(!el) return;
+  if(el.id==='hReader'){ try{ if(typeof hdNowStop==='function') hdNowStop(); }catch(e){} }
+  if(el.id==='recSheet'){ try{ if(typeof pvStop==='function') pvStop(); }catch(e){} }
+  el.classList.remove('on');
+}
+function ovClose(el){
+  if(!el) return;
+  var st=null; try{ st=history.state; }catch(e){}
+  if(st && st.o===el.id){ try{ history.back(); return; }catch(e){} }
+  ovHide(el);
+}
 window.addEventListener('popstate',function(e){
   if(reader.classList.contains('on')){ closeReaderUI(); return; }
+  var ov=topOverlay();
+  if(ov){ ovHide(ov); return; }
   var v=(e.state&&e.state.v)||((location.hash||'').replace('#',''))||'times';
   if(views[v]) showView(v, true);
 });
@@ -3867,7 +3937,7 @@ function hdShow(title, meta, bodyHtml){
   var rb = document.getElementById('hRPlay');
   if(rb) rb.style.display = 'none';
   hRBody.scrollTop = 0;
-  hR.classList.add('on');
+  ovOpen(hR);
 }
 
 function hdFoot(lines){
@@ -3911,7 +3981,7 @@ function hdShowPlay(list, label){
   rb.textContent = qp.active ? '❚❚ وقّف' : '▶ اسمع';
   rb.onclick = function(){ hdQueue(list, label); };
 }
-if(hRClose) hRClose.addEventListener('click', function(){ hR.classList.remove('on'); });
+if(hRClose) hRClose.addEventListener('click', function(){ ovClose(hR); });
 if(hBack) hBack.addEventListener('click', hdBack);
 var hdTabBtn = document.querySelector('.tab[data-v="hadith"]');
 if(hdTabBtn) hdTabBtn.addEventListener('click', hdEnter);
