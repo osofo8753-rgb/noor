@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="27c33e6006">
+<meta name="noor-build" content="c8a0c7890d">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1144,11 +1144,11 @@ function dlNote(txt){
   qNote(txt);
   var el=document.getElementById('recNote'); if(el) el.textContent=txt;
 }
-function dlStart(folder){
+function dlStart(rcId){
   if(dl.running) return;
+  var rc=recById(rcId), folder=rc.folder;
   if(!navigator.onLine){ dlNote('محتاج نت أول مرة عشان التنزيل.'); return; }
   if(!downloadAllowed()){ dlNote('التنزيل بيستنى واي فاي · لو عايزه على بيانات الموبايل شغّل الخيار من الإعدادات.'); return; }
-  var rc=recById(folder);
   dl.running=true; dl.cancel=false; dl.folder=folder; dl.fails=[];
   dlNote('بننزّل '+rc.ar+' · بيقف ويكمّل من مكانه لو النت قطع.'+(netType()?'':' (لو إنت على بيانات الموبايل، التنزيل هياخد منها.)'));
   renderRecSheet();
@@ -1412,7 +1412,7 @@ if(recListEl) recListEl.addEventListener('click',function(e){
     return;
   }
   var d=e.target.closest('[data-dl]');
-  if(d){ dlStart(recById(d.dataset.dl).folder); return; }
+  if(d){ dlStart(d.dataset.dl); return; }
   var pick=e.target.closest('[data-pick]');
   if(pick){
     var r=recById(pick.dataset.pick);
