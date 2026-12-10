@@ -84,6 +84,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .pcard .nm{font-size:16px;font-weight:600}
 .pcard .sub{font-size:11px;color:var(--dim);margin-top:2px}
+.pcard .cdsm{font-size:10px;color:rgba(147,163,186,.85);margin-top:1px;font-variant-numeric:tabular-nums;min-height:12px}
 .pcard .tm{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:#dbe6f5;transform:translateZ(12px)}
 .pcard.front{transform:translateZ(34px) scale(1.012);border-color:rgba(216,178,106,.42);box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,106,.16),inset 0 1px 0 rgba(255,255,255,.1)}
 .pcard.front .tm{color:var(--gold2)}
@@ -754,7 +755,28 @@ var heroLabel=document.getElementById('heroLabel'), heroName=document.getElement
     heroDate=document.getElementById('heroDate'), heroSun=document.getElementById('heroSun'),
     deck=document.getElementById('deck'), deckCity=document.getElementById('deckCity'),
     cityLabel=document.getElementById('cityLabel');
-var frontIdx=null, lastCur=null, lastIso=null;
+var frontIdx=null, lastCur=null, lastIso=null, deckSig='';
+function shortCd(ms){
+  var s=Math.max(0,Math.floor(ms/1000));
+  if(s>=3600) return ar(Math.floor(s/3600))+':'+ar(pad2(Math.floor(s%3600/60)));
+  return ar(Math.floor(s/60))+':'+ar(pad2(s%60));
+}
+function updateCountdowns(now, st){
+  var els=deck.querySelectorAll('[data-cd]');
+  for(var i=0;i<els.length;i++){
+    var nm=els[i].getAttribute('data-cd');
+    var p=PRAYERS.filter(function(x){return x.n===nm;})[0];
+    var ms=st.today[p.i];
+    var isCur=st.cur && st.cur.name===nm;
+    var txt;
+    if(isCur){
+      var nx=st.nxt?st.nxt.ms:null;
+      txt=nx?('باقي '+shortCd(nx-now)+' على '+st.nxt.name):'وقتها الآن';
+    } else if(ms>now){ txt='باقي '+shortCd(ms-now); }
+    else { txt=''; }
+    if(els[i].textContent!==txt) els[i].textContent=txt;
+  }
+}
 
 function fmtCd(ms){
   var s=Math.max(0,Math.floor(ms/1000));
@@ -767,22 +789,27 @@ function buildDeck(now, st){
   if(frontIdx===null) frontIdx=Math.max(0,names.indexOf(active));
   var order=[names[frontIdx]];
   for(var j=1;j<names.length;j++) order.push(names[(frontIdx+j)%names.length]);
-  var html='';
-  order.forEach(function(nm,k){
-    var p=PRAYERS.filter(function(x){return x.n===nm;})[0];
-    var ms=st.today[p.i];
-    var isCur=st.cur && st.cur.name===nm;
-    var past=ms<now && !isCur;
-    var badge=isCur?'<div class="badge">الآن</div>':'';
-    var sub=nm==='الفجر'?('الشروق '+clock(st.today[1])):(isCur?'وقتها الآن':(ms>now?'جاية':'عدّت'));
-    html+='<div class="pcard'+(k===0?' front':'')+(past?' past':'')+'" data-nm="'+nm+'" style="transform:translateZ('+(-k*26)+'px) scale('+(1-k*0.012)+');opacity:'+(1-k*0.09).toFixed(2)+'">'+
-      '<div><div class="nm">'+nm+'</div><div class="sub">'+sub+'</div></div>'+
-      '<div style="display:flex;align-items:center;gap:8px">'+badge+'<div class="tm">'+clock(ms)+'</div></div></div>';
-  });
-  deck.innerHTML=html;
-  Array.prototype.forEach.call(deck.querySelectorAll('.pcard'),function(el){
-    el.addEventListener('click',function(){ frontIdx=names.indexOf(el.dataset.nm); render(); });
-  });
+  var sig=order.join('|')+'|'+st.iso+'|'+PRAYERS.map(function(p){return clock(st.today[p.i]);}).join(',');
+  if(sig!==deckSig){
+    deckSig=sig;
+    var html='';
+    order.forEach(function(nm,k){
+      var p=PRAYERS.filter(function(x){return x.n===nm;})[0];
+      var ms=st.today[p.i];
+      var isCur=st.cur && st.cur.name===nm;
+      var past=ms<now && !isCur;
+      var badge=isCur?'<div class="badge">الآن</div>':'';
+      var sub=nm==='الفجر'?('الشروق '+clock(st.today[1])):(isCur?'وقتها الآن':(ms>now?'جاية':'عدّت'));
+      html+='<div class="pcard'+(k===0?' front':'')+(past?' past':'')+'" data-nm="'+nm+'" style="transform:translateZ('+(-k*26)+'px) scale('+(1-k*0.012)+');opacity:'+(1-k*0.09).toFixed(2)+'">'+
+        '<div><div class="nm">'+nm+'</div><div class="sub">'+sub+'</div><div class="cdsm" data-cd="'+nm+'"></div></div>'+
+        '<div style="display:flex;align-items:center;gap:8px">'+badge+'<div class="tm">'+clock(ms)+'</div></div></div>';
+    });
+    deck.innerHTML=html;
+    Array.prototype.forEach.call(deck.querySelectorAll('.pcard'),function(el){
+      el.addEventListener('click',function(){ frontIdx=names.indexOf(el.dataset.nm); render(); });
+    });
+  }
+  updateCountdowns(now, st);
 }
 var tick=0;
 function render(){
