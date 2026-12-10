@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="9963283aec">
+<meta name="noor-build" content="2a7e321fcf">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -3970,7 +3970,10 @@ function durIdxLoad(id){
   durIdxInit();
   if(DURIDX[id]) return Promise.resolve(DURIDX[id]);
   if(durIdxBusy[id]) return durIdxBusy[id];
-  durIdxBusy[id] = fetch('dur/' + id + '.json', {cache:'force-cache'}).then(function(r){
+  // the length index is versioned with the build so a device that cached an
+  // older copy can never keep serving it: force-cache plus a stale URL was exactly that.
+  var _v = ((document.querySelector('meta[name="noor-build"]') || {}).content || '');
+  durIdxBusy[id] = fetch('dur/' + id + '.json' + (_v ? '?v=' + _v : ''), {cache:'force-cache'}).then(function(r){
     if(!r.ok) throw 0;
     return r.json();
   }).then(function(j){ DURIDX[id] = j; return j; }).catch(function(){ DURIDX[id] = null; return null; });
