@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="b580397066">
+<meta name="noor-build" content="a1be9dcee8">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -955,6 +955,16 @@ function renderList(){
       var v = document.getElementById('v-tasbih'); if(v) v.scrollTop = 0;
     });
   });
+}
+function renderTasbih(){
+  renderList();
+  var it = curItem(), c = tState.counts[it.id] || 0, tg = it.r;
+  orbDhikr.textContent = shortOf(it);
+  orbNum.textContent = ar(c);
+  orbNum.classList.toggle('zero', c===0);
+  orbArc.style.strokeDashoffset = (ARC*(1-(tg?Math.min(1,c/tg):0))).toFixed(1);
+  targetBtn.textContent = 'الهدف ' + ar(tg);
+  tinfo.textContent = c>=tg ? ('خلصت '+ar(tg)+' ✓') : ('باقي '+ar(tg-c)+' من '+ar(tg));
 }
 function bump(){
   var it = curItem();
