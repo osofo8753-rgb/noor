@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="1c21580a1b">
+<meta name="noor-build" content="27c33e6006">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1131,7 +1131,8 @@ function netType(){
 function downloadAllowed(){
   var t=netType();
   if(t==='wifi'||t==='ethernet') return true;
-  return !!settings.mobileData;
+  if(t) return !!settings.mobileData;
+  return true;
 }
 
 /* --- download queue: resumable, 4 in flight, per reciter --- */
@@ -1149,7 +1150,7 @@ function dlStart(folder){
   if(!downloadAllowed()){ dlNote('التنزيل بيستنى واي فاي · لو عايزه على بيانات الموبايل شغّل الخيار من الإعدادات.'); return; }
   var rc=recById(folder);
   dl.running=true; dl.cancel=false; dl.folder=folder; dl.fails=[];
-  dlNote('بننزّل '+rc.ar+' · بيقف ويكمّل من مكانه لو النت قطع.');
+  dlNote('بننزّل '+rc.ar+' · بيقف ويكمّل من مكانه لو النت قطع.'+(netType()?'':' (لو إنت على بيانات الموبايل، التنزيل هياخد منها.)'));
   renderRecSheet();
   var cur=0, CONC=4, r=null;
   recLoad(folder).then(function(rec){
@@ -1195,7 +1196,9 @@ function dlStart(folder){
     return recSave(folder);
   }).then(function(){
     dl.running=false; dl.folder='';
-    if(dl.fails.length){
+    if(dl.cancel){
+      dlNote('وقّفنا التنزيل · هيكمّل من مكانه لما تدوس "كمّل".');
+    }else if(dl.fails.length){
       dlNote('نزّلنا اللي قدرنا عليه · '+ar(dl.fails.length)+' آية لسه محتاجة نت، دوس "كمّل" تاني.');
     }else{
       dlNote('القارئ كامل على الجهاز · بيشتغل من غير نت.');
