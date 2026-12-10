@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#05070d">
-<meta name="noor-build" content="0959f8fcf2">
+<meta name="noor-build" content="b580397066">
 <title>نور · مواقيت الصلاة والسبحة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -336,6 +336,25 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .today{margin:2px 0 12px;padding:0 2px;transform:translateZ(10px)}
 .today .tg{font-size:20px;font-weight:700;color:var(--txt);line-height:1.45}
 .today .th{font-size:17px;font-weight:600;color:var(--gold2);margin-top:3px;line-height:1.5}
+
+.adhkar{display:flex;flex-direction:column;gap:20px;margin-top:4px;transform:translateZ(8px)}
+.dsect{display:flex;flex-direction:column;gap:10px}
+.dshead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+.dshead h4{margin:0;font-size:17.5px;font-weight:700;color:var(--txt)}
+.dshead span{font-size:13px;color:var(--dim)}
+.dcard{width:100%;text-align:right;font-family:inherit;color:var(--txt);display:flex;flex-direction:column;gap:12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  border:1px solid var(--stroke);border-radius:22px;padding:16px 16px 13px;
+  box-shadow:0 14px 30px rgba(0,0,0,.35);transition:border-color .3s,background .3s,transform .18s}
+.dcard:active{transform:scale(.995)}
+.dcard.on{border-color:rgba(216,178,106,.5);background:linear-gradient(160deg,rgba(216,178,106,.11),rgba(255,255,255,.025))}
+.dcard.done{border-color:rgba(87,214,199,.42)}
+.dcard .dtext{display:block;font-family:'Amiri',serif;font-size:19.5px;line-height:2.05;color:#eaf1f9}
+.dcard .dfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07);padding-top:11px}
+.dcard .dgoal{font-size:13.5px;color:var(--muted)}
+.dcard .dcnt{font-size:25px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+.dcard.done .dcnt{color:#a9efe7}
+.orb .dz{font-size:18px;max-width:66%;text-align:center;line-height:1.7}
 </style>
 </head>
 
@@ -497,7 +516,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     </section>
 
     <section class="view" id="v-tasbih">
-      <div class="gbar" id="groupbar"></div>
       <div class="orbwrap"><div class="orb" id="orb">
         <div class="halo"></div><div class="disc"></div>
         <svg viewBox="0 0 200 200"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57d6c7"/><stop offset="1" stop-color="#f2ddb0"/></linearGradient></defs>
@@ -512,8 +530,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         <button class="tbtn gold" id="targetBtn">الهدف ٣٣</button>
       </div>
       <div class="tinfo" id="tinfo">اضغط في النص، كل ضغطة تتحسب واحدة والعدد بيفضل محفوظ.</div>
-      <div class="sechead"><h3>كل الأذكار</h3><span>اختار ذكر من القايمة</span></div>
-      <div class="dlist" id="dhikrList"></div>
+      <div class="adhkar" id="dhikrList"></div>
       <div class="foot">لكل ذكر عدّاده وهدفه، والعدد بيتحفظ على الجهاز لوحده.</div>
     </section>
 
@@ -907,8 +924,7 @@ function shortOf(it){
   return t.length > 46 ? t.slice(0,46)+'…' : t;
 }
 
-var groupbar = document.getElementById('groupbar'),
-    dhikrList = document.getElementById('dhikrList'),
+var dhikrList = document.getElementById('dhikrList'),
     orbNum = document.getElementById('orbNum'),
     orbArc = document.getElementById('orbArc'),
     orbDhikr = document.getElementById('orbDhikr'),
@@ -916,42 +932,29 @@ var groupbar = document.getElementById('groupbar'),
     tinfo = document.getElementById('tinfo');
 var ARC = 2*Math.PI*94;
 
-function renderGroupBar(){
-  groupbar.innerHTML = GROUPS.map(function(g){
-    var n = ADHKAR.filter(function(a){ return a.g===g.k; }).length;
-    return '<button class="gchip'+(g.k===tState.group?' on':'')+'" data-g="'+g.k+'">'+g.t+'<b>'+ar(n)+'</b></button>';
-  }).join('');
-  Array.prototype.forEach.call(groupbar.querySelectorAll('.gchip'), function(el){
-    el.addEventListener('click', function(){ tState.group = el.dataset.g; saveT(); renderGroupBar(); renderList(); });
-  });
-}
+function renderGroupBar(){}
 function renderList(){
-  var list = ADHKAR.filter(function(a){ return a.g===tState.group; });
-  dhikrList.innerHTML = list.map(function(it){
-    var c = tState.counts[it.id] || 0;
-    return '<div class="drow'+(it.id===tState.active?' on':'')+'" data-id="'+it.id+'">'+
-      '<div class="dtxt">'+it.t.replace(/\n/g,' ')+'</div>'+
-      '<div class="dmeta"><span>'+ar(it.r)+' مرة</span>'+(c?('<span class="dcount">'+ar(c)+'</span>'):'')+'</div>'+
-    '</div>';
-  }).join('');
-  Array.prototype.forEach.call(dhikrList.querySelectorAll('.drow'), function(el){
+  var html='';
+  GROUPS.forEach(function(g){
+    var items = ADHKAR.filter(function(a){ return a.g===g.k; });
+    if(!items.length) return;
+    html += '<div class="dsect"><div class="dshead"><h4>'+g.t+'</h4><span>'+ar(items.length)+' ذكر</span></div>';
+    items.forEach(function(it){
+      var c = tState.counts[it.id] || 0;
+      html += '<button class="dcard'+(it.id===tState.active?' on':'')+(c>=it.r?' done':'')+'" data-id="'+it.id+'">'+
+        '<span class="dtext">'+it.t.replace(/\n/g,'<br>')+'</span>'+
+        '<span class="dfoot"><span class="dgoal">الهدف '+ar(it.r)+' مرة</span><span class="dcnt">'+ar(c)+'</span></span>'+
+      '</button>';
+    });
+    html += '</div>';
+  });
+  dhikrList.innerHTML = html;
+  Array.prototype.forEach.call(dhikrList.querySelectorAll('.dcard'), function(el){
     el.addEventListener('click', function(){
       tState.active = el.dataset.id; saveT(); renderTasbih();
-      window.scrollTo(0,0);
       var v = document.getElementById('v-tasbih'); if(v) v.scrollTop = 0;
     });
   });
-}
-function renderTasbih(){
-  renderGroupBar();
-  renderList();
-  var it = curItem(), c = tState.counts[it.id] || 0, tg = it.r;
-  orbDhikr.textContent = shortOf(it);
-  orbNum.textContent = ar(c);
-  orbNum.classList.toggle('zero', c===0);
-  orbArc.style.strokeDashoffset = (ARC*(1-(tg?Math.min(1,c/tg):0))).toFixed(1);
-  targetBtn.textContent = 'الهدف ' + ar(tg);
-  tinfo.textContent = c>=tg ? ('خلصت '+ar(tg)+' ✓') : ('باقي '+ar(tg-c)+' من '+ar(tg));
 }
 function bump(){
   var it = curItem();
@@ -965,11 +968,11 @@ function bump(){
   orbArc.style.strokeDashoffset = (ARC*(1-(tg?Math.min(1,c/tg):0))).toFixed(1);
   if(navigator.vibrate) navigator.vibrate(c===tg ? [18,50,18] : 12);
   tinfo.textContent = c>=tg ? ('خلصت '+ar(tg)+' ✓') : ('باقي '+ar(tg-c)+' من '+ar(tg));
-  var row = dhikrList.querySelector('.drow[data-id="'+it.id+'"] .dmeta');
-  if(row){
-    var cc = row.querySelector('.dcount');
-    if(!cc){ cc = document.createElement('span'); cc.className='dcount'; row.appendChild(cc); }
-    cc.textContent = ar(c);
+  var card = dhikrList.querySelector('.dcard[data-id="'+it.id+'"]');
+  if(card){
+    var cc = card.querySelector('.dcnt');
+    if(cc) cc.textContent = ar(c);
+    card.classList.toggle('done', c>=tg);
   }
 }
 document.getElementById('orb').addEventListener('click', bump);
