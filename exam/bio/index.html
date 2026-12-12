@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>امتحان: التكاثر في النباتات الزهرية</title>
+<style>
+:root{--green:#14532d;--green2:#166534;--ink:#111827;--muted:#6b7280;--bg:#f6f7f5;--line:#e5e7eb;--ok:#15803d;--okbg:#e9f6ee;--bad:#b91c1c;--badbg:#fdeceb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;padding:9px 0 8px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+.top .score{background:rgba(255,255,255,.16);border-radius:999px;padding:2px 12px;font-weight:700}
+.bar{height:7px;background:rgba(255,255,255,.22);border-radius:999px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#7dd3a0;border-radius:999px;transition:width .25s ease}
+main{padding-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 15px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tag{display:inline-block;font-size:12.5px;color:var(--green);background:#e8efe9;border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.stem{font-weight:700;font-size:18px;line-height:1.9}
+.numbadge{display:inline-block;min-width:30px;height:30px;line-height:27px;text-align:center;border:1.5px solid var(--green);color:var(--green);border-radius:50%;font-size:14px;font-weight:700;margin-left:8px;vertical-align:middle}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;background:#fff;border:1.5px solid #d8dbd6;border-radius:13px;padding:12px 13px;font:inherit;font-size:16.5px;line-height:1.7;color:var(--ink);cursor:pointer}
+.opt .l{flex:0 0 22px;font-weight:700;color:var(--green)}
+.opt:disabled{cursor:default}
+.opt.correct{background:var(--okbg);border-color:var(--ok);color:#0f3d22}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:#7f1d1d}
+.opt.dim{opacity:.5}
+.fb{margin-top:13px;border-radius:13px;padding:11px 13px;font-size:16px;line-height:1.8;display:none}
+.fb.ok{display:block;background:var(--okbg);border:1px solid #b7dfc4}
+.fb.no{display:block;background:var(--badbg);border:1px solid #f3c1bd}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.model{margin-top:13px;background:#f4f7f4;border-right:4px solid var(--green);border-radius:10px;padding:12px 13px;font-size:16px;line-height:1.9;display:none}
+.model.show{display:block}
+.model .h{font-weight:700;color:var(--green);font-size:14px;margin-bottom:4px}
+.self{display:flex;gap:10px;margin-top:12px}
+.self button{flex:1}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:15px 16px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;background:var(--green);color:#fff}
+.btn:active{background:var(--green2)}
+.btn.ghost{background:#e8efe9;color:var(--green)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+footer.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(246,247,245,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+footer.nav .inner{max-width:560px;margin:0 auto}
+.hide{display:none!important}
+.hero{padding:24px 0 10px;text-align:center}
+.hero h1{font-size:22px;margin:0 0 6px;color:#0b3d20;line-height:1.6}
+.hero p{color:var(--muted);margin:0 0 16px;font-size:15.5px}
+.stats{display:flex;gap:10px;margin:16px 0 20px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--green)}
+.stat span{font-size:13px;color:var(--muted)}
+.big{font-size:54px;font-weight:700;color:var(--green);line-height:1.1;text-align:center;margin:4px 0 0}
+.of{text-align:center;color:var(--muted);margin-bottom:14px}
+h2.rt{text-align:center;font-size:21px;margin:6px 0 4px}
+.wrongs h3{font-size:16px;color:#7f1d1d;margin:18px 0 8px}
+.w{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15.5px;line-height:1.75}
+.w .n{color:#b91c1c;font-weight:700}
+.w .ans{color:#0f3d22;margin-top:4px}
+.w .ans b{color:var(--green)}
+.perfect{background:var(--okbg);border:1px solid #b7dfc4;border-radius:12px;padding:12px;text-align:center;color:#0f3d22;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top hide" id="top"><div class="wrap">
+  <div class="row"><span id="qnum">سؤال ١ من ٢٥</span><span class="score" id="scorePill">الدرجة ٠ من ٥٠</span></div>
+  <div class="bar"><i id="barFill"></i></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer class="nav hide" id="nav"><div class="inner" id="navInner"></div></footer>
+<script>
+const QS = [{"n": "١", "tag": "تركيب الزهرة", "type": "mcq", "stem": "الزهرة ساق محوّرة تحمل المحيطات الزهرية الأربعة. المحيط الذي ينتج الأمشاج الذكرية هو:", "opts": ["الكأس", "التويج", "الأسدية (الطلع)", "المدقة (المتاع)"], "correct": 2, "why": "الأسدية (الطلع) هي المحيط الذكري: المتك ينتج حبوب اللقاح، والخيط يحملها."}, {"n": "٢", "tag": "تركيب الزهرة", "type": "mcq", "stem": "في زهرة البصل لا يمكن تمييز الكأس عن التويج لتماثلهما في الشكل واللون. مجموع المحيطين في هذه الحالة يسمى:", "opts": ["الغلاف الزهري", "الطلع", "المتاع", "القنابة"], "correct": 0, "why": "عندما يتماثل الكأس والتويج يُسمّى مجموعهما غلافًا زهريًا، كما في البصل."}, {"n": "٣", "tag": "تكوين الأمشاج", "type": "mcq", "stem": "عند انقسام خلية أم البوغ الصغير داخل المتك انقسامًا ميوزيًا، ينتج:", "opts": ["خليتان ثنائيتا المجموعة (2n)", "أربع خلايا أحادية المجموعة (n)", "أربع خلايا ثلاثية المجموعة (3n)", "ثماني خلايا أحادية المجموعة (n)"], "correct": 1, "why": "الميوزي في خلية أم البوغ الصغير (2n) يعطي أربع جراثيم صغيرة أحادية (n)."}, {"n": "٤", "tag": "تكوين الأمشاج", "type": "mcq", "stem": "حبة اللقاح الناضجة في مغطاة البذور تحتوي على:", "opts": ["نواتين فقط: أنبوبية ومولدة", "ثلاث أنوية: أنبوبية ومشيجان ذكريان", "ثلاث أنوية: بيضية ومساعدتان", "ثماني أنوية أحادية المجموعة"], "correct": 1, "why": "الخلية الأنبوبية + خليتان مشيجيتان ذكريتان = ثلاث أنوية، وكلها أحادية (n)."}, {"n": "٥", "tag": "تكوين الأمشاج", "type": "mcq", "stem": "كيس الجنين الناضج في مغطاة البذور يتكون من:", "opts": ["سبع خلايا وثماني أنوية", "ثماني خلايا وثماني أنوية", "أربع خلايا وأربع أنوية", "سبع خلايا وسبع أنوية"], "correct": 0, "why": "سبع خلايا (بيضة + مساعدتان + ثلاث سمتيات + خلية مركزية) وثماني أنوية؛ لأن الخلية المركزية بها نواتان."}, {"n": "٦", "tag": "تكوين الأمشاج", "type": "mcq", "stem": "النواتان القطبيتان في كيس الجنين، قبل حدوث الإخصاب:", "opts": ["كل منهما (2n) وتندمجان معًا لتكوين نواة (4n)", "كل منهما (n) وتندمجان معًا لتكوين نواة الإندوسبرم الثانوية (2n)", "كل منهما (n) ولا تندمجان إلا بعد دخول المشيج الذكري", "إحداهما (n) والأخرى (2n) وتندمجان لتكوين (3n)"], "correct": 1, "why": "كل نواة قطبية (n)، وتندمجان قبل الإخصاب لتكوين نواة الإندوسبرم الثانوية (2n)."}, {"n": "٧", "tag": "الإخصاب المزدوج", "type": "mcq", "stem": "في الإخصاب المزدوج، اندماج المشيج الذكري الثاني مع النواتين القطبيتين ينتج:", "opts": ["زيجوتًا (2n) يتحول إلى جنين", "نسيج إندوسبرم (3n) يغذي الجنين", "نسيج إندوسبرم (2n) يغذي الجنين", "خليتين مساعدتين (n)"], "correct": 1, "why": "اندماج ثلاثي: مشيج ذكري (n) + نواتان قطبيتان (2n) = إندوسبرم (3n)."}, {"n": "٨", "tag": "تكوين البذرة والثمرة", "type": "mcq", "stem": "غلاف البذرة (القصرة) ينشأ من:", "opts": ["النوسيلس", "أغلفة البويضة (الغلافان)", "جدار المبيض", "الإندوسبرم"], "correct": 1, "why": "أغلفة البويضة (2n) تتحول إلى غلاف البذرة، وليس النوسيلس ولا جدار المبيض."}, {"n": "٩", "tag": "تكوين البذرة والثمرة", "type": "mcq", "stem": "الثمرة في النباتات الزهرية تنشأ أساسًا من:", "opts": ["البويضة بعد الإخصاب", "جدار المبيض", "القلم والميسم", "التويج بعد سقوطه"], "correct": 1, "why": "جدار المبيض (2n) يتحول إلى جدار الثمرة في الثمار الحقيقية."}, {"n": "١٠", "tag": "تكوين البذرة والثمرة", "type": "mcq", "stem": "أي البذور التالية تُعد بذرة لا إندوسبرمية؟", "opts": ["الذرة", "القمح", "الفاصولياء", "البلح"], "correct": 2, "why": "في الفاصولياء يستهلك الجنين الإندوسبرم ويخزّن الغذاء في فلقتيه، فيختفي عند النضج."}, {"n": "١١", "tag": "التلقيح", "type": "mcq", "stem": "أي مما يلي ليس من صفات أزهار النباتات التي يُلقَّح معظمها بالرياح؟", "opts": ["أزهار صغيرة غير ملونة", "كميات كبيرة من حبوب اللقاح الخفيفة", "مياسم ريشية وأسدية متدلية خارج الزهرة", "أزهار ملونة ذات رائحة ورحيق"], "correct": 3, "why": "الألوان والرائحة والرحيق صفات تلقيح حشري؛ أزهار الرياح صغيرة غير ملونة بلا رحيق."}, {"n": "١٢", "tag": "التلقيح", "type": "mcq", "stem": "التلقيح الذاتي هو انتقال حبوب اللقاح من متك زهرة إلى:", "opts": ["ميسم نفس الزهرة أو زهرة أخرى على نفس النبات", "ميسم زهرة على نبات آخر من نفس النوع", "ميسم زهرة على نبات من نوع مختلف", "بويضة نفس الزهرة مباشرة دون ميسم"], "correct": 0, "why": "الذاتي داخل نفس الزهرة أو بين زهرتين على نفس النبات، وليس بين نباتين."}, {"n": "١٣", "tag": "الإخصاب المزدوج", "type": "mcq", "stem": "الترتيب الصحيح للأحداث في التكاثر الجنسي بالنبات الزهري هو:", "opts": ["الإخصاب ← التلقيح ← تكوين الأنبوب اللقاحي ← تكوين الثمرة", "التلقيح ← تكوين الأنبوب اللقاحي ← الإخصاب المزدوج ← تكوين البذرة والثمرة", "تكوين الأنبوب اللقاحي ← الإخصاب ← التلقيح ← تكوين البذرة", "التلقيح ← الإخصاب المزدوج ← تكوين الأنبوب اللقاحي ← تكوين الثمرة"], "correct": 1, "why": "التلقيح يسبق تكوين الأنبوب اللقاحي، والإخصاب المزدوج يسبق تكوين البذرة والثمرة."}, {"n": "١٤", "tag": "مغطاة البذور", "type": "mcq", "stem": "ما الذي يميز مغطاة البذور عن عاريات البذور؟", "opts": ["البذور محفوظة داخل مبيض يتحول إلى ثمرة، مع إخصاب مزدوج", "البذور عارية على حراشف المخاريط", "لا تحتوي على أمشاج ذكرية", "ليس لها أغلفة حول البويضة"], "correct": 0, "why": "المبيض الذي يغلّف البذور ويتحول إلى ثمرة، مع الإخصاب المزدوج، هما السمتان المميزتان."}, {"n": "١٥", "tag": "تكوين الأمشاج", "type": "mcq", "stem": "أي مما يلي يحتوي على مجموعة كروموسومية أحادية (n)؟", "opts": ["خلية النوسيلس", "خلية من أغلفة البويضة", "إحدى الخليتين المساعدتين في كيس الجنين", "خلية من جدار المبيض"], "correct": 2, "why": "الخلايا المساعدة والبيضة والسمتيات والقطبيتان كلها (n)، أما النوسيلس والأغلفة وجدار المبيض فثنائية (2n)."}, {"n": "١٦", "tag": "الإخصاب المزدوج", "type": "written", "stem": "لماذا يُسمى الإخصاب في مغطاة البذور «إخصابًا مزدوجًا»؟ اذكر ناتج كل اندماج ومجموعته الكروموسومية.", "model": "يُسمى مزدوجًا لأن المشيجين الذكريين يندمجان مع نواتين مختلفتين في وقت واحد: الأول مع البيضة (n + n = 2n) مكوِّنًا الزيجوت الذي يصبح الجنين، والثاني مع النواتين القطبيتين (n + 2n = 3n) مكوِّنًا الإندوسبرم."}, {"n": "١٧", "tag": "التلقيح", "type": "written", "stem": "قارن بين التلقيح الذاتي والتلقيح الخلطي من حيث: مصدر حبوب اللقاح، وأثره على التنوع الوراثي، ووسيلة انتقال واحدة لكل نوع.", "model": "الذاتي: حبوب اللقاح من نفس الزهرة أو نفس النبات، يحافظ على الصفات المرغوبة لكنه يقلل التنوع الوراثي، ووسيلته الحشرات أو الرياح أو التلقيح المباشر. الخلطي: حبوب اللقاح من نبات آخر من نفس النوع، يزيد التنوع الوراثي، ووسيلته الحشرات أو الرياح أو الماء."}, {"n": "١٨", "tag": "تكوين البذرة والثمرة", "type": "written", "stem": "بعد الإخصاب المزدوج، ما مصير كل من: الزيجوت، ونواة الإندوسبرم الثانوية، وأغلفة البويضة، وجدار المبيض؟", "model": "الزيجوت ← جنين (2n). نواة الإندوسبرم الثانوية بعد إخصابها ← إندوسبرم (3n) يغذي الجنين. أغلفة البويضة ← غلاف البذرة (2n). جدار المبيض ← جدار الثمرة (2n)."}, {"n": "١٩", "tag": "تكوين الأمشاج", "type": "written", "stem": "تتبّع تكوين كيس الجنين من خلية أم البوغ الكبير (2n) حتى الوصول إلى ثمانية أنوية، مع ذكر المجموعة الكروموسومية عند كل مرحلة.", "model": "خلية أم البوغ الكبير (2n) ← انقسام ميوزي ← أربع خلايا (n)، تتحلل ثلاث وتبقى واحدة ← ثلاث انقسامات ميتوزية ← ثمانية أنوية (n) موزعة في سبع خلايا؛ ثم تندمج النواتان القطبيتان لتكوين نواة مركزية (2n)."}, {"n": "٢٠", "tag": "الإخصاب المزدوج", "type": "written", "stem": "لماذا يكون نسيج الإندوسبرم ثلاثي المجموعة (3n) وليس ثنائيًا؟ وما وظيفته في البذرة؟", "model": "لأن النواة المركزية ثنائية (2n) اندمجت مع مشيج ذكري أحادي (n) فأنتجت (3n). ووظيفته تخزين الغذاء (نشا وبروتين) لإمداد الجنين والبادر عند الإنبات."}, {"n": "٢١", "tag": "التلقيح", "type": "written", "stem": "اذكر تكيفين في أزهار النباتات الملقَّحة بالحشرات، وتكيفين في أزهار النباتات الملقَّحة بالرياح.", "model": "حشرات: أزهار ملونة ذات رائحة ورحيق، ولقاح لزج أو خشن يلتصق بجسم الحشرة، ومياسم لزجة. رياح: أزهار صغيرة غير ملونة بلا رحيق، ولقاح خفيف وفير، وأسدية طويلة متدلية ومياسم ريشية واسعة."}, {"n": "٢٢", "tag": "تركيب الزهرة", "type": "written", "stem": "زهرة خنثى بها خمس أسدية ومدقة واحدة. حدِّد: الجزء الذي ينتج الأمشاج الذكرية، والجزء الذي يستقبل حبوب اللقاح، والمكان الذي يحدث فيه الإخصاب.", "model": "الأسدية (المتك) تنتج الأمشاج الذكرية، والميسم يستقبل حبوب اللقاح، والإخصاب يحدث داخل كيس الجنين في البويضة داخل المبيض."}, {"n": "٢٣", "tag": "الإخصاب المزدوج", "type": "written", "stem": "عبارة خاطئة: «الإندوسبرم ينتج من اندماج المشيجين الذكريين معًا». صحِّح العبارة، ووضِّح سبب الخطأ.", "model": "الصواب: الإندوسبرم ينتج من اندماج مشيج ذكري واحد مع النواتين القطبيتين (3n)، والمشيج الذكري الثاني يندمج مع البيضة لتكوين الزيجوت؛ فلا يندمج المشيجان معًا أبدًا."}, {"n": "٢٤", "tag": "تركيب الزهرة", "type": "written", "stem": "صِف بالكلمات تركيب البويضة الناضجة قبل الإخصاب (الغلافان، النوسيلس، كيس الجنين بمكوناته).", "model": "نوسيلس (2n) يحيط به غلافان، وداخله كيس الجنين: خلية بيضية وخليتان مساعدتان عند الطرف الميكروبيلي، وثلاث خلايا سمتية عند الطرف المقابل، وخلية مركزية بنواتين قطبيتين."}, {"n": "٢٥", "tag": "تكوين البذرة والثمرة", "type": "written", "stem": "بذرة نبات لا تحتوي على إندوسبرم عند نضجها. كيف حصل الجنين على الغذاء اللازم لنموه؟", "model": "تكوّن الإندوسبرم بعد الإخصاب ثم استهلكه الجنين تدريجيًا وخزّن الغذاء في فلقتيه، فلم يبق منه شيء عند نضج البذرة."}];
+const TOTAL = 50, PER = 2, ARD = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const LET = ["أ","ب","ج","د"];
+const ar = n => String(n).split("").map(d => ARD[+d] ?? d).join("");
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const $ = id => document.getElementById(id);
+let st = {};
+
+function reset(){
+  st = { i:0, score:0, ans:new Array(QS.length).fill(null), t0:0, done:0, finished:false };
+  $("main").innerHTML = "";
+  $("top").classList.add("hide");
+  $("nav").classList.add("hide");
+  renderStart();
+}
+
+function renderStart(){
+  $("main").innerHTML = `
+  <div class="hero">
+    <h1>امتحان تجريبي: التكاثر في النباتات الزهرية</h1>
+    <p>الباب الثالث: التكاثر في الكائنات الحية · الأحياء · ثالثة ثانوي علمي علوم</p>
+    <div class="stats">
+      <div class="stat"><b>٢٥</b><span>سؤال</span></div>
+      <div class="stat"><b>٥٠</b><span>درجة</span></div>
+      <div class="stat"><b>٤٥</b><span>دقيقة</span></div>
+    </div>
+    <div class="card" style="text-align:right;font-size:15.5px;line-height:1.9">
+      الاختيار من متعدد: أول ما تختار هتعرف صح ولا غلط على طول، ومش هتقدر تغيّر اختيارك.
+      <br>الأسئلة المقالية: شوف الإجابة النموذجية، وبعدها قيّم نفسك: عرفت ولا غلطت.
+      <br>في الآخر هتشوف درجتك من ٥٠ والوقت اللي خدته والأسئلة اللي غلطت فيها.
+    </div>
+  </div>`;
+  $("navInner").innerHTML = `<button class="btn" id="startBtn">ابدأ الامتحان</button>`;
+  $("nav").classList.remove("hide");
+  $("startBtn").onclick = () => { st.t0 = Date.now(); render(); };
+}
+
+function updateHud(){
+  const q = QS[st.i];
+  $("qnum").textContent = "سؤال " + ar(st.i + 1) + " من ٢٥";
+  $("scorePill").textContent = "الدرجة " + ar(st.score) + " من ٥٠";
+  $("barFill").style.width = Math.round(st.done / QS.length * 100) + "%";
+}
+
+function setNav(label, fn, disabled){
+  $("navInner").innerHTML = "";
+  const b = document.createElement("button");
+  b.className = "btn"; b.textContent = label;
+  if (disabled) b.style.opacity = ".45";
+  b.onclick = () => { if (!disabled) fn(); };
+  $("navInner").appendChild(b);
+  $("nav").classList.remove("hide");
+}
+
+function render(){
+  const q = QS[st.i];
+  $("top").classList.remove("hide");
+  updateHud();
+  const head = `<span class="tag">${esc(q.tag)}</span>
+    <div class="stem"><span class="numbadge">${ar(st.i + 1)}</span>${esc(q.stem)}</div>`;
+  if (q.type === "mcq"){
+    const opts = q.opts.map((o, i) =>
+      `<button class="opt" data-i="${i}"><span class="l">${LET[i]})</span><span>${esc(o)}</span></button>`).join("");
+    $("main").innerHTML = `<div class="card">${head}<div class="opts" id="opts">${opts}</div><div class="fb" id="fb"></div></div>`;
+    document.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i));
+    const a = st.ans[st.i];
+    if (a) showMcqResult(a.pick, false);
+    else setNav("السؤال اللي بعده", next, true);
+  } else {
+    $("main").innerHTML = `<div class="card">${head}
+      <div style="margin-top:14px"><button class="btn ghost" id="showAns">شوف الإجابة</button></div>
+      <div class="model" id="model"><div class="h">الإجابة النموذجية</div>${esc(q.model)}</div>
+      <div class="self hide" id="self">
+        <button class="btn ok" id="got">أنا عرفت</button>
+        <button class="btn bad" id="miss">أنا غلطت</button>
+      </div></div>`;
+    $("showAns").onclick = () => {
+      $("model").classList.add("show");
+      $("showAns").style.display = "none";
+      $("self").classList.remove("hide");
+    };
+    $("got").onclick = () => selfGrade(true);
+    $("miss").onclick = () => selfGrade(false);
+    const a = st.ans[st.i];
+    if (a) showWrittenResult(a.ok, false);
+    else setNav("السؤال اللي بعده", next, true);
+  }
+}
+
+function pick(i){
+  if (st.ans[st.i]) return;
+  const q = QS[st.i];
+  const ok = i === q.correct;
+  st.ans[st.i] = { pick:i, ok };
+  st.done++;
+  if (ok) st.score += PER;
+  showMcqResult(i, true);
+  updateHud();
+  setNav(st.i === QS.length - 1 ? "خلّص الامتحان" : "السؤال اللي بعده", next);
+}
+
+function showMcqResult(pick, fresh){
+  const q = QS[st.i], ok = pick === q.correct;
+  document.querySelectorAll(".opt").forEach(b => {
+    const i = +b.dataset.i;
+    b.disabled = true;
+    if (i === q.correct) b.classList.add("correct");
+    else if (i === pick) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const fb = $("fb");
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok
+    ? `<b>إجابة صح ✓</b>${esc(q.why)}`
+    : `<b>إجابة غلط ✗ — الصح: ${LET[q.correct]}) ${esc(q.opts[q.correct])}</b>${esc(q.why)}`;
+  if (st.ans[st.i]) setNav(st.i === QS.length - 1 ? "خلّص الامتحان" : "السؤال اللي بعده", next);
+}
+
+function selfGrade(ok){
+  if (st.ans[st.i]) return;
+  st.ans[st.i] = { ok };
+  st.done++;
+  if (ok) st.score += PER;
+  showWrittenResult(ok, true);
+  updateHud();
+  setNav(st.i === QS.length - 1 ? "خلّص الامتحان" : "السؤال اللي بعده", next);
+}
+
+function showWrittenResult(ok, fresh){
+  const q = QS[st.i];
+  $("model").classList.add("show");
+  const sa = $("showAns"); if (sa) sa.style.display = "none";
+  const self = $("self");
+  self.classList.remove("hide");
+  self.innerHTML = ok
+    ? `<div class="perfect" style="width:100%">محسوبة لك ✓ (+٢)</div>`
+    : `<div class="fb no" style="width:100%;display:block;margin:0">مش محسوبة — راجع الإجابة النموذجية فوق</div>`;
+  if (st.ans[st.i]) setNav(st.i === QS.length - 1 ? "خلّص الامتحان" : "السؤال اللي بعده", next);
+}
+
+function next(){
+  if (st.i < QS.length - 1){ st.i++; window.scrollTo(0, 0); render(); }
+  else finish();
+}
+
+function fmtTime(ms){
+  const s = Math.max(0, Math.round(ms / 1000));
+  const m = Math.floor(s / 60), r = s % 60;
+  return m > 0 ? ar(m) + " دقيقة و" + ar(r) + " ثانية" : ar(r) + " ثانية";
+}
+
+function finish(){
+  st.finished = true;
+  const elapsed = Date.now() - st.t0;
+  $("top").classList.add("hide");
+  $("nav").classList.add("hide");
+  const pct = Math.round(st.score / TOTAL * 100);
+  let verdict = "محتاج مراجعة تانية للدرس";
+  if (pct >= 90) verdict = "ممتاز، جاهز للامتحان";
+  else if (pct >= 75) verdict = "كويس، راجع الغلطات بس";
+  else if (pct >= 50) verdict = "متوسط، راجع المحاور اللي غلطت فيها";
+  const wrong = [];
+  QS.forEach((q, i) => {
+    const a = st.ans[i];
+    if (!a || !a.ok){
+      const detail = q.type === "mcq"
+        ? `الصح: <b>${LET[q.correct]}) ${esc(q.opts[q.correct])}</b><br>${esc(q.why)}`
+        : esc(q.model);
+      const picked = a && q.type === "mcq" ? `<div style="color:#7f1d1d;font-size:14.5px">اخترت: ${LET[a.pick]}) ${esc(q.opts[a.pick])}</div>` : "";
+      wrong.push(`<div class="w"><div class="n">سؤال ${ar(i + 1)}</div>${picked}<div class="ans">${detail}</div></div>`);
+    }
+  });
+  $("main").innerHTML = `
+    <div class="card">
+      <h2 class="rt">${verdict}</h2>
+      <div class="big">${ar(st.score)} <span style="font-size:26px">من ٥٠</span></div>
+      <div class="of">${ar(pct)}٪ · الوقت: ${fmtTime(elapsed)}</div>
+      <div class="stats" style="margin:0">
+        <div class="stat"><b>${ar(st.ans.filter(a => a && a.ok).length)}</b><span>صح</span></div>
+        <div class="stat"><b>${ar(wrong.length)}</b><span>غلط</span></div>
+      </div>
+      <div class="wrongs">${wrong.length
+        ? `<h3>الأسئلة اللي غلطت فيها</h3>${wrong.join("")}`
+        : `<div class="perfect" style="margin-top:16px">كل الأسئلة صح — ٥٠ من ٥٠</div>`}</div>
+      <div style="margin-top:18px"><button class="btn" id="again">ابدأ من جديد</button></div>
+    </div>`;
+  $("again").onclick = () => { reset(); window.scrollTo(0, 0); };
+  window.scrollTo(0, 0);
+}
+
+reset();
+</script>
+</body>
+</html>
